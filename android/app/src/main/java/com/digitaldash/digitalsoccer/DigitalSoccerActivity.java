@@ -406,7 +406,7 @@ implements SensorEventListener
     
 
     
-    private PendingResult<Snapshots.CommitSnapshotResult> writeSnapshot(Snapshot snapshot,
+    private void writeSnapshot(Snapshot snapshot,
             byte[] data, Bitmap coverImage, String desc) {
 
       	 	
@@ -419,8 +419,14 @@ implements SensorEventListener
                     .setDescription(desc)
                     .build();
 
-            // Commit the operation
-            return Games.Snapshots.commitAndClose(mView.mGoogleApiClient, snapshot, metadataChange);
+
+
+		SnapshotsClient snapshotsClient =
+				Games.getSnapshotsClient(this, GoogleSignIn.getLastSignedInAccount(this));
+
+
+		// Commit the operation
+		snapshotsClient.commitAndClose(snapshot, metadataChange);
     	
     }
     
@@ -518,37 +524,32 @@ implements SensorEventListener
     }
     
     void saveSnapshot() {
-        AsyncTask<Void, Void, Snapshots.OpenSnapshotResult> task =
-                new AsyncTask<Void, Void, Snapshots.OpenSnapshotResult>() {
-                    @Override
-                    protected Snapshots.OpenSnapshotResult doInBackground(Void... params)
-                    {
-                        Snapshots.OpenSnapshotResult result = Games.Snapshots.open(mView.mGoogleApiClient,
-                                mCurrentSaveName, true).await();
-                        return result;
-                    }
+		SnapshotsClient snapshotsClient =
+				Games.getSnapshotsClient(this, GoogleSignIn.getLastSignedInAccount(this));
 
-                    @Override
-                    protected void onPostExecute(Snapshots.OpenSnapshotResult result) {
-                        Snapshot toWrite = processSnapshotOpenResult(result, 0);
+		snapshotsClient.open(mCurrentSaveName, true, SnapshotsClient.RESOLUTION_POLICY_MOST_RECENTLY_MODIFIED)
+				.addOnSuccessListener(new OnSuccessListener<SnapshotsClient.DataOrConflict<Snapshot>>() {
+					@Override
+					public void onSuccess(SnapshotsClient.DataOrConflict<Snapshot> result) {
+						Snapshot snapshot = result.getData();
+						if (snapshot != null) {
+							byte[] serializeddata = msA.Engine.game.getNetwotkData(4);
+							int totalgold = msA.Engine.game.getIntData(83);
+							int totalskill = msA.Engine.game.getIntData(84);
 
-                        // Create the new snapshot
-	    	            // ...
-                        if (toWrite != null)
-                        {
-		    	            byte[] serializeddata = msA.Engine.game.getNetwotkData(4);	    	            
-		    	            int totalgold = msA.Engine.game.getIntData(83);
-		    	            int totalskill = msA.Engine.game.getIntData(84);
-		    	            
-		    	            String desc = "Skill Count : " + Integer.toString(totalskill) + " - Gold : " + Integer.toString(totalgold);
-		    	           
-		    	            writeSnapshot(toWrite, serializeddata, mView.mCoverImage, desc);
-                        }
-	    	
-                    }
-                };
+							String desc = "Skill Count : " + Integer.toString(totalskill) + " - Gold : " + Integer.toString(totalgold);
 
-        task.execute();
+							writeSnapshot(snapshot, serializeddata, mView.mCoverImage, desc);
+						}
+					}
+				})
+				.addOnFailureListener(new OnFailureListener() {
+					@Override
+					public void onFailure(@NonNull Exception e) {
+						Log.e("SAVE", "Error while opening Snapshot.", e);
+					}
+				});
+
     }
     public void updateAchivements()
     {/*

@@ -29,7 +29,8 @@ import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
-
+import com.google.android.gms.games.Games;
+import com.google.android.gms.games.SnapshotsClient;
 
 import com.digitaldash.digitalsoccer.R;
 
@@ -144,9 +145,7 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 
 public class DigitalSoccerActivity extends Activity 
-implements SensorEventListener,
-GoogleApiClient.ConnectionCallbacks,
-GoogleApiClient.OnConnectionFailedListener
+implements SensorEventListener
 {
 	
     
@@ -345,9 +344,7 @@ GoogleApiClient.OnConnectionFailedListener
         initAdMob();
            
         initInAppPurchase();
-        
-        initGooglePlayLibs();
-        
+
         if (mUsesAccelerometer)
         	initAccelerometer();
      
@@ -548,7 +545,7 @@ GoogleApiClient.OnConnectionFailedListener
         task.execute();
     }
     public void updateAchivements()
-    {
+    {/*
     	try
 		{								
 			if (mView.mGoogleApiClient != null && mView.mGoogleApiClient.isConnected()) 
@@ -617,11 +614,11 @@ GoogleApiClient.OnConnectionFailedListener
 		catch(Exception e)
 		{
 			//mView.mGoogleApiClient.reconnect();  
-		}
+		}*/
     }
    public void sendHighScores()
    {
-	  
+	  /*
 	    int bestsurvival = msA.Engine.game.getIntData(73);
 		if (bestsurvival > 0)
 		{
@@ -655,7 +652,7 @@ GoogleApiClient.OnConnectionFailedListener
 		{
 			long senddata = (long)(totalshots);						
 			Games.Leaderboards.submitScore(mView.mGoogleApiClient, "CgkIhpiy6a0SEAIQFQ", senddata);
-		}
+		}*/
 	   
    }
    
@@ -945,86 +942,8 @@ GoogleApiClient.OnConnectionFailedListener
 	}
 	
 
-	
-	@Override
-	public void onConnectionFailed(ConnectionResult arg0) {
-		   if (arg0.hasResolution()) 
-		   { 
-		        try 
-		        { 
-		        	arg0.startResolutionForResult(this, REQUEST_CODE_RESOLVE_ERR);
-		        } 
-		        catch (SendIntentException e) 
-		        {
-		        	mView.mSignInProgress = true;
-		        	mView.mGoogleApiClient.connect();
-		        }
-		    }
-		   else
-		   {
-			   // Put code here to display the sign-in button
-			   mView.mSignInProgress = false;
-				
-			   // show sign-in button, hide the sign-out button
-			   if (mView.mSurfaceCreated)
-				   msA.Engine.game.sendIntData(20, 0);
-				
-				if (mView.mSignInClicked)
-    			{
-	    			AlertDialog.Builder dlgAlert  = new AlertDialog.Builder(this);
-	    			//dlgAlert.setMessage("Could not sign in G+. Error Code : " + arg0.getErrorCode());
-	    			dlgAlert.setMessage("Could not sign in G+.");
-	    			dlgAlert.setTitle("Digital Soccer");	    			
-	    			dlgAlert.setPositiveButton("Ok",
-	    				    new DialogInterface.OnClickListener() {
-	    				        public void onClick(DialogInterface dialog, int which) {
-	    				          //dismiss the dialog  
-	    				        }
-	    				    });
-	    			dlgAlert.setCancelable(true);
-	    			dlgAlert.create().show();
-    			}
-		   }
-		    // Save the result and resolve the connection failure upon a user click.
 
-		    
-		
-		    
-	}
- 
-	@Override
-	public void onConnected(Bundle arg0) {
-		 
-		// The player is signed in. Hide the sign-in button and allow the
-	    // player to proceed.
-		mView.mSignInProgress = false;
-		
-		// show sign-out button, hide the sign-in button
-		if (mView.mSurfaceCreated)
-		{
-			msA.Engine.game.sendIntData(20, 1);
-		}
-		else 
-			mView.mFirstSignMessage = true;
-		
-		if (mView.mGoogleApiClient != null && mView.mGoogleApiClient.isConnected())
-		{ 
-			//update high Scores			
-			sendHighScores();
 
-		}
-
-			 
-	}
-	
-
-	@Override
-	public void onConnectionSuspended(int arg0) {
-		// Attempt to reconnect
-		mView.mSignInProgress = true;
-		mView.mGoogleApiClient.connect();
-		
-	}
 
 	public static final int RC_SIGN_IN = 9001;
 	public void connectToGoogle()
@@ -1044,7 +963,16 @@ GoogleApiClient.OnConnectionFailedListener
 						if (task.isSuccessful()) {
 
 							if (mView.mSurfaceCreated)
+							{
 								msA.Engine.game.sendIntData(20, 1);
+							}
+							else
+								mView.mFirstSignMessage = true;
+
+
+								//update high Scores
+								sendHighScores();
+
 						} else {
 							// Player will need to sign-in explicitly using via UI
 
@@ -1060,21 +988,25 @@ GoogleApiClient.OnConnectionFailedListener
 		/*int maxNumberOfSavedGamesToShow = 5;
 		Intent savedGamesIntent = Games.Snapshots.getSelectSnapshotIntent(mView.mGoogleApiClient,
 				"Saved Games", true, true, maxNumberOfSavedGamesToShow);
-		startActivityForResult(savedGamesIntent, RC_SAVED_GAMES);*/
+		startActivityForResult(savedGamesIntent, RC_SAVED_GAMES);
+*/
 
-		/*SnapshotsClient snapshotsClient =
-				PlayGames.getSnapshotsClient(this);
-		int maxNumberOfSavedGamesToShow = 5;
+		GoogleSignInAccount signInAccount = GoogleSignIn.getLastSignedInAccount(this);
+		if (signInAccount != null) {
+			SnapshotsClient snapshotsClient =
+					Games.getSnapshotsClient(this, signInAccount);
+			int maxNumberOfSavedGamesToShow = 5;
 
-		Task<Intent> intentTask = snapshotsClient.getSelectSnapshotIntent(
-				"Saved Games", true, true, maxNumberOfSavedGamesToShow);
+			Task<Intent> intentTask = snapshotsClient.getSelectSnapshotIntent(
+					"Saved Games", true, true, maxNumberOfSavedGamesToShow);
 
-		intentTask.addOnSuccessListener(new OnSuccessListener<Intent>() {
-			@Override
-			public void onSuccess(Intent intent) {
-				startActivityForResult(intent, RC_SAVED_GAMES);
-			}
-		});*/
+			intentTask.addOnSuccessListener(new OnSuccessListener<Intent>() {
+				@Override
+				public void onSuccess(Intent intent) {
+					startActivityForResult(intent, RC_SAVED_GAMES);
+				}
+			});
+		}
 
 
 	}
@@ -1087,7 +1019,7 @@ GoogleApiClient.OnConnectionFailedListener
 	    @Override
 	    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 	       
-	    	/* if (data != null) {
+	    	 if (data != null) {
 	    	        if (data.hasExtra(Snapshots.EXTRA_SNAPSHOT_METADATA)) {
 	    	            // Load a snapshot.
 	    	            SnapshotMetadata snapshotMetadata = (SnapshotMetadata)
@@ -1114,7 +1046,7 @@ GoogleApiClient.OnConnectionFailedListener
 	    	          
 		    	           
 	    	        }
-	    	    }*/
+	    	    }
 
 			if (requestCode == RC_SIGN_IN) {
 				Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
@@ -1243,20 +1175,7 @@ GoogleApiClient.OnConnectionFailedListener
 			mSensorRegistered = true;	 
 		}
 		
-		public void initGooglePlayLibs()
-		{
-	        // Create the Google Api Client with access to the Play Games services
-	        mView.mGoogleApiClient = new GoogleApiClient.Builder(this)
-	                .addConnectionCallbacks(this)
-	                .addOnConnectionFailedListener(this)
-	                .addApi(Games.API).addScope(Games.SCOPE_GAMES)
-	                .addApi(Drive.API).addScope(Drive.SCOPE_APPFOLDER)	                	                
-	                // add other APIs and scopes here as needed
-	                .setViewForPopups(findViewById(android.R.id.content))
-	                .build();
-	        
-	        
-		}
+
 		
 
 		

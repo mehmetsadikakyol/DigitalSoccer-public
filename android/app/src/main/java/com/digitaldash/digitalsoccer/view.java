@@ -29,6 +29,7 @@ import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.api.GoogleApiClient;
+import com.google.android.gms.drive.Drive;
 import com.google.android.gms.games.Games;
 
 
@@ -62,6 +63,7 @@ import android.app.Activity;
 import android.app.ActivityManager;
 import android.provider.Settings.System;
 
+import androidx.annotation.NonNull;
 import androidx.core.content.FileProvider;
 
 import com.chartboost.sdk.CBLocation;
@@ -70,6 +72,8 @@ import com.chartboost.sdk.ChartboostDelegate;
 import com.chartboost.sdk.Libraries.CBLogging.Level;
 import com.chartboost.sdk.Model.CBError.CBClickError;
 import com.chartboost.sdk.Model.CBError.CBImpressionError;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 
 public class view extends GLSurfaceView {
    
@@ -482,17 +486,23 @@ public class view extends GLSurfaceView {
             	{
             		if (mOperationType == 1)
             		{
-            			if (mView.mGoogleApiClient != null)
-            			{
+
             				if (!mView.mSignInProgress)
             				{
             					
             					mView.mSignInClicked = true;
             					mView.mSignInProgress = true;
 
+
+
+
 								final DigitalSoccerActivity act = (DigitalSoccerActivity)mView.mContext;
+								//94:43:49:9D:B8:DE:F3:B4:84:04:80:9C:32:FA:14:C7:14:82:88:70 bu idi debug
+								//DD:0E:A6:15:6D:1A:22:58:B6:BF:1A:05:CE:0F:6D:24:43:22:58:40 bu release idi
+
 								GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN)
-										.build();
+										.requestScopes(Drive.SCOPE_APPFOLDER).build();
+
 								GoogleSignInClient googleSignInClient = GoogleSignIn.getClient(act, gso);
 
 								// Kullanıcıyı giriş yapmaya yönlendir
@@ -500,18 +510,27 @@ public class view extends GLSurfaceView {
 								act.startActivityForResult(signInIntent, act.RC_SIGN_IN);
 
 							}
-            		     }
+
             		} 
             		else if(mOperationType == 2)
             		{
-            			if (mView.mGoogleApiClient != null && mView.mGoogleApiClient.isConnected()) 
-            			{    	 	
-            				mView.mSignInClicked = false;
-            				mView.mSignInProgress = false;
-            				Games.signOut(mView.mGoogleApiClient);
-            		        // show sign-in button, hide the sign-out button
-            				msA.Engine.game.sendIntData(20, 0);
-            		     }
+
+						GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN)
+								.requestScopes(Drive.SCOPE_APPFOLDER).build();
+						GoogleSignInClient googleSignInClient = GoogleSignIn.getClient(act, gso);
+
+						googleSignInClient.signOut()
+								.addOnCompleteListener(new OnCompleteListener<Void>() {
+									@Override
+									public void onComplete(@NonNull Task<Void> task) {
+										mView.mSignInClicked = false;
+										mView.mSignInProgress = false;
+
+										// show sign-in button, hide the sign-out button
+										msA.Engine.game.sendIntData(20, 0);
+									}
+								});
+
             		}
             		
             	}

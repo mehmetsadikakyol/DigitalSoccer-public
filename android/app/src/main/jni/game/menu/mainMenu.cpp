@@ -49,7 +49,7 @@ void signin_click(float x, float y, float u, float v)
 	app->reqSignOperation = 1;
 
 	#if defined(IS_ANDROID)//pirpir
-	//engine::getInstance()->pause();
+	engine::getInstance()->pause();
 	#endif
 	shaderDB::setScreenFactor(1.0);
 }
@@ -1720,7 +1720,9 @@ void mainMenu::enable()
 
 		
 		buttonGift->mVisible = true;
-		//buttonSaveLoad->mVisible = true;
+
+
+        buttonSaveLoad->mVisible = true;
 		
 		if (app->mProfile->mSound == 0)
 		{

@@ -31,6 +31,8 @@ import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
 import com.google.android.gms.games.Games;
 import com.google.android.gms.games.SnapshotsClient;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.Continuation;
 
 import com.digitaldash.digitalsoccer.R;
 
@@ -427,40 +429,44 @@ implements SensorEventListener
     void loadFromSnapshot() {
         // Display a progress dialog
         // ...
+		SnapshotsClient snapshotsClient = Games.getSnapshotsClient(this, GoogleSignIn.getLastSignedInAccount(this));
 
-        AsyncTask<Void, Void, Integer> task = new AsyncTask<Void, Void, Integer>() {
-            @Override
-            protected Integer doInBackground(Void... params) {
-                // Open the saved game using its name.
-                Snapshots.OpenSnapshotResult result = Games.Snapshots.open(mView.mGoogleApiClient,
-                        mCurrentSaveName, true).await();
 
-                // Check the result of the open operation
-                if (result.getStatus().isSuccess()) {
-                    Snapshot snapshot = result.getSnapshot();
-                    // Read the byte content of the saved game.
-                    try {
-                        mSaveGameData = snapshot.getSnapshotContents().readFully();
-                        msA.Engine.game.sendNetwotkData(mSaveGameData, mSaveGameData.length, "savedgame");
-                        
-                    } catch (IOException e) {
-                        Log.e("msA", "Error while reading Snapshot.", e);
-                    }
-                } else{
-                    Log.e("msA", "Error while loading: " + result.getStatus().getStatusCode());
-                }
+		// In the case of a conflict, the most recently modified version of this snapshot will be used.
+		int conflictResolutionPolicy = SnapshotsClient.RESOLUTION_POLICY_MOST_RECENTLY_MODIFIED;
 
-                return result.getStatus().getStatusCode();
-            }
+		// Open the saved game using its name.
+		snapshotsClient.open(mCurrentSaveName, true, conflictResolutionPolicy)
+				.addOnFailureListener(new OnFailureListener() {
+					@Override
+					public void onFailure(@NonNull Exception e) {
+						Log.e("LOAD", "Error while opening Snapshot.", e);
+					}
+				}).continueWith(new Continuation<SnapshotsClient.DataOrConflict<Snapshot>, byte[]>() {
+					@Override
+					public byte[] then(@NonNull Task<SnapshotsClient.DataOrConflict<Snapshot>> task) throws Exception {
+						Snapshot snapshot = task.getResult().getData();
 
-            @Override
-            protected void onPostExecute(Integer status) {
-                // Dismiss progress dialog and reflect the changes in the UI.
-                // ...
-            }
-        };
+						// Opening the snapshot was a success and any conflicts have been resolved.
+						try {
+							// Extract the raw data from the snapshot.
+							mSaveGameData = snapshot.getSnapshotContents().readFully();
+							msA.Engine.game.sendNetwotkData(mSaveGameData, mSaveGameData.length, "savedgame");
 
-        task.execute();
+						} catch (IOException e) {
+							Log.e("LOAD", "Error while reading Snapshot.", e);
+						}
+
+						return null;
+					}
+				}).addOnCompleteListener(new OnCompleteListener<byte[]>() {
+					@Override
+					public void onComplete(@NonNull Task<byte[]> task) {
+						// Dismiss progress dialog and reflect the changes in the UI when complete.
+						// ...
+					}
+				});
+
     }
     
     private static final int MAX_SNAPSHOT_RESOLVE_RETRIES = 3;

@@ -24,6 +24,10 @@ import com.android.billingclient.api.BillingFlowParams;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
+import com.google.android.gms.auth.api.signin.GoogleSignIn;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInClient;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.games.Games;
 
@@ -104,6 +108,8 @@ public class view extends GLSurfaceView {
 	public EditText editTextTeamName;
 
 	public GoogleApiClient mGoogleApiClient;
+
+
 	
 	boolean mSignInProgress = false;
 	
@@ -466,6 +472,7 @@ public class view extends GLSurfaceView {
 			class UpdateGoogleIn implements Runnable
             {
 				public int mOperationType;
+
 				
             	public UpdateGoogleIn(int operation)
             	{
@@ -482,11 +489,17 @@ public class view extends GLSurfaceView {
             					
             					mView.mSignInClicked = true;
             					mView.mSignInProgress = true;
-        		    			if(!mView.mGoogleApiClient.isConnected())
-        		    				mView.mGoogleApiClient.connect();
-        		    			else
-        		    				mView.mGoogleApiClient.reconnect();            					
-            				}            				 
+
+								final DigitalSoccerActivity act = (DigitalSoccerActivity)mView.mContext;
+								GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN)
+										.build();
+								GoogleSignInClient googleSignInClient = GoogleSignIn.getClient(act, gso);
+
+								// Kullanıcıyı giriş yapmaya yönlendir
+								Intent signInIntent = googleSignInClient.getSignInIntent();
+								act.startActivityForResult(signInIntent, act.RC_SIGN_IN);
+
+							}
             		     }
             		} 
             		else if(mOperationType == 2)

@@ -1,0 +1,19 @@
+China (Team China)*** ---
+Japan (Samurai Blues)*** ---
+Russia (Sbornaya)*** --- size : 1
+South Africa (Bafana Bafana)*** --- size : 1
+South Korea (Taeguk Warriors)*** --- speed : 1
+
+Netherlands (Oranje)*** anticipation : 1
+USA (Sam’s Army)*** speed : 1
+Turkey (Ay Yýldýzlýlar)*** anticipation : 1 speed : 1
+France (Les Bleus)*** anticipation : 1 speed : 1
+England (The Three Lions)*** anticipation : 1 size : 1
+
+Argentina (La Albiceleste)*** anticipation : 1 speed : 2
+Italy (Azzurri)*** anticipation : 2 speed : 1
+Germany (Die Mannschaft)*** anticipation : 2 speed : 1 size : 1
+Brazil (Canarinho)*** anticipation : 2 speed : 2 size : 1
+Spain (La Furia Roja)*** anticipation : 3 speed : 2 size : 1
+
+rasterstudios anticipation : 3 speed : 3 size : 3

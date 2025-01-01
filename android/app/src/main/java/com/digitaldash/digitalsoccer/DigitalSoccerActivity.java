@@ -477,52 +477,7 @@ implements SensorEventListener
     
     private static final int MAX_SNAPSHOT_RESOLVE_RETRIES = 3;
 
-    /**
-     * Conflict resolution for when Snapshots are opened.  Must be run in an AsyncTask or in a
-     * background thread,
-     */
-    Snapshot processSnapshotOpenResult(Snapshots.OpenSnapshotResult result, int retryCount) {
-        Snapshot mResolvedSnapshot = null;
-        retryCount++;
 
-        int status = result.getStatus().getStatusCode();
-        Log.i("msA", "Save Result status: " + status);
-
-        if (status == GamesStatusCodes.STATUS_OK) {
-            return result.getSnapshot();
-        } else if (status == GamesStatusCodes.STATUS_SNAPSHOT_CONTENTS_UNAVAILABLE) {
-            return result.getSnapshot();
-        } else if (status == GamesStatusCodes.STATUS_SNAPSHOT_CONFLICT) {
-            Snapshot snapshot = result.getSnapshot();
-            Snapshot conflictSnapshot = result.getConflictingSnapshot();
-
-            // Resolve between conflicts by selecting the newest of the conflicting snapshots.
-            mResolvedSnapshot = snapshot;
-
-            if (snapshot.getMetadata().getLastModifiedTimestamp() <
-                    conflictSnapshot.getMetadata().getLastModifiedTimestamp()) {
-                mResolvedSnapshot = conflictSnapshot;
-            }
-
-            Snapshots.OpenSnapshotResult resolveResult = Games.Snapshots.resolveConflict(
-                    mView.mGoogleApiClient, result.getConflictId(), mResolvedSnapshot).await();
-
-            if (retryCount < MAX_SNAPSHOT_RESOLVE_RETRIES) {
-                // Recursively attempt again
-                return processSnapshotOpenResult(resolveResult, retryCount);
-            } else {
-                // Failed, log error and show Toast to the user
-                String message = "Could not resolve snapshot conflicts";
-                Log.e("msA", message);
-                Toast.makeText(getBaseContext(), message, Toast.LENGTH_LONG).show();
-            }
-
-        }
-
-        // Fail, return null.
-        return null;
-    }
-    
     void saveSnapshot() {
 		SnapshotsClient snapshotsClient =
 				Games.getSnapshotsClient(this, GoogleSignIn.getLastSignedInAccount(this));
@@ -552,11 +507,10 @@ implements SensorEventListener
 
     }
     public void updateAchivements()
-    {/*
+    {
     	try
 		{								
-			if (mView.mGoogleApiClient != null && mView.mGoogleApiClient.isConnected()) 
-			{ 
+
 				for (int i = 0; i < 20; i++)
                 {
                     int status = msA.Engine.game.getAchivementStatus(i);
@@ -609,19 +563,20 @@ implements SensorEventListener
 	                    else if (i == 18)
 	                        achievement_id = "CgkIhpiy6a0SEAIQGQ";
 	                    else if (i == 19)
-	                        achievement_id = "CgkIhpiy6a0SEAIQCQ";	
-						
-						Games.Achievements.unlock(mView.mGoogleApiClient , achievement_id);
-						
+	                        achievement_id = "CgkIhpiy6a0SEAIQCQ";
+
+						Games.getAchievementsClient(this, GoogleSignIn.getLastSignedInAccount(this))
+								.unlock(achievement_id);
+
 						msA.Engine.game.sendAchivementStatus(i, 2);
                     }
                 }
-    		}
+
 		}
 		catch(Exception e)
 		{
-			//mView.mGoogleApiClient.reconnect();  
-		}*/
+
+		}
     }
    public void sendHighScores()
    {
@@ -1333,12 +1288,6 @@ implements SensorEventListener
 							// add 1 ready
 							msA.Engine.game.sendIntData(43, 1);
 
-							Log.e("adds", "new banner ready");
-
-							// Reklam yüklendiğinde gösterilebilir
-							//if (mInterstitialAd != null) {
-							//	mInterstitialAd.show(MainActivity.this);
-							//}
 						}
 
 						@Override

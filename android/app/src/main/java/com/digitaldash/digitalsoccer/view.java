@@ -23,7 +23,9 @@ import com.android.billingclient.api.BillingFlowParams;
 
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
+import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
+import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
@@ -73,6 +75,8 @@ import com.chartboost.sdk.Libraries.CBLogging.Level;
 import com.chartboost.sdk.Model.CBError.CBClickError;
 import com.chartboost.sdk.Model.CBError.CBImpressionError;
 import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 
 public class view extends GLSurfaceView {
@@ -111,7 +115,6 @@ public class view extends GLSurfaceView {
 	
 	public EditText editTextTeamName;
 
-	public GoogleApiClient mGoogleApiClient;
 
 
 	
@@ -568,6 +571,28 @@ public class view extends GLSurfaceView {
 						final DigitalSoccerActivity act = (DigitalSoccerActivity)mView.mContext;
 						mInterstitialAd.show(act);
 
+
+						//reload
+						AdRequest adRequest = new AdRequest.Builder().build();
+
+						// Interstitial reklam yükle
+						InterstitialAd.load(act, "ca-app-pub-2521663686789318/5820384784", adRequest, new InterstitialAdLoadCallback() {
+							@Override
+							public void onAdLoaded(InterstitialAd interstitialAd) {
+								act.mInterstitialAd = interstitialAd;
+
+								// add 1 ready
+								msA.Engine.game.sendIntData(43, 1);
+
+							}
+
+							@Override
+							public void onAdFailedToLoad(LoadAdError adError) {
+								// Reklam yüklenemezse hata mesajını ele al
+								act.mInterstitialAd = null;
+							}
+						});
+
             		}
             		else if (reqType == 2)
     				{					
@@ -640,6 +665,9 @@ public class view extends GLSurfaceView {
             {
              
 				public int reqType;
+				private static final int RC_LEADERBOARD_UI = 9002;
+				private static final int RC_ACHIEVEMENTS_UI = 9003;
+
 			
             	public GooglePlayRunnable(int req)
             	{
@@ -661,35 +689,49 @@ public class view extends GLSurfaceView {
             		
             		
         			try
-        			{		
-        				if (reqType == 1)
+        			{
+						if (reqType == 1)
         				{
-	        				if (mView.mGoogleApiClient != null && mView.mGoogleApiClient.isConnected()) 
-	            			{ 
+
 	        					//update high Scores first
 	        					act.sendHighScores();
 	        					
 	        					int REQUEST_LEADERBOARD = 1;
-	        					act.startActivityForResult(Games.Leaderboards.getAllLeaderboardsIntent(mView.mGoogleApiClient), REQUEST_LEADERBOARD);
-	        	    		}
+								Games.getLeaderboardsClient(act, GoogleSignIn.getLastSignedInAccount(act))
+										.getAllLeaderboardsIntent()
+										.addOnSuccessListener(new OnSuccessListener<Intent>() {
+											@Override
+											public void onSuccess(Intent intent) {
+												// Tüm leaderboards ekranını başlat
+												act.startActivityForResult(intent, RC_LEADERBOARD_UI);
+											}
+										})
+										.addOnFailureListener(new OnFailureListener() {
+											@Override
+											public void onFailure(@NonNull Exception e) {
+												Log.e("LEADBOARD", "Error showing all leaderboards", e);
+											}
+										});
+
         				}
         				else if (reqType == 2)
         				{
-	        				if (mView.mGoogleApiClient != null && mView.mGoogleApiClient.isConnected()) 
-	            			{ 
+
 	        					//update Achievements first
 	        					act.updateAchivements();
 	        					
 	        					int REQUEST_ACHIEVEMENTS = 2;
-	        					act.startActivityForResult(Games.Achievements.getAchievementsIntent(mView.mGoogleApiClient),
-	        					        REQUEST_ACHIEVEMENTS);
-	        	    		}
+
+								Games.getAchievementsClient(act, GoogleSignIn.getLastSignedInAccount(act))
+										.getAchievementsIntent()
+										.addOnSuccessListener(intent -> act.startActivityForResult(intent, RC_ACHIEVEMENTS_UI))
+										.addOnFailureListener(e -> Log.e("ACHV", "Error showing achievements", e));
+
         				}
         			}
         			catch(Exception e)
         			{
-        				if (mView.mGoogleApiClient != null)
-        					mView.mGoogleApiClient.reconnect();  
+
         			} 
             		
             	}
@@ -976,19 +1018,12 @@ public class view extends GLSurfaceView {
 					mView.mHandleRequestTimer = -1;
 					try
 					{								
-						if (mView.mGoogleApiClient != null && mView.mGoogleApiClient.isConnected()) 
-		    			{ 
-							//act.runOnUiThread(new MultiplayerRunnable(6));
-			    		}
-						else
-						{
-							act.runOnUiThread(new UpdateGoogleIn(1));	
-						}
+						act.runOnUiThread(new UpdateGoogleIn(1));
+
 					}
 					catch(Exception e)
 					{
-						if (mView.mGoogleApiClient != null)
-							mView.mGoogleApiClient.reconnect();  
+
 					} 
 				}
 			}
@@ -998,19 +1033,13 @@ public class view extends GLSurfaceView {
 				msA.Engine.game.sendIntData(67, 0);	
 				try
 				{								
-					if (mView.mGoogleApiClient != null && mView.mGoogleApiClient.isConnected()) 
-	    			{ 
-						//act.runOnUiThread(new MultiplayerRunnable(5));
-		    		}
-					else
-					{
-						act.runOnUiThread(new UpdateGoogleIn(1));	
-					}
+
+					act.runOnUiThread(new UpdateGoogleIn(1));
+
 				}
 				catch(Exception e)
 				{
-					if (mView.mGoogleApiClient != null)
-						mView.mGoogleApiClient.reconnect();  
+
 				} 
 			}
 			if (reqAutoMatch != 0)
@@ -1018,19 +1047,13 @@ public class view extends GLSurfaceView {
 				msA.Engine.game.sendIntData(60, 0);	
 				try
 				{								
-					if (mView.mGoogleApiClient != null && mView.mGoogleApiClient.isConnected()) 
-	    			{ 
-						//act.runOnUiThread(new MultiplayerRunnable(1));
-		    		}
-					else
-					{
-						act.runOnUiThread(new UpdateGoogleIn(1));	
-					}
+
+					act.runOnUiThread(new UpdateGoogleIn(1));
+
 				}
 				catch(Exception e)
 				{
-					if (mView.mGoogleApiClient != null)
-						mView.mGoogleApiClient.reconnect();  
+
 				} 
 				
 			}
@@ -1220,10 +1243,7 @@ public class view extends GLSurfaceView {
 				
 				if (!mView.mRoomClosed)
 				{
-					if (mView.mGoogleApiClient != null && mView.mGoogleApiClient.isConnected())
-					{
-						//act.runOnUiThread(new MultiplayerRunnable(2));
-					}
+
 				}
 			}
     		

@@ -1708,7 +1708,7 @@ void mainMenu::enable()
 
         //buttonExternalAds->mVisible = true;
 		buttonPlay->mVisible = true;		
-		//buttonHighScores->mVisible = true;
+		buttonHighScores->mVisible = true;
 		buttonBestGoals->mVisible = true;	
 		buttonPlayerProfile->mVisible = true;	
 		imageBottomBack->mVisible = true;	

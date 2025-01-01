@@ -625,41 +625,45 @@ implements SensorEventListener
     }
    public void sendHighScores()
    {
-	  /*
+
 	    int bestsurvival = msA.Engine.game.getIntData(73);
 		if (bestsurvival > 0)
 		{
-			long senddata = (long)(bestsurvival);						
-			Games.Leaderboards.submitScore(mView.mGoogleApiClient, "CgkIhpiy6a0SEAIQEQ", senddata);
+			long senddata = (long)(bestsurvival);
+			Games.getLeaderboardsClient(this, GoogleSignIn.getLastSignedInAccount(this)).submitScore("CgkIhpiy6a0SEAIQEQ", senddata);
 		}
 		
 	    int bestmultiplayer = msA.Engine.game.getIntData(74);
 		if (bestmultiplayer > 0)
 		{
-			long senddata = (long)(bestmultiplayer);						
-			Games.Leaderboards.submitScore(mView.mGoogleApiClient, "CgkIhpiy6a0SEAIQEg", senddata);
+			long senddata = (long)(bestmultiplayer);
+			Games.getLeaderboardsClient(this, GoogleSignIn.getLastSignedInAccount(this)).submitScore("CgkIhpiy6a0SEAIQEg", senddata);
+
 		}
 		
 	    int totalscore = msA.Engine.game.getIntData(75);
 		if (totalscore > 499)
 		{
-			long senddata = (long)(totalscore);						
-			Games.Leaderboards.submitScore(mView.mGoogleApiClient, "CgkIhpiy6a0SEAIQFA", senddata);
+			long senddata = (long)(totalscore);
+			Games.getLeaderboardsClient(this, GoogleSignIn.getLastSignedInAccount(this)).submitScore("CgkIhpiy6a0SEAIQFA", senddata);
+
 		}
 		
 	    int goalsinarow = msA.Engine.game.getIntData(76);
 		if (goalsinarow > 1)
 		{
-			long senddata = (long)(goalsinarow);						
-			Games.Leaderboards.submitScore(mView.mGoogleApiClient, "CgkIhpiy6a0SEAIQEw", senddata);
+			long senddata = (long)(goalsinarow);
+			Games.getLeaderboardsClient(this, GoogleSignIn.getLastSignedInAccount(this)).submitScore("CgkIhpiy6a0SEAIQEw", senddata);
+
 		}
 		
 	    int totalshots = msA.Engine.game.getIntData(77);
 		if (totalshots > 0)
 		{
-			long senddata = (long)(totalshots);						
-			Games.Leaderboards.submitScore(mView.mGoogleApiClient, "CgkIhpiy6a0SEAIQFQ", senddata);
-		}*/
+			long senddata = (long)(totalshots);
+			Games.getLeaderboardsClient(this, GoogleSignIn.getLastSignedInAccount(this)).submitScore("CgkIhpiy6a0SEAIQFQ", senddata);
+
+		}
 	   
    }
    

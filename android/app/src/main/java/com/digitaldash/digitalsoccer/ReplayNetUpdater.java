@@ -99,12 +99,8 @@ public class ReplayNetUpdater {
 		HttpURLConnection conn = null;
 		try {
 	
-			// constants
-			URL url = new URL(
-					"https://eucpls03.srvpanel.com/~u9736882/services/digitalsoccer/getdate.php");
-
-			//URL url = new URL(
-			//		"http://www.imagensoftware.com/services/digitalsoccer/getdate.php");
+		URL url = new URL(
+					"https://www.genesisaistudio.com/services/digitalsoccer/getdate.php");
 		
 			JSONObject jsonObject = new JSONObject();
 			
@@ -183,19 +179,15 @@ public class ReplayNetUpdater {
 		HttpURLConnection conn = null;
 		try {
 	
-			// constants
-			URL url = new URL(
-					"https://eucpls03.srvpanel.com/~u9736882/services/digitalsoccer/getworldbestgoals.php");
-
-			//URL url = new URL(
-			//		"https://www.imagensoftware.com/services/digitalsoccer/getworldbestgoals.php");
+		URL url = new URL(
+					"https://www.genesisaistudio.com/services/digitalsoccer/getworldbestgoals.php");
 		
 			JSONObject jsonObject = new JSONObject();
 			
 			jsonObject.put("HOST", "localhost");
-			jsonObject.put("USER", "u9736882_userds");
-			jsonObject.put("PASS", "msAmsAmsA164301");
-			jsonObject.put("DB", "u9736882_dsoccer");
+			jsonObject.put("USER", "u1690242_userds");
+			jsonObject.put("PASS", "!msA164301;Z");
+			jsonObject.put("DB", "u1690242_digitalsoccer");
 			
 			
 			String message = jsonObject.toString();
@@ -311,19 +303,15 @@ public class ReplayNetUpdater {
 		HttpURLConnection conn = null;
 		try {
 	
-			// constants
 			URL url = new URL(
-				"https://eucpls03.srvpanel.com/~u9736882/services/digitalsoccer/gettodaysbestgoals.php");
-
-			//URL url = new URL(
-			//		"http://www.imagensoftware.com/services/digitalsoccer/gettodaysbestgoals.php");
+					"https://www.genesisaistudio.com/services/digitalsoccer/gettodaysbestgoals.php");
 		
 			JSONObject jsonObject = new JSONObject();
 			
 			jsonObject.put("HOST", "localhost");
-			jsonObject.put("USER", "u9736882_userds");
-			jsonObject.put("PASS", "msAmsAmsA164301");
-			jsonObject.put("DB", "u9736882_dsoccer");
+			jsonObject.put("USER", "u1690242_userds");
+			jsonObject.put("PASS", "!msA164301;Z");
+			jsonObject.put("DB", "u1690242_digitalsoccer");
 			
 			jsonObject.put("YEAR", mYear);
 			jsonObject.put("MONTH", mMonth);
@@ -464,11 +452,8 @@ public class ReplayNetUpdater {
 		HttpURLConnection conn = null;
 		try {
 	
-			// constants
 			URL url = new URL(
-					"https://eucpls03.srvpanel.com/~u9736882/services/digitalsoccer/addtoworldbestgoals.php");
-			//URL url = new URL(
-			//		"http://www.imagensoftware.com/services/digitalsoccer/addtoworldbestgoals.php");
+					"https://www.genesisaistudio.com/services/digitalsoccer/addtoworldbestgoals.php");
 
 			JSONObject jsonObject = new JSONObject();
 			jsonObject.put("NICKNAME", nickname);
@@ -482,9 +467,9 @@ public class ReplayNetUpdater {
 			jsonObject.put("REPLAYDATASIZE", replaydata.length);
 
 			jsonObject.put("HOST", "localhost");
-			jsonObject.put("USER", "u9736882_userds");
-			jsonObject.put("PASS", "msAmsAmsA164301");
-			jsonObject.put("DB", "u9736882_dsoccer");
+			jsonObject.put("USER", "u1690242_userds");
+			jsonObject.put("PASS", "!msA164301;Z");
+			jsonObject.put("DB", "u1690242_digitalsoccer");
 
 			
 			

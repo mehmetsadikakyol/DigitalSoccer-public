@@ -253,10 +253,10 @@ public class ReplayNetUpdater {
 					&& playerBestGoal > 0) {
 				sendplayerdata = true;
 			}
-			
+
 			if (jArray.length() == 0)
-				return false;
-			
+				return sendplayerdata;
+
 			for (int i = jArray.length(); i < 50; i++)
 				msA.Engine.game.sendHighScore(i, 0, 0, "Player", "US",
 						"Empty", 2017, 1, 1, null, 0);

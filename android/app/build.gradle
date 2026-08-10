@@ -3,11 +3,12 @@ apply plugin: 'com.android.application'
 
 android {
     namespace "com.digitaldash.digitalsoccer"
-    compileSdk 34
+    compileSdk 35
+    ndkVersion "25.2.9519653"
 
     defaultConfig {
         applicationId "com.digitaldash.digitalsoccer"
-        minSdk 21
+        minSdk 23
         targetSdk 34
 
 
@@ -40,9 +41,10 @@ android {
     }
 
 
+    def ndkBuildExe = org.gradle.internal.os.OperatingSystem.current().isWindows() ? 'ndk-build.cmd' : 'ndk-build'
+
     task buildNative(type: Exec, description: 'Compile JNI source via NDK') {
-        def ndkDir = "C:/android-ndk-r27c"
-        commandLine "$ndkDir/ndk-build.cmd",
+        commandLine "${android.ndkDirectory}/$ndkBuildExe",
                 '-C', file('src/main/jni').absolutePath, // Change src/main/jni the relative path to your jni source
                 '-j', Runtime.runtime.availableProcessors(),
                 'all',
@@ -50,8 +52,7 @@ android {
     }
 
     task cleanNative(type: Exec, description: 'Clean JNI object files') {
-        def ndkDir = "C:/android-ndk-r27c"
-        commandLine "$ndkDir/ndk-build.cmd",
+        commandLine "${android.ndkDirectory}/$ndkBuildExe",
                 '-C', file('src/main/jni').absolutePath, // Change src/main/jni the relative path to your jni source
                 'clean'
     }
@@ -68,6 +69,11 @@ android {
 
 }
 
+configurations.all {
+    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+}
+
 dependencies {
     //implementation 'com.android.support:support-compat:26.1.0'
 
@@ -81,7 +87,7 @@ dependencies {
     implementation 'com.google.android.gms:play-services-tasks:18.0.2'
 
 // Billing Library'nin en son sürümü
-    implementation "com.android.billingclient:billing:7.0.0"
+    implementation "com.android.billingclient:billing:9.1.0"
     
     implementation files('libs/chartboost.jar')
     //implementation 'com.chartboost:chartboost-sdk:8.0.1'

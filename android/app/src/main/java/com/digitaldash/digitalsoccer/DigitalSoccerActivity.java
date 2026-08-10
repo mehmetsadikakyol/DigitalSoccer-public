@@ -133,9 +133,12 @@ import com.android.billingclient.api.PurchasesUpdatedListener;
 import com.android.billingclient.api.BillingResult;
 import com.android.billingclient.api.Purchase;
 import com.android.billingclient.api.BillingClient.BillingResponseCode;
-import com.android.billingclient.api.SkuDetails;
-import com.android.billingclient.api.SkuDetailsParams;
-import com.android.billingclient.api.SkuDetailsResponseListener;
+import com.android.billingclient.api.ProductDetails;
+import com.android.billingclient.api.QueryProductDetailsParams;
+import com.android.billingclient.api.QueryProductDetailsParams.Product;
+import com.android.billingclient.api.QueryProductDetailsResult;
+import com.android.billingclient.api.ProductDetailsResponseListener;
+import com.android.billingclient.api.PendingPurchasesParams;
 import com.android.billingclient.api.ConsumeParams;
 import com.android.billingclient.api.ConsumeResponseListener;
 import com.android.billingclient.api.AcknowledgePurchaseParams;
@@ -246,27 +249,27 @@ implements SensorEventListener
 
 				int amount = 125000;
 
-				if (purchase.getSkus().get(0).equals("digitalsoccer_250000_gold"))
+				if (purchase.getProducts().get(0).equals("digitalsoccer_250000_gold"))
 				{
 					amount = 125000;
 				}
-				else if(purchase.getSkus().get(0).equals("digitalsoccer_500000_gold"))
+				else if(purchase.getProducts().get(0).equals("digitalsoccer_500000_gold"))
 				{
 					amount = 250000;
 				}
-				else if(purchase.getSkus().get(0).equals("digitalsoccer_1000000_gold"))
+				else if(purchase.getProducts().get(0).equals("digitalsoccer_1000000_gold"))
 				{
 					amount = 500000;
 				}
-				else if(purchase.getSkus().get(0).equals("digitalsoccer_2500000_gold"))
+				else if(purchase.getProducts().get(0).equals("digitalsoccer_2500000_gold"))
 				{
 					amount = 1250000;
 				}
-				else if(purchase.getSkus().get(0).equals("digitalsoccer_5000000_gold"))
+				else if(purchase.getProducts().get(0).equals("digitalsoccer_5000000_gold"))
 				{
 					amount = 2500000;
 				}
-				else if(purchase.getSkus().get(0).equals("digitalsoccer_10000000_gold"))
+				else if(purchase.getProducts().get(0).equals("digitalsoccer_10000000_gold"))
 				{
 					amount = 5000000;
 				}
@@ -322,7 +325,7 @@ implements SensorEventListener
 		}
 	};
 
-	public List<SkuDetails> skuDetailsArray;
+	public List<ProductDetails> productDetailsArray;
 
 
 	public BillingClient billingClient;
@@ -1169,7 +1172,7 @@ implements SensorEventListener
 
 			billingClient = BillingClient.newBuilder(this)
 				.setListener(purchasesUpdatedListener)
-				.enablePendingPurchases()
+				.enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
 				.build();
 
 			billingClient.startConnection(new BillingClientStateListener() {
@@ -1178,65 +1181,68 @@ implements SensorEventListener
 					if (billingResult.getResponseCode() ==  BillingResponseCode.OK) {
 						// The BillingClient is ready. You can query purchases here.
 
-						List<String> skuList = new ArrayList<> ();
-						skuList.add("digitalsoccer_250000_gold");
-						skuList.add("digitalsoccer_500000_gold");
-						skuList.add("digitalsoccer_1000000_gold");
-						skuList.add("digitalsoccer_2500000_gold");
-						skuList.add("digitalsoccer_5000000_gold");
-						skuList.add("digitalsoccer_10000000_gold");
-						SkuDetailsParams.Builder params = SkuDetailsParams.newBuilder();
-						params.setSkusList(skuList).setType(SkuType.INAPP);
-						billingClient.querySkuDetailsAsync(params.build(),
-								new SkuDetailsResponseListener() {
+						List<String> productIdList = new ArrayList<> ();
+						productIdList.add("digitalsoccer_250000_gold");
+						productIdList.add("digitalsoccer_500000_gold");
+						productIdList.add("digitalsoccer_1000000_gold");
+						productIdList.add("digitalsoccer_2500000_gold");
+						productIdList.add("digitalsoccer_5000000_gold");
+						productIdList.add("digitalsoccer_10000000_gold");
+
+						List<Product> productList = new ArrayList<>();
+						for (String productId : productIdList) {
+							productList.add(Product.newBuilder()
+									.setProductId(productId)
+									.setProductType(BillingClient.ProductType.INAPP)
+									.build());
+						}
+						QueryProductDetailsParams params = QueryProductDetailsParams.newBuilder()
+								.setProductList(productList)
+								.build();
+						billingClient.queryProductDetailsAsync(params,
+								new ProductDetailsResponseListener() {
 									@Override
-									public void onSkuDetailsResponse(BillingResult billingResult,
-																	 List<SkuDetails> skuDetailsList) {
+									public void onProductDetailsResponse(BillingResult billingResult,
+																		 QueryProductDetailsResult queryProductDetailsResult) {
 										// Process the result.
 										if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK )
 										{
-											skuDetailsArray = new ArrayList<SkuDetails>();
-											for (int i = 0; i < skuDetailsList.size(); i++)
+											productDetailsArray = new ArrayList<ProductDetails>();
+											for (ProductDetails details : queryProductDetailsResult.getProductDetailsList())
 											{
-												SkuDetails details = skuDetailsList.get(i);
+												productDetailsArray.add(details);
 
-												skuDetailsArray.add(details);
+												ProductDetails.OneTimePurchaseOfferDetails offer = details.getOneTimePurchaseOfferDetails();
+												if (offer == null)
+													continue;
 
-												if (details.getSku().equals("digitalsoccer_250000_gold"))
+												String price = offer.getPriceCurrencyCode();
+												double amount = (double) offer.getPriceAmountMicros() / 1000000.0;
+												String formattedPrice = Double.toString(amount) + price;
+
+												if (details.getProductId().equals("digitalsoccer_250000_gold"))
 												{
-													String price = details.getPriceCurrencyCode();
-													double amount = (double)details.getPriceAmountMicros() / 1000000.0;
-													mView.mItemPrices[0] = Double.toString(amount) + price;
+													mView.mItemPrices[0] = formattedPrice;
 												}
-												else if (details.getSku().equals("digitalsoccer_500000_gold"))
+												else if (details.getProductId().equals("digitalsoccer_500000_gold"))
 												{
-													String price = details.getPriceCurrencyCode();
-													double amount = (double)details.getPriceAmountMicros() / 1000000.0;
-													mView.mItemPrices[1] = Double.toString(amount) + price;
+													mView.mItemPrices[1] = formattedPrice;
 												}
-												else if (details.getSku().equals("digitalsoccer_1000000_gold"))
+												else if (details.getProductId().equals("digitalsoccer_1000000_gold"))
 												{
-													String price = details.getPriceCurrencyCode();
-													double amount = (double)details.getPriceAmountMicros() / 1000000.0;
-													mView.mItemPrices[2] = Double.toString(amount) + price;
+													mView.mItemPrices[2] = formattedPrice;
 												}
-												else if (details.getSku().equals("digitalsoccer_2500000_gold"))
+												else if (details.getProductId().equals("digitalsoccer_2500000_gold"))
 												{
-													String price = details.getPriceCurrencyCode();
-													double amount = (double)details.getPriceAmountMicros() / 1000000.0;
-													mView.mItemPrices[3] = Double.toString(amount) + price;
+													mView.mItemPrices[3] = formattedPrice;
 												}
-												else if (details.getSku().equals("digitalsoccer_5000000_gold"))
+												else if (details.getProductId().equals("digitalsoccer_5000000_gold"))
 												{
-													String price = details.getPriceCurrencyCode();
-													double amount = (double)details.getPriceAmountMicros() / 1000000.0;
-													mView.mItemPrices[4] = Double.toString(amount) + price;
+													mView.mItemPrices[4] = formattedPrice;
 												}
-												else if (details.getSku().equals("digitalsoccer_10000000_gold"))
+												else if (details.getProductId().equals("digitalsoccer_10000000_gold"))
 												{
-													String price = details.getPriceCurrencyCode();
-													double amount = (double)details.getPriceAmountMicros() / 1000000.0;
-													mView.mItemPrices[5] = Double.toString(amount) + price;
+													mView.mItemPrices[5] = formattedPrice;
 												}
 											}
 

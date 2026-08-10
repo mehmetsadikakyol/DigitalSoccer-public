@@ -18,7 +18,7 @@ import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL10;
 
 
-import com.android.billingclient.api.SkuDetails;
+import com.android.billingclient.api.ProductDetails;
 import com.android.billingclient.api.BillingFlowParams;
 
 import com.google.android.gms.ads.AdRequest;
@@ -821,19 +821,26 @@ public class view extends GLSurfaceView {
 						else if (reqType == 6)
 							searchString = "digitalsoccer_10000000_gold";
 
-						if ( act.skuDetailsArray.size() > 0)
+						if ( act.productDetailsArray.size() > 0)
 						{
-							SkuDetails toPurchaseSku = act.skuDetailsArray.get(0);
-							for (int i = 0; i < act.skuDetailsArray.size(); i++) {
-								SkuDetails details = act.skuDetailsArray.get(i);
-								if (details.getSku().equals(searchString)) {
-									toPurchaseSku = details;
+							ProductDetails toPurchaseProduct = act.productDetailsArray.get(0);
+							for (int i = 0; i < act.productDetailsArray.size(); i++) {
+								ProductDetails details = act.productDetailsArray.get(i);
+								if (details.getProductId().equals(searchString)) {
+									toPurchaseProduct = details;
 								}
 							}
 
-							// Retrieve a value for "skuDetails" by calling querySkuDetailsAsync().
+							String offerToken = toPurchaseProduct.getOneTimePurchaseOfferDetails().getOfferToken();
+
+							BillingFlowParams.ProductDetailsParams productDetailsParams =
+									BillingFlowParams.ProductDetailsParams.newBuilder()
+											.setProductDetails(toPurchaseProduct)
+											.setOfferToken(offerToken)
+											.build();
+
 							BillingFlowParams billingFlowParams = BillingFlowParams.newBuilder()
-										.setSkuDetails(toPurchaseSku)
+										.setProductDetailsParamsList(java.util.Collections.singletonList(productDetailsParams))
 										.build();
 							int responseCode = act.billingClient.launchBillingFlow(act, billingFlowParams).getResponseCode();
 

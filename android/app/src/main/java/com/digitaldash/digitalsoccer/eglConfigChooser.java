@@ -33,11 +33,7 @@ public class eglConfigChooser implements GLSurfaceView.EGLConfigChooser {
                 EGL10.EGL_NONE
         };
 
-        if (!egl.eglChooseConfig(display, configSpec, null, 0,
-                mValue)) {
-            throw new IllegalArgumentException("eglChooseConfig failed");
-        }
-        int numConfigs = mValue[0];
+        int numConfigs = egl.eglChooseConfig(display, configSpec, null, 0, mValue) ? mValue[0] : 0;
 
         if (numConfigs <= 0) {
             // No normal multisampling config was found. Try to create a
@@ -57,11 +53,7 @@ public class eglConfigChooser implements GLSurfaceView.EGLConfigChooser {
                     EGL10.EGL_NONE
             };
 
-            if (!egl.eglChooseConfig(display, configSpec, null, 0,
-                    mValue)) {
-                throw new IllegalArgumentException("2nd eglChooseConfig failed");
-            }
-            numConfigs = mValue[0];
+            numConfigs = egl.eglChooseConfig(display, configSpec, null, 0, mValue) ? mValue[0] : 0;
 
             if (numConfigs <= 0) {
                 // Give up, try without multisampling.
@@ -74,11 +66,7 @@ public class eglConfigChooser implements GLSurfaceView.EGLConfigChooser {
                         EGL10.EGL_NONE
                 };
 
-                if (!egl.eglChooseConfig(display, configSpec, null, 0,
-                        mValue)) {
-                    throw new IllegalArgumentException("3rd eglChooseConfig failed");
-                }
-                numConfigs = mValue[0];
+                numConfigs = egl.eglChooseConfig(display, configSpec, null, 0, mValue) ? mValue[0] : 0;
 
                 if (numConfigs <= 0) {
                   throw new IllegalArgumentException("No configs match configSpec");
@@ -106,6 +94,7 @@ public class eglConfigChooser implements GLSurfaceView.EGLConfigChooser {
         }
         if (index == -1) {
             Log.w(kTag, "Did not find sane config, using first");
+            index = 0;
         }
         EGLConfig config = configs.length > 0 ? configs[index] : null;
         if (config == null) {

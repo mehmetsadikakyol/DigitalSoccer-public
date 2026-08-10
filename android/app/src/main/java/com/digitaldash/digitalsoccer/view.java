@@ -821,7 +821,7 @@ public class view extends GLSurfaceView {
 						else if (reqType == 6)
 							searchString = "digitalsoccer_10000000_gold";
 
-						if ( act.productDetailsArray.size() > 0)
+						if ( act.productDetailsArray != null && act.productDetailsArray.size() > 0)
 						{
 							ProductDetails toPurchaseProduct = act.productDetailsArray.get(0);
 							for (int i = 0; i < act.productDetailsArray.size(); i++) {

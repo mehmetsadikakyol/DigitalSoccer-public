@@ -325,7 +325,7 @@ implements SensorEventListener
 		}
 	};
 
-	public List<ProductDetails> productDetailsArray;
+	public List<ProductDetails> productDetailsArray = new ArrayList<>();
 
 
 	public BillingClient billingClient;

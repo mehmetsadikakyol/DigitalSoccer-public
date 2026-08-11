@@ -327,10 +327,10 @@ void wallkick_tapped(float x, float y, float u, float v, bool playSound)
 	untabplaymenusubcomponents();
 
 	men->buttonWallKick->mTapped = true;
-	men->buttonRandomShoots->mTapped = false;
-	men->buttonHitTargets->mTapped = false;
+	men->buttonTournament->mTapped = false;
+    men->buttonSurvival->mTapped = false;
 	men->buttonCustomDistance->mTapped = false;
-	
+
 
 	men->panelSBack->mVisible = true;
 	men->labelSdifficulty->mVisible = true;
@@ -356,10 +356,8 @@ void randomshoots_tapped(float x, float y, float u, float v)
 
 	untabplaymenusubcomponents();
 
-	men->buttonWallKick->mTapped = false;
 	men->buttonRandomShoots->mTapped = true;
 	men->buttonHitTargets->mTapped = false;
-	men->buttonCustomDistance->mTapped = false;
 
 
 	men->panelSBack->mVisible = true;
@@ -371,19 +369,19 @@ void randomshoots_tapped(float x, float y, float u, float v)
 
 
 }
-void hittargets_tapped(float x, float y, float u, float v)
+
+
+void hittargets_tapped(float x, float y, float u, float v, bool playSound)
 {
 	footballCraftApp* app = dynamic_cast<footballCraftApp*>(engine::getInstance()->mGame);
 	playMenu* men = dynamic_cast<playMenu*>(app->mGui->getMenu(gui::PlayMenu));
-
+    if (playSound)
 	engine::getInstance()->mSoundManager->playSound(0);
 
 	untabplaymenusubcomponents();
 
-	men->buttonWallKick->mTapped = false;
 	men->buttonRandomShoots->mTapped = false;
 	men->buttonHitTargets->mTapped = true;
-	men->buttonCustomDistance->mTapped = false;
 
 	men->panelSBack->mVisible = true;
 	men->labelSdifficulty->mVisible = true;
@@ -393,6 +391,11 @@ void hittargets_tapped(float x, float y, float u, float v)
 	refreshdifficultycomps();
 
 
+}
+
+void hittargets_tapped(float x, float y, float u, float v)
+{
+	hittargets_tapped(x,y,u,v,true);
 }
 
 void customdistance_tapped(float x, float y, float u, float v)
@@ -405,8 +408,8 @@ void customdistance_tapped(float x, float y, float u, float v)
 	untabplaymenusubcomponents();
 
 	men->buttonWallKick->mTapped = false;
-	men->buttonRandomShoots->mTapped = false;
-	men->buttonHitTargets->mTapped = false;
+	men->buttonTournament->mTapped = false;
+    men->buttonSurvival->mTapped = false;
 	men->buttonCustomDistance->mTapped = true;
 
 	men->panelSBack->mVisible = true;
@@ -434,6 +437,8 @@ void tournament_tapped(float x, float y, float u, float v, bool playSound)
 	men->buttonTournament->mTapped = true;
 	men->buttonMultiPlayer->mTapped = false;
 	men->buttonSurvival->mTapped = false;
+	men->buttonWallKick->mTapped = false;
+   	men->buttonCustomDistance->mTapped = false;
 
 	/////////////////////////////////////////////////////////
 	if (men->mShowGameError)
@@ -615,6 +620,8 @@ void survival_tapped(float x, float y, float u, float v)
 	men->buttonTournament->mTapped = false;
 	men->buttonMultiPlayer->mTapped = false;
 	men->buttonSurvival->mTapped = true;
+	men->buttonWallKick->mTapped = false;
+    men->buttonCustomDistance->mTapped = false;
 
 	men->panelSBack->mVisible = true;
 	men->labelSurvivalRecord->mVisible = true;
@@ -647,8 +654,10 @@ void challenge_tapped(float x, float y, float u, float v, bool playSound)
 
 
 	men->buttonTournament->mVisible = true;
-	men->buttonMultiPlayer->mVisible = true;
+	//men->buttonMultiPlayer->mVisible = true;
 	men->buttonSurvival->mVisible = true;
+	men->buttonWallKick->mVisible = true;
+    men->buttonCustomDistance->mVisible = true;
 
 
 	tournament_tapped(x, y, u, v, false);
@@ -672,15 +681,15 @@ void score_tapped(float x, float y, float u, float v)
 	men->buttonChallengeModes->mTapped = false;
 
 
-	men->buttonWallKick->mVisible = true;
+	//men->buttonWallKick->mVisible = true;
 	men->buttonRandomShoots->mVisible = true;
 	men->buttonHitTargets->mVisible = true;
-	men->buttonCustomDistance->mVisible = true;
+	//men->buttonCustomDistance->mVisible = true;
 	
 
 
 
-	wallkick_tapped(x, y, u, v, false);
+	hittargets_tapped(x, y, u, v, false);
 }
 
 
@@ -866,7 +875,7 @@ void playMenu::createComponents()
 	buttonSurvival->mTouchDown = survival_tapped;
 	buttonSurvival->mVerticalTextOffset = hofm * 0.265f;
 
-	buttonWallKick = createTapButton(hofm, aspect, 0.08 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
+	buttonWallKick = createTapButton(hofm, aspect, 0.24 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonWallKick->mFont = mSmallFont;
 	buttonWallKick->setIconTextureName("assets/gui/images/wallkick.png", 0.5, -0.03);
 	buttonWallKick->mText = "Wall Kick";
@@ -880,7 +889,7 @@ void playMenu::createComponents()
 	buttonRandomShoots->mTouchDown = randomshoots_tapped;
 	buttonRandomShoots->mVerticalTextOffset = hofm * 0.265f;
 
-	buttonHitTargets = createTapButton(hofm, aspect, 0.4 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
+	buttonHitTargets = createTapButton(hofm, aspect, 0.08 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonHitTargets->mFont = mSmallFont;
 	buttonHitTargets->setIconTextureName("assets/gui/images/target.png", 0.4, -0.03);
 	buttonHitTargets->mText = "Hit Targets";

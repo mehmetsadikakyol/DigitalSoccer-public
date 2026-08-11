@@ -10,12 +10,6 @@
 #import "msAengineInterface.h"
 #import "GADBannerView.h"
 #import "GADInterstitial.h"
-#import <Chartboost/Chartboost.h>
-#import <Chartboost/CBAnalytics.h>
-#import <Chartboost/CBInPlay.h>
-
-
-bool mChartInited = false;
 
 @interface GameViewController () {
 }
@@ -242,15 +236,7 @@ bool mChartInited = false;
     }
     
     
-    if (mChartInited == true)
-    {
-        [msAengineInterface sendInt:31:1];
-    
-        [Chartboost cacheRewardedVideo:CBLocationHomeScreen];
-        [Chartboost cacheMoreApps:CBLocationHomeScreen];
-        if ([msAengineInterface getInt:45] == 0)
-            [Chartboost cacheInterstitial:CBLocationHomeScreen];
-    }
+    [msAengineInterface sendInt:31:1];
 
 
     
@@ -683,27 +669,11 @@ bool mChartInited = false;
                         [self.interstitial presentFromRootViewController:self];
                     }
                 }
-                else if (interstitialvis == 2)
-                {
-                    if (mChartInited == true)
-                    {
-                        if ([Chartboost hasInterstitial:CBLocationHomeScreen])
-                        {
-                            [Chartboost showInterstitial:CBLocationHomeScreen];
-                        }
-                        [Chartboost cacheInterstitial:CBLocationHomeScreen];
-                    }
-                    
-                }
                 else if (interstitialvis == 3)
                 {
                     // do nothing for admob.it will auto load
-                    if (mChartInited == true)
-                    {
-                        [Chartboost cacheInterstitial:CBLocationHomeScreen];
-                    }
                 }
-                
+
             }
         }
         
@@ -711,43 +681,14 @@ bool mChartInited = false;
         if (moreapps != 0)
         {
             [msAengineInterface sendInt:53 : 0];
-            
-            if (mChartInited == true)
-            {
-                if ( [Chartboost hasMoreApps : CBLocationHomeScreen])
-                {
-                    [Chartboost showMoreApps:self location:CBLocationHomeScreen];
-                    
-                    [Chartboost cacheMoreApps:CBLocationHomeScreen];
-                }
-                else
-                {
-                    NSURL *url = [ [ NSURL alloc ] initWithString: @"https://itunes.apple.com/us/developer/digital-dash/id1087558294" ];
-                    [[UIApplication sharedApplication] openURL:url];
-                }
-            }
-            else
-            {
-                NSURL *url = [ [ NSURL alloc ] initWithString: @"https://itunes.apple.com/us/developer/digital-dash/id1087558294" ];
-                [[UIApplication sharedApplication] openURL:url];
-            }
+
+            NSURL *url = [ [ NSURL alloc ] initWithString: @"https://itunes.apple.com/us/developer/digital-dash/id1087558294" ];
+            [[UIApplication sharedApplication] openURL:url];
         }
-        
+
         if (watchvideo != 0)
         {
             [msAengineInterface sendInt:40 : 0];
-            if (watchvideo == 1)
-            {
-                if (mChartInited == true)
-                {
-                    if ([Chartboost hasRewardedVideo:CBLocationHomeScreen])
-                    {
-                        [Chartboost showRewardedVideo:CBLocationHomeScreen];
-                    }
-                    [Chartboost cacheRewardedVideo:CBLocationHomeScreen];
-                }
-                
-            }
         }
         
         

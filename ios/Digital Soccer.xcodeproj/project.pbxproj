@@ -8,7 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		AB01D6C31E48C37B0089BAE2 /* transparentspb.png in Resources */ = {isa = PBXBuildFile; fileRef = AB01D6C21E48C37B0089BAE2 /* transparentspb.png */; };
-		AB1485511E3EDF6C00CD7613 /* Chartboost.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AB1485501E3EDF6C00CD7613 /* Chartboost.framework */; };
 		AB8644471E39659300044EBC /* menumusic.wav in Resources */ = {isa = PBXBuildFile; fileRef = AB8644461E39659300044EBC /* menumusic.wav */; };
 		AB8B78C91E37524F0071B69B /* templatenull.png in Resources */ = {isa = PBXBuildFile; fileRef = AB8B78C81E37524F0071B69B /* templatenull.png */; };
 		AB8B78CD1E37830A0071B69B /* gift.png in Resources */ = {isa = PBXBuildFile; fileRef = AB8B78CC1E37830A0071B69B /* gift.png */; };
@@ -34,7 +33,6 @@
 		ABF02C041E3607720023D5EF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ABF02C031E3607720023D5EF /* Assets.xcassets */; };
 		ABF02C071E3607720023D5EF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = ABF02C051E3607720023D5EF /* LaunchScreen.storyboard */; };
 		ABF02C0F1E3623430023D5EF /* GameKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ABF02C0E1E3623430023D5EF /* GameKit.framework */; };
-		ABF02C111E3623500023D5EF /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ABF02C101E3623500023D5EF /* StoreKit.framework */; };
 		ABF02C131E36235D0023D5EF /* OpenGLES.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ABF02C121E36235D0023D5EF /* OpenGLES.framework */; };
 		ABF02C151E3623640023D5EF /* OpenAL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ABF02C141E3623640023D5EF /* OpenAL.framework */; };
 		ABF02F561E3627B40023D5EF /* gk_block.anm in Resources */ = {isa = PBXBuildFile; fileRef = ABF02C1C1E3627B20023D5EF /* gk_block.anm */; };
@@ -1019,7 +1017,6 @@
 
 /* Begin PBXFileReference section */
 		AB01D6C21E48C37B0089BAE2 /* transparentspb.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = transparentspb.png; sourceTree = "<group>"; };
-		AB1485501E3EDF6C00CD7613 /* Chartboost.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Chartboost.framework; path = "Digital Soccer/ext/Chartboost.framework"; sourceTree = "<group>"; };
 		AB8644461E39659300044EBC /* menumusic.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = menumusic.wav; sourceTree = "<group>"; };
 		AB8B78C81E37524F0071B69B /* templatenull.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = templatenull.png; sourceTree = "<group>"; };
 		AB8B78CC1E37830A0071B69B /* gift.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = gift.png; sourceTree = "<group>"; };
@@ -1039,7 +1036,6 @@
 		ABE7BD011E3ABCEF005D9FA8 /* ddsupport.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ddsupport.png; sourceTree = "<group>"; };
 		ABE7BD031E3AC55B005D9FA8 /* CloudKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CloudKit.framework; path = System/Library/Frameworks/CloudKit.framework; sourceTree = SDKROOT; };
 		ABE7BD051E3AC8F1005D9FA8 /* GoogleMobileAds.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GoogleMobileAds.framework; path = "Digital Soccer/ext/GoogleMobileAds.framework"; sourceTree = "<group>"; };
-		ABE7BD071E3AC9A5005D9FA8 /* Chartboost.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Chartboost.framework; path = "Digital Soccer/ext/Chartboost.framework"; sourceTree = "<group>"; };
 		ABE7BD0D1E3ACB00005D9FA8 /* GoogleMobileAds.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GoogleMobileAds.framework; path = "Digital Soccer/ext/GoogleMobileAds.framework"; sourceTree = "<group>"; };
 		ABF02BF01E3607720023D5EF /* Digital Soccer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Digital Soccer.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		ABF02BF41E3607720023D5EF /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
@@ -1052,7 +1048,6 @@
 		ABF02C061E3607720023D5EF /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		ABF02C081E3607720023D5EF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		ABF02C0E1E3623430023D5EF /* GameKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GameKit.framework; path = System/Library/Frameworks/GameKit.framework; sourceTree = SDKROOT; };
-		ABF02C101E3623500023D5EF /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		ABF02C121E36235D0023D5EF /* OpenGLES.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenGLES.framework; path = System/Library/Frameworks/OpenGLES.framework; sourceTree = SDKROOT; };
 		ABF02C141E3623640023D5EF /* OpenAL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenAL.framework; path = System/Library/Frameworks/OpenAL.framework; sourceTree = SDKROOT; };
 		ABF02C1C1E3627B20023D5EF /* gk_block.anm */ = {isa = PBXFileReference; lastKnownFileType = file; path = gk_block.anm; sourceTree = "<group>"; };
@@ -2141,7 +2136,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AB1485511E3EDF6C00CD7613 /* Chartboost.framework in Frameworks */,
 				ABE7BD041E3AC55B005D9FA8 /* CloudKit.framework in Frameworks */,
 				ABF037AC1E365D340023D5EF /* SafariServices.framework in Frameworks */,
 				ABF037AA1E365CC30023D5EF /* CoreBluetooth.framework in Frameworks */,
@@ -2160,7 +2154,6 @@
 				ABF0378E1E3658CA0023D5EF /* AdSupport.framework in Frameworks */,
 				ABF02C151E3623640023D5EF /* OpenAL.framework in Frameworks */,
 				ABF02C131E36235D0023D5EF /* OpenGLES.framework in Frameworks */,
-				ABF02C111E3623500023D5EF /* StoreKit.framework in Frameworks */,
 				ABF02C0F1E3623430023D5EF /* GameKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -2171,7 +2164,6 @@
 		ABF02BE71E3607720023D5EF = {
 			isa = PBXGroup;
 			children = (
-				AB1485501E3EDF6C00CD7613 /* Chartboost.framework */,
 				ABE7BD0D1E3ACB00005D9FA8 /* GoogleMobileAds.framework */,
 				ABF037AB1E365D340023D5EF /* SafariServices.framework */,
 				ABF037A91E365CC30023D5EF /* CoreBluetooth.framework */,
@@ -2195,7 +2187,6 @@
 				ABF0375A1E3628530023D5EF /* Default@2x.png */,
 				ABF02C141E3623640023D5EF /* OpenAL.framework */,
 				ABF02C121E36235D0023D5EF /* OpenGLES.framework */,
-				ABF02C101E3623500023D5EF /* StoreKit.framework */,
 				ABF02C0E1E3623430023D5EF /* GameKit.framework */,
 				ABF02BF21E3607720023D5EF /* Digital Soccer */,
 				ABF02BF11E3607720023D5EF /* Products */,
@@ -3715,7 +3706,6 @@
 		ABF9C7BC1E3838FA00FCC1A6 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				ABE7BD071E3AC9A5005D9FA8 /* Chartboost.framework */,
 				ABE7BD051E3AC8F1005D9FA8 /* GoogleMobileAds.framework */,
 				ABE7BD031E3AC55B005D9FA8 /* CloudKit.framework */,
 			);
@@ -3753,7 +3743,7 @@
 				TargetAttributes = {
 					ABF02BEF1E3607720023D5EF = {
 						CreatedOnToolsVersion = 7.3.1;
-						DevelopmentTeam = 29YJB36X5B;
+						DevelopmentTeam = 59Y986B896;
 						ProvisioningStyle = Automatic;
 						SystemCapabilities = {
 							com.apple.Push = {
@@ -4849,7 +4839,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -4888,7 +4878,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -4904,7 +4894,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COMPRESS_PNG_FILES = NO;
-				DEVELOPMENT_TEAM = 29YJB36X5B;
+				DEVELOPMENT_TEAM = 59Y986B896;
 				ENABLE_BITCODE = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -4920,10 +4910,10 @@
 					"$(PROJECT_DIR)/Digital\\ Soccer/sharedcode/libfreetype/include",
 				);
 				INFOPLIST_FILE = "Digital Soccer/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				OTHER_LDFLAGS = "-ObjC";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.digitaldash.Digital-Soccer";
+				OTHER_LDFLAGS = ("-ObjC", "-Wl,-ld_classic");
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mehmetakyol.Digital-Soccer";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -4940,7 +4930,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COMPRESS_PNG_FILES = NO;
-				DEVELOPMENT_TEAM = 29YJB36X5B;
+				DEVELOPMENT_TEAM = 59Y986B896;
 				ENABLE_BITCODE = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -4952,10 +4942,10 @@
 					"$(PROJECT_DIR)/Digital\\ Soccer/sharedcode/libfreetype/include",
 				);
 				INFOPLIST_FILE = "Digital Soccer/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				OTHER_LDFLAGS = "-ObjC";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.digitaldash.Digital-Soccer";
+				OTHER_LDFLAGS = ("-ObjC", "-Wl,-ld_classic");
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mehmetakyol.Digital-Soccer";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";

@@ -4917,7 +4917,7 @@
 				INFOPLIST_FILE = "Digital Soccer/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Digital Soccer";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.sports-games";
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 2.0;
 				OTHER_LDFLAGS = (
@@ -4956,7 +4956,7 @@
 				INFOPLIST_FILE = "Digital Soccer/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Digital Soccer";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.sports-games";
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 2.0;
 				OTHER_LDFLAGS = (

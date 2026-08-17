@@ -61,15 +61,23 @@
 - (void) makePurchase: (SKProduct *) product
 
 {
-    
-    if(![SKPaymentQueue canMakePayments])
-        
+
+    if(product == nil)
+
     {
-        
-        [delegate_ purchaseController: self didFailPaymentTransactionWithError: [NSError errorWithDomain: @"payMentDomain" code: 123 userInfo: [NSDictionary dictionaryWithObject: @"can not make paiments" forKey: NSLocalizedDescriptionKey]]];
-        
+
+        return;
+
     }
-    
+
+    if(![SKPaymentQueue canMakePayments])
+
+    {
+
+        [delegate_ purchaseController: self didFailPaymentTransactionWithError: [NSError errorWithDomain: @"payMentDomain" code: 123 userInfo: [NSDictionary dictionaryWithObject: @"can not make paiments" forKey: NSLocalizedDescriptionKey]]];
+
+    }
+
     SKPayment *payment = [SKPayment paymentWithProduct: product];
     
     if(payment != nil)

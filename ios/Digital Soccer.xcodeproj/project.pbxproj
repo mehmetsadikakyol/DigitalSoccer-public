@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5591E7C030336FDA00E35E4B /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5591E7BF30336FDA00E35E4B /* StoreKit.framework */; };
 		AB01D6C31E48C37B0089BAE2 /* transparentspb.png in Resources */ = {isa = PBXBuildFile; fileRef = AB01D6C21E48C37B0089BAE2 /* transparentspb.png */; };
 		AB8644471E39659300044EBC /* menumusic.wav in Resources */ = {isa = PBXBuildFile; fileRef = AB8644461E39659300044EBC /* menumusic.wav */; };
 		AB8B78C91E37524F0071B69B /* templatenull.png in Resources */ = {isa = PBXBuildFile; fileRef = AB8B78C81E37524F0071B69B /* templatenull.png */; };
@@ -1016,6 +1017,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		5591E7BF30336FDA00E35E4B /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		AB01D6C21E48C37B0089BAE2 /* transparentspb.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = transparentspb.png; sourceTree = "<group>"; };
 		AB8644461E39659300044EBC /* menumusic.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = menumusic.wav; sourceTree = "<group>"; };
 		AB8B78C81E37524F0071B69B /* templatenull.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = templatenull.png; sourceTree = "<group>"; };
@@ -2143,6 +2145,7 @@
 				ABF037A21E3659820023D5EF /* SystemConfiguration.framework in Frameworks */,
 				ABF037A01E3659770023D5EF /* MessageUI.framework in Frameworks */,
 				ABF0379E1E36596F0023D5EF /* MediaPlayer.framework in Frameworks */,
+				5591E7C030336FDA00E35E4B /* StoreKit.framework in Frameworks */,
 				ABF0379C1E3659640023D5EF /* EventKitUI.framework in Frameworks */,
 				ABF0379A1E36595B0023D5EF /* EventKit.framework in Frameworks */,
 				ABF037981E36590B0023D5EF /* CoreTelephony.framework in Frameworks */,
@@ -3706,6 +3709,7 @@
 		ABF9C7BC1E3838FA00FCC1A6 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				5591E7BF30336FDA00E35E4B /* StoreKit.framework */,
 				ABE7BD051E3AC8F1005D9FA8 /* GoogleMobileAds.framework */,
 				ABE7BD031E3AC55B005D9FA8 /* CloudKit.framework */,
 			);
@@ -3743,7 +3747,7 @@
 				TargetAttributes = {
 					ABF02BEF1E3607720023D5EF = {
 						CreatedOnToolsVersion = 7.3.1;
-						DevelopmentTeam = 59Y986B896;
+						DevelopmentTeam = 29YJB36X5B;
 						ProvisioningStyle = Automatic;
 						SystemCapabilities = {
 							com.apple.Push = {
@@ -4894,7 +4898,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COMPRESS_PNG_FILES = NO;
-				DEVELOPMENT_TEAM = 59Y986B896;
+				DEVELOPMENT_TEAM = 29YJB36X5B;
 				ENABLE_BITCODE = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -4912,8 +4916,11 @@
 				INFOPLIST_FILE = "Digital Soccer/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				OTHER_LDFLAGS = ("-ObjC", "-Wl,-ld_classic");
-				PRODUCT_BUNDLE_IDENTIFIER = "com.mehmetakyol.Digital-Soccer";
+				OTHER_LDFLAGS = (
+					"-ObjC",
+					"-Wl,-ld_classic",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.digitaldash.Digital-Soccer";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -4930,7 +4937,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COMPRESS_PNG_FILES = NO;
-				DEVELOPMENT_TEAM = 59Y986B896;
+				DEVELOPMENT_TEAM = 29YJB36X5B;
 				ENABLE_BITCODE = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -4944,8 +4951,11 @@
 				INFOPLIST_FILE = "Digital Soccer/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				OTHER_LDFLAGS = ("-ObjC", "-Wl,-ld_classic");
-				PRODUCT_BUNDLE_IDENTIFIER = "com.mehmetakyol.Digital-Soccer";
+				OTHER_LDFLAGS = (
+					"-ObjC",
+					"-Wl,-ld_classic",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.digitaldash.Digital-Soccer";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";

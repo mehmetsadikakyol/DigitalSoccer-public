@@ -683,7 +683,9 @@
             [msAengineInterface sendInt:53 : 0];
 
             NSURL *url = [ [ NSURL alloc ] initWithString: @"https://itunes.apple.com/us/developer/digital-dash/id1087558294" ];
-            [[UIApplication sharedApplication] openURL:url];
+            [[UIApplication sharedApplication] openURL:url
+                                              options:@{}
+                                    completionHandler:nil];
         }
 
         if (watchvideo != 0)
@@ -728,27 +730,37 @@
             if (pagelike == 1)
             {
                 NSURL *url = [ [ NSURL alloc ] initWithString: @"https://www.facebook.com/digitaldashgames" ];
-                [[UIApplication sharedApplication] openURL:url];
+                [[UIApplication sharedApplication] openURL:url
+                                                  options:@{}
+                                        completionHandler:nil];
             }
             else if (pagelike == 2)
             {
                 NSURL *url = [ [ NSURL alloc ] initWithString: @"https://mobile.twitter.com/digitaldashgame" ];
-                [[UIApplication sharedApplication] openURL:url];
+                [[UIApplication sharedApplication] openURL:url
+                                                  options:@{}
+                                        completionHandler:nil];
             }
             else if (pagelike == 3)
             {
                 NSURL *url = [ [ NSURL alloc ] initWithString: @"https://www.youtube.com/channel/UCb1uYys1buateRJGsSck7Bw" ];
-                [[UIApplication sharedApplication] openURL:url];
+                [[UIApplication sharedApplication] openURL:url
+                                                  options:@{}
+                                        completionHandler:nil];
             }
             else if (pagelike == 4)
             {
                 NSURL *url = [ [ NSURL alloc ] initWithString: @"https://itunes.apple.com/us/app/digital-soccer/id1153391617" ];
-                [[UIApplication sharedApplication] openURL:url];
+                [[UIApplication sharedApplication] openURL:url
+                                                  options:@{}
+                                        completionHandler:nil];
             }
             else if (pagelike == 5)
             {
                 NSURL *url = [ [ NSURL alloc ] initWithString: @"https://itunes.apple.com/app/apple-store/id1176147574?mt=8" ];
-                [[UIApplication sharedApplication] openURL:url];
+                [[UIApplication sharedApplication] openURL:url
+                                                  options:@{}
+                                        completionHandler:nil];
             }
             
         }
@@ -1760,7 +1772,7 @@
     int bitsPerPixel = 32;
     int bytesPerRow = 4 * width;
     CGColorSpaceRef colorSpaceRef = CGColorSpaceCreateDeviceRGB();
-    CGBitmapInfo bitmapInfo = kCGBitmapByteOrderDefault;
+    CGBitmapInfo bitmapInfo = kCGBitmapByteOrderDefault | kCGImageAlphaPremultipliedLast;
     CGColorRenderingIntent renderingIntent = kCGRenderingIntentDefault;
     CGImageRef imageRef = CGImageCreate(width, height, bitsPerComponent, bitsPerPixel, bytesPerRow, colorSpaceRef, bitmapInfo, provider, NULL, NO, renderingIntent);
     CGColorSpaceRelease(colorSpaceRef);

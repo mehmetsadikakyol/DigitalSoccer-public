@@ -8,13 +8,13 @@ if (localPropertiesFile.exists()) {
 
 android {
     namespace "com.digitaldash.digitalsoccer"
-    compileSdk 35
+    compileSdk 36
     ndkVersion "28.1.13356709"
 
     defaultConfig {
         applicationId "com.digitaldash.digitalsoccer"
         minSdk 23
-        targetSdk 34
+        targetSdk 36
 
 
         ndk {

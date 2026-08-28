@@ -2,35 +2,18 @@ package com.digitaldash.digitalsoccer;
 
 
 import com.google.android.gms.ads.*;
-import com.google.android.gms.auth.api.identity.BeginSignInRequest;
-import com.google.android.gms.auth.api.identity.Identity;
-import com.google.android.gms.auth.api.identity.SignInClient;
-import com.google.android.gms.auth.api.identity.SignInCredential;
-import com.google.android.gms.auth.api.signin.GoogleSignIn;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInClient;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.ConnectionResult;
-import com.google.android.gms.common.api.ApiException;
-import com.google.android.gms.common.api.GoogleApiClient;
-import com.google.android.gms.common.api.PendingResult;
-import com.google.android.gms.common.images.ImageManager;
-import com.google.android.gms.drive.Drive;
-import com.google.android.gms.games.Games;
-import com.google.android.gms.games.GamesActivityResultCodes;
-import com.google.android.gms.games.GamesStatusCodes;
+import com.google.android.gms.games.AuthenticationResult;
+import com.google.android.gms.games.PlayGames;
+import com.google.android.gms.games.PlayGamesSdk;
 import com.google.android.gms.games.SnapshotsClient;
 import com.google.android.gms.games.snapshot.Snapshot;
 import com.google.android.gms.games.snapshot.SnapshotMetadata;
 import com.google.android.gms.games.snapshot.SnapshotMetadataChange;
-import com.google.android.gms.games.snapshot.Snapshots;
 
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
-import com.google.android.gms.games.Games;
-import com.google.android.gms.games.SnapshotsClient;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.Continuation;
 
@@ -117,14 +100,6 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
-import com.chartboost.sdk.CBLocation;
-import com.chartboost.sdk.Chartboost;
-import com.chartboost.sdk.ChartboostDelegate;
-import com.chartboost.sdk.InPlay.CBInPlay;
-import com.chartboost.sdk.Libraries.CBLogging.Level;
-import com.chartboost.sdk.Model.CBError.CBClickError;
-import com.chartboost.sdk.Model.CBError.CBImpressionError;
-
 import com.android.billingclient.api.BillingClient;
 import com.android.billingclient.api.BillingClient.*;
 import com.android.billingclient.api.BillingClientStateListener;
@@ -183,9 +158,7 @@ implements SensorEventListener
 	public InterstitialAd mInterstitialAd;
 	
 	public RelativeLayout mLayout;
-	
-	public boolean mChartboostInited;
-	
+
 	public boolean mFirstStart = true;
 
 	boolean mHasPermanentMenuKey = true;
@@ -337,13 +310,13 @@ implements SensorEventListener
     
     
     	initValues();
-    	
+
     	super.onCreate(savedInstanceState);
-    	
+
+    	PlayGamesSdk.initialize(this);
+
     	initWindow();
-    	
-    	initChartboost();
-    	
+
         initEditText();
   
         initAdMob();
@@ -424,8 +397,7 @@ implements SensorEventListener
 
 
 
-		SnapshotsClient snapshotsClient =
-				Games.getSnapshotsClient(this, GoogleSignIn.getLastSignedInAccount(this));
+		SnapshotsClient snapshotsClient = PlayGames.getSnapshotsClient(this);
 
 
 		// Commit the operation
@@ -438,7 +410,7 @@ implements SensorEventListener
     void loadFromSnapshot() {
         // Display a progress dialog
         // ...
-		SnapshotsClient snapshotsClient = Games.getSnapshotsClient(this, GoogleSignIn.getLastSignedInAccount(this));
+		SnapshotsClient snapshotsClient = PlayGames.getSnapshotsClient(this);
 
 
 		// In the case of a conflict, the most recently modified version of this snapshot will be used.
@@ -482,8 +454,7 @@ implements SensorEventListener
 
 
     void saveSnapshot() {
-		SnapshotsClient snapshotsClient =
-				Games.getSnapshotsClient(this, GoogleSignIn.getLastSignedInAccount(this));
+		SnapshotsClient snapshotsClient = PlayGames.getSnapshotsClient(this);
 
 		snapshotsClient.open(mCurrentSaveName, true, SnapshotsClient.RESOLUTION_POLICY_MOST_RECENTLY_MODIFIED)
 				.addOnSuccessListener(new OnSuccessListener<SnapshotsClient.DataOrConflict<Snapshot>>() {
@@ -568,7 +539,7 @@ implements SensorEventListener
 	                    else if (i == 19)
 	                        achievement_id = "CgkIhpiy6a0SEAIQCQ";
 
-						Games.getAchievementsClient(this, GoogleSignIn.getLastSignedInAccount(this))
+						PlayGames.getAchievementsClient(this)
 								.unlock(achievement_id);
 
 						msA.Engine.game.sendAchivementStatus(i, 2);
@@ -588,14 +559,14 @@ implements SensorEventListener
 		if (bestsurvival > 0)
 		{
 			long senddata = (long)(bestsurvival);
-			Games.getLeaderboardsClient(this, GoogleSignIn.getLastSignedInAccount(this)).submitScore("CgkIhpiy6a0SEAIQEQ", senddata);
+			PlayGames.getLeaderboardsClient(this).submitScore("CgkIhpiy6a0SEAIQEQ", senddata);
 		}
 		
 	    int bestmultiplayer = msA.Engine.game.getIntData(74);
 		if (bestmultiplayer > 0)
 		{
 			long senddata = (long)(bestmultiplayer);
-			Games.getLeaderboardsClient(this, GoogleSignIn.getLastSignedInAccount(this)).submitScore("CgkIhpiy6a0SEAIQEg", senddata);
+			PlayGames.getLeaderboardsClient(this).submitScore("CgkIhpiy6a0SEAIQEg", senddata);
 
 		}
 		
@@ -603,7 +574,7 @@ implements SensorEventListener
 		if (totalscore > 499)
 		{
 			long senddata = (long)(totalscore);
-			Games.getLeaderboardsClient(this, GoogleSignIn.getLastSignedInAccount(this)).submitScore("CgkIhpiy6a0SEAIQFA", senddata);
+			PlayGames.getLeaderboardsClient(this).submitScore("CgkIhpiy6a0SEAIQFA", senddata);
 
 		}
 		
@@ -611,7 +582,7 @@ implements SensorEventListener
 		if (goalsinarow > 1)
 		{
 			long senddata = (long)(goalsinarow);
-			Games.getLeaderboardsClient(this, GoogleSignIn.getLastSignedInAccount(this)).submitScore("CgkIhpiy6a0SEAIQEw", senddata);
+			PlayGames.getLeaderboardsClient(this).submitScore("CgkIhpiy6a0SEAIQEw", senddata);
 
 		}
 		
@@ -619,7 +590,7 @@ implements SensorEventListener
 		if (totalshots > 0)
 		{
 			long senddata = (long)(totalshots);
-			Games.getLeaderboardsClient(this, GoogleSignIn.getLastSignedInAccount(this)).submitScore("CgkIhpiy6a0SEAIQFQ", senddata);
+			PlayGames.getLeaderboardsClient(this).submitScore("CgkIhpiy6a0SEAIQFQ", senddata);
 
 		}
 	   
@@ -641,11 +612,6 @@ implements SensorEventListener
     	
     	
     	msA.Engine.game.pauseEngine();
-
-    	if (mChartboostInited)
-    		Chartboost.onPause(this);
-
-
 
     	Log.i("Application", "Game Paused");
     	
@@ -669,11 +635,7 @@ implements SensorEventListener
     	
     	msA.Engine.game.sendIntData(54, (int)deltaTime);
 
-    	if (mChartboostInited)
-    		Chartboost.onResume(this);
-
-
-    	mPaused = false;    	
+    	mPaused = false;
     	
     	msA.Engine.game.resumeEngine();
     	
@@ -705,31 +667,22 @@ implements SensorEventListener
     
     
     @Override 
-    public void onBackPressed() { 
-    	
-    	boolean charthandle = false;
+    public void onBackPressed() {
 
-    	if (mChartboostInited)
-    		if (Chartboost.onBackPressed())
-    			charthandle = true;
-      
-    	if(!charthandle) 
+        // Do Here what ever you want do on back press;
+    	int canNavigate = msA.Engine.game.getIntData(10);
+    	if (canNavigate == 1)
     	{
-	        // Do Here what ever you want do on back press;
-	    	int canNavigate = msA.Engine.game.getIntData(10);
-	    	if (canNavigate == 1)
-	    	{
-	    		mView.mBackPressed = true;    		
-	    	}
-	    	else
-	    	{
-	    		// make exit request
-	    		msA.Engine.game.sendIntData(7, 1);
-	    	
-	    		
-	    	}
+    		mView.mBackPressed = true;
     	}
-    	
+    	else
+    	{
+    		// make exit request
+    		msA.Engine.game.sendIntData(7, 1);
+
+
+    	}
+
     }
     
     @Override
@@ -860,8 +813,6 @@ implements SensorEventListener
 	protected void onDestroy() 
 	{		
 		super.onDestroy();
-		if (mChartboostInited)
-			Chartboost.onDestroy(this);
 
 		if (mAdView != null)
 			mAdView.destroy();
@@ -884,52 +835,31 @@ implements SensorEventListener
 
 			 connectToGoogle();
 		 }
-		 
-		if (mChartboostInited)
-		{
-			Chartboost.onStart(this);
-			Chartboost.cacheRewardedVideo(CBLocation.LOCATION_GAME_SCREEN);
-			Chartboost.cacheMoreApps(CBLocation.LOCATION_GAME_SCREEN);
-			Chartboost.cacheInterstitial(CBLocation.LOCATION_GAME_SCREEN);
-			Log.e("msA", "mChartboost Requests done");
-		}
+
 		mFirstStart = false;
 	 }
-	
-	 
-	@Override
-	protected void onStop() 
-	{		
-		super.onStop();
-		
-		//mView.mGoogleApiClient.disconnect();
 
-		if (mChartboostInited)
-		{
-			Chartboost.onStop(this);
-		}
+
+	@Override
+	protected void onStop()
+	{
+		super.onStop();
+
+		//mView.mGoogleApiClient.disconnect();
 	}
 	
 
 
 
 
-	public static final int RC_SIGN_IN = 9001;
 	public void connectToGoogle()
 	{
-		GoogleSignInOptions signInOption =
-				new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN)
-						// Add the APPFOLDER scope for Snapshot support.
-						.requestScopes(Drive.SCOPE_APPFOLDER)
-						.build();
-
-		GoogleSignInClient signInClient = GoogleSignIn.getClient(this, signInOption);
-		signInClient.silentSignIn().addOnCompleteListener(this,
-				new OnCompleteListener<GoogleSignInAccount>() {
+		PlayGames.getGamesSignInClient(this).signIn()
+				.addOnCompleteListener(new OnCompleteListener<AuthenticationResult>() {
 					@Override
-					public void onComplete(@NonNull Task<GoogleSignInAccount> task) {
+					public void onComplete(@NonNull Task<AuthenticationResult> task) {
 						mView.mSignInProgress = false;
-						if (task.isSuccessful()) {
+						if (task.isSuccessful() && task.getResult().isAuthenticated()) {
 
 							if (mView.mSurfaceCreated)
 							{
@@ -948,35 +878,46 @@ implements SensorEventListener
 
 							if (mView.mSurfaceCreated)
 								msA.Engine.game.sendIntData(20, 0);
+
+							if (mView.mSignInClicked)
+							{
+								AlertDialog.Builder dlgAlert  = new AlertDialog.Builder(mView.mContext);
+								dlgAlert.setMessage("Could not sign in G+.");
+								dlgAlert.setTitle("Digital Soccer");
+								dlgAlert.setPositiveButton("Ok",
+										new DialogInterface.OnClickListener() {
+											public void onClick(DialogInterface dialog, int which) {
+												//dismiss the dialog
+											}
+										});
+								dlgAlert.setCancelable(true);
+								dlgAlert.create().show();
+							}
 						}
 					}
 				});
 	}
 	public void showSavedGamesUI() {
 
-		/*int maxNumberOfSavedGamesToShow = 5;
-		Intent savedGamesIntent = Games.Snapshots.getSelectSnapshotIntent(mView.mGoogleApiClient,
-				"Saved Games", true, true, maxNumberOfSavedGamesToShow);
-		startActivityForResult(savedGamesIntent, RC_SAVED_GAMES);
-*/
+		PlayGames.getGamesSignInClient(this).isAuthenticated().addOnCompleteListener(new OnCompleteListener<AuthenticationResult>() {
+			@Override
+			public void onComplete(@NonNull Task<AuthenticationResult> task) {
+				if (task.isSuccessful() && task.getResult().isAuthenticated()) {
+					SnapshotsClient snapshotsClient = PlayGames.getSnapshotsClient(DigitalSoccerActivity.this);
+					int maxNumberOfSavedGamesToShow = 5;
 
-		GoogleSignInAccount signInAccount = GoogleSignIn.getLastSignedInAccount(this);
-		if (signInAccount != null) {
-			SnapshotsClient snapshotsClient =
-					Games.getSnapshotsClient(this, signInAccount);
-			int maxNumberOfSavedGamesToShow = 5;
+					Task<Intent> intentTask = snapshotsClient.getSelectSnapshotIntent(
+							"Saved Games", true, true, maxNumberOfSavedGamesToShow);
 
-			Task<Intent> intentTask = snapshotsClient.getSelectSnapshotIntent(
-					"Saved Games", true, true, maxNumberOfSavedGamesToShow);
-
-			intentTask.addOnSuccessListener(new OnSuccessListener<Intent>() {
-				@Override
-				public void onSuccess(Intent intent) {
-					startActivityForResult(intent, RC_SAVED_GAMES);
+					intentTask.addOnSuccessListener(new OnSuccessListener<Intent>() {
+						@Override
+						public void onSuccess(Intent intent) {
+							startActivityForResult(intent, RC_SAVED_GAMES);
+						}
+					});
 				}
-			});
-		}
-
+			}
+		});
 
 	}
 	  @Override    protected void onRestart()
@@ -989,10 +930,10 @@ implements SensorEventListener
 	    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 	       
 	    	 if (data != null) {
-	    	        if (data.hasExtra(Snapshots.EXTRA_SNAPSHOT_METADATA)) {
+	    	        if (data.hasExtra(SnapshotsClient.EXTRA_SNAPSHOT_METADATA)) {
 	    	            // Load a snapshot.
 	    	            SnapshotMetadata snapshotMetadata = (SnapshotMetadata)
-	    	            		data.getParcelableExtra(Snapshots.EXTRA_SNAPSHOT_METADATA);
+	    	            		data.getParcelableExtra(SnapshotsClient.EXTRA_SNAPSHOT_METADATA);
 	    	           
 	    	            mCurrentSaveName = snapshotMetadata.getUniqueName();
 
@@ -1002,7 +943,7 @@ implements SensorEventListener
 	    	            loadFromSnapshot();
 	    	            
 	    	            
-	    	        } else if (data.hasExtra(Snapshots.EXTRA_SNAPSHOT_NEW)) {
+	    	        } else if (data.hasExtra(SnapshotsClient.EXTRA_SNAPSHOT_NEW)) {
 	    	            // Create a new snapshot named with a unique string
 	    	            String unique = new BigInteger(281, new Random()).toString(13);
 	    	           
@@ -1017,40 +958,6 @@ implements SensorEventListener
 	    	        }
 	    	    }
 
-			if (requestCode == RC_SIGN_IN) {
-				Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
-				try {
-					// Başarılı oturum açma
-					GoogleSignInAccount account = task.getResult(ApiException.class);
-					Log.d("SignIn", "Giriş başarılı! Kullanıcı: " + account.getDisplayName());
-					if (mView.mSurfaceCreated)
-						msA.Engine.game.sendIntData(20, 1);
-
-				} catch (ApiException e) {
-					Log.e("SignIn", "Giriş başarısız. Hata kodu: " + e.getStatusCode());
-
-
-					if (mView.mSignInClicked)
-					{
-						AlertDialog.Builder dlgAlert  = new AlertDialog.Builder(mView.mContext);
-						//dlgAlert.setMessage("Could not sign in G+. Error Code : " + resultCode);
-						dlgAlert.setMessage("Could not sign in G+.");
-						dlgAlert.setTitle("Digital Soccer");
-						dlgAlert.setPositiveButton("Ok",
-								new DialogInterface.OnClickListener() {
-									public void onClick(DialogInterface dialog, int which) {
-										//dismiss the dialog
-									}
-								});
-						dlgAlert.setCancelable(true);
-						dlgAlert.create().show();
-					}
-
-					if (mView.mSurfaceCreated)
-						msA.Engine.game.sendIntData(20, 0);
-				}
-			}
-	        
  	    }
 
 
@@ -1062,9 +969,7 @@ implements SensorEventListener
 			mUsesAccelerometer = false;
 			
 	    	mInitialized = false;
-	    	
-	    	mChartboostInited = false;
-	    	
+
 	    	mExited = false;
 	    	
 	    	mSensorRegistered = false;    	
@@ -1113,28 +1018,6 @@ implements SensorEventListener
 		}
 		
 	   
-		public void initChartboost()
-		{
-			try
-			{
-				mChartboostInited = true;
-				Chartboost.startWithAppId(this, "<CHARTBOOST_APP_ID>", "<CHARTBOOST_APP_SIGNATURE>");
-				Chartboost.setDelegate(delegate);
-				Chartboost.onCreate(this);
-				Log.e("msA", "mChartboostInited");
-				msA.Engine.game.sendIntData(31, 1);
-
-
-			}
-			catch (Exception e)
-			{
-				mChartboostInited = false;
-			}
-
-
-		}
-	
-		
 		@SuppressWarnings("deprecation")
 		public void initAccelerometer()
 		{ 
@@ -1392,170 +1275,6 @@ implements SensorEventListener
 		
 	
 	    
-	    private ChartboostDelegate delegate = new ChartboostDelegate() {
-
-			@Override
-			public boolean shouldRequestInterstitial(String location) {
-				//Log.i(TAG, "SHOULD REQUEST INTERSTITIAL '"+ (location != null ? location : "null"));		
-				return true;
-			}
-		
-			@Override
-			public boolean shouldDisplayInterstitial(String location) {
-				//Log.i(TAG, "SHOULD DISPLAY INTERSTITIAL '"+ (location != null ? location : "null"));
-				return true;
-			}
-		
-			@Override
-			public void didCacheInterstitial(String location) {
-				if (Chartboost.hasInterstitial(CBLocation.LOCATION_GAME_SCREEN))
-				{
-					msA.Engine.game.sendIntData(44, 1);
-				}
-			}
-		
-			@Override
-			public void didFailToLoadInterstitial(String location, CBImpressionError error) {
-				Log.e("Chartboost", "didFailToLoadInterstitial");
-				msA.Engine.game.resumeEngine();
-				msA.Engine.game.sendIntData(44, 0);
-			}
-		
-			@Override
-			public void didDismissInterstitial(String location) {
-				
-			}
-		
-			@Override
-			public void didCloseInterstitial(String location) {
-				// user reklami kapadi
-				if (mView.mCloseAds)
-					exitFromGame();
-			}
-		
-			@Override
-			public void didClickInterstitial(String location) {
-				// user reklama tikladi
-				//if (mView.mCloseAds)
-					//exitFromGame();
-			}
-		
-			@Override
-			public void didDisplayInterstitial(String location) {
-				
-			}
-		
-			@Override
-			public boolean shouldRequestMoreApps(String location) {
-				//Log.i(TAG, "SHOULD REQUEST MORE APPS: " +  (location != null ? location : "null"));
-				return true;
-			}
-		
-			@Override
-			public boolean shouldDisplayMoreApps(String location) {
-				//Log.i(TAG, "SHOULD DISPLAY MORE APPS: " +  (location != null ? location : "null"));
-				return true;
-			}
-		
-			@Override
-			public void didFailToLoadMoreApps(String location, CBImpressionError error) {
-				//Log.i(TAG, "DID FAIL TO LOAD MOREAPPS " +  (location != null ? location : "null")+ " Error: "+ error.name());
-				//Toast.makeText(getApplicationContext(), "MORE APPS REQUEST FAILED - " + error.name(), Toast.LENGTH_SHORT).show();
-			}
-		
-			@Override
-			public void didCacheMoreApps(String location) {
-				Log.e("MORE MORE", "READY READY");
-				mView.mMoreAppsReady = true;
-				//Log.i(TAG, "DID CACHE MORE APPS: " +  (location != null ? location : "null"));
-			}
-		
-			@Override
-			public void didDismissMoreApps(String location) {
-				//Log.i(TAG, "DID DISMISS MORE APPS " +  (location != null ? location : "null"));
-			}
-		
-			@Override
-			public void didCloseMoreApps(String location) {
-				//Log.i(TAG, "DID CLOSE MORE APPS: "+  (location != null ? location : "null"));
-			}
-		
-			@Override
-			public void didClickMoreApps(String location) {
-				//Log.i(TAG, "DID CLICK MORE APPS: "+  (location != null ? location : "null"));
-			}
-		
-			@Override
-			public void didDisplayMoreApps(String location) {
-				//Log.i(TAG, "DID DISPLAY MORE APPS: " +  (location != null ? location : "null"));
-			}
-		
-			@Override
-			public void didFailToRecordClick(String uri, CBClickError error) {
-				//Log.i(TAG, "DID FAILED TO RECORD CLICK " + (uri != null ? uri : "null") + ", error: " + error.name());
-				//Toast.makeText(getApplicationContext(), "FAILED TO RECORD CLICK " + (uri != null ? uri : "null") + ", error: " + error.name(), Toast.LENGTH_SHORT).show();
-			}
-		
-			@Override
-			public boolean shouldDisplayRewardedVideo(String location) {
-				//Log.i(TAG, String.format("SHOULD DISPLAY REWARDED VIDEO: '%s'",  (location != null ? location : "null")));
-				return true;
-			}
-		
-			@Override
-			public void didCacheRewardedVideo(String location) 
-			{
-				Log.e("msA", "videolar haziiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiir");
-				if (Chartboost.hasRewardedVideo(CBLocation.LOCATION_GAME_SCREEN))
-				{
-					msA.Engine.game.sendIntData(50, 1);
-				}
-				
-			}
-		
-			@Override
-			public void didFailToLoadRewardedVideo(String location,
-					CBImpressionError error) {
-				//Log.i(TAG, String.format("DID FAIL TO LOAD REWARDED VIDEO: '%s', Error:  %s",  (location != null ? location : "null"), error.name()));
-				//Toast.makeText(getApplicationContext(), String.format("DID FAIL TO LOAD REWARDED VIDEO '%s' because %s", location, error.name()), Toast.LENGTH_SHORT).show();
-			}
-		
-			@Override
-			public void didDismissRewardedVideo(String location) {
-				//Log.i(TAG, String.format("DID DISMISS REWARDED VIDEO '%s'",  (location != null ? location : "null")));
-			}
-		
-			@Override
-			public void didCloseRewardedVideo(String location) {
-				//Log.i(TAG, String.format("DID CLOSE REWARDED VIDEO '%s'",  (location != null ? location : "null")));
-			}
-		
-			@Override
-			public void didClickRewardedVideo(String location) {
-				//Log.i(TAG, String.format("DID CLICK REWARDED VIDEO '%s'",  (location != null ? location : "null")));
-			}
-		
-			@Override
-			public void didCompleteRewardedVideo(String location, int reward) {
-				
-				msA.Engine.game.sendIntData(41, reward);
-			}
-			
-			@Override
-			public void didDisplayRewardedVideo(String location) {
-				//Log.i(TAG, String.format("DID DISPLAY REWARDED VIDEO '%s' FOR REWARD", location));
-			}
-			
-			@Override
-			public void willDisplayVideo(String location) {
-				//Log.i(TAG, String.format("WILL DISPLAY VIDEO '%s", location));
-			}
-			
-		};
-
-
-
-
 
 
 

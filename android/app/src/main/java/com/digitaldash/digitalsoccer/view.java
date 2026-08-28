@@ -26,13 +26,7 @@ import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
-import com.google.android.gms.auth.api.signin.GoogleSignIn;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInClient;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.GoogleApiClient;
-import com.google.android.gms.drive.Drive;
-import com.google.android.gms.games.Games;
+import com.google.android.gms.games.PlayGames;
 
 
 
@@ -68,12 +62,6 @@ import android.provider.Settings.System;
 import androidx.annotation.NonNull;
 import androidx.core.content.FileProvider;
 
-import com.chartboost.sdk.CBLocation;
-import com.chartboost.sdk.Chartboost;
-import com.chartboost.sdk.ChartboostDelegate;
-import com.chartboost.sdk.Libraries.CBLogging.Level;
-import com.chartboost.sdk.Model.CBError.CBClickError;
-import com.chartboost.sdk.Model.CBError.CBImpressionError;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
@@ -102,8 +90,6 @@ public class view extends GLSurfaceView {
 	public float mSensorX;
 	public float mSensorY;
 	public float mSensorZ;
-	
-	public boolean mMoreAppsReady = false;
 	
 	public boolean mBackPressed;
 	
@@ -485,57 +471,32 @@ public class view extends GLSurfaceView {
             	{
             		mOperationType = operation;
             	}
-            	public void run() 
+            	public void run()
             	{
             		if (mOperationType == 1)
             		{
 
             				if (!mView.mSignInProgress)
             				{
-            					
+
             					mView.mSignInClicked = true;
             					mView.mSignInProgress = true;
 
-
-
-
-								final DigitalSoccerActivity act = (DigitalSoccerActivity)mView.mContext;
-								//94:43:49:9D:B8:DE:F3:B4:84:04:80:9C:32:FA:14:C7:14:82:88:70 bu idi debug
-								//DD:0E:A6:15:6D:1A:22:58:B6:BF:1A:05:CE:0F:6D:24:43:22:58:40 bu release idi
-
-								GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN)
-										.requestScopes(Drive.SCOPE_APPFOLDER).build();
-
-								GoogleSignInClient googleSignInClient = GoogleSignIn.getClient(act, gso);
-
-								// Kullanıcıyı giriş yapmaya yönlendir
-								Intent signInIntent = googleSignInClient.getSignInIntent();
-								act.startActivityForResult(signInIntent, act.RC_SIGN_IN);
-
+								act.connectToGoogle();
 							}
 
-            		} 
+            		}
             		else if(mOperationType == 2)
             		{
 
-						GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_GAMES_SIGN_IN)
-								.requestScopes(Drive.SCOPE_APPFOLDER).build();
-						GoogleSignInClient googleSignInClient = GoogleSignIn.getClient(act, gso);
+						mView.mSignInClicked = false;
+						mView.mSignInProgress = false;
 
-						googleSignInClient.signOut()
-								.addOnCompleteListener(new OnCompleteListener<Void>() {
-									@Override
-									public void onComplete(@NonNull Task<Void> task) {
-										mView.mSignInClicked = false;
-										mView.mSignInProgress = false;
-
-										// show sign-in button, hide the sign-out button
-										msA.Engine.game.sendIntData(20, 0);
-									}
-								});
+						// show sign-in button, hide the sign-out button
+						msA.Engine.game.sendIntData(20, 0);
 
             		}
-            		
+
             	}
             }
 			
@@ -595,28 +556,20 @@ public class view extends GLSurfaceView {
 
             		}
             		else if (reqType == 2)
-    				{					
+    				{
     					mView.mCloseAds = false;
-    					if (Chartboost.hasInterstitial(CBLocation.LOCATION_GAME_SCREEN))
-    						Chartboost.showInterstitial(CBLocation.LOCATION_GAME_SCREEN);
-    					
-    					Chartboost.cacheInterstitial(CBLocation.LOCATION_GAME_SCREEN);				
     				}
             		else if (reqType == 4)
-    				{					
-    					
-    					if (Chartboost.hasInterstitial(CBLocation.LOCATION_GAME_SCREEN))
-    						Chartboost.showInterstitial(CBLocation.LOCATION_GAME_SCREEN);
-				
+    				{
+    					// no ad available (Chartboost removed) - exit straight away
+    					act.exitFromGame();
     				}
             		if (reqType == 3)
-            		{	
+            		{
             			if (mInterstitialAd == null)
 	            		{
 		            		//TODOMSA
 	            		}
-	            		if (act.mChartboostInited)
-    						Chartboost.cacheInterstitial(CBLocation.LOCATION_GAME_SCREEN);	
             		}
             	
             	}
@@ -631,29 +584,20 @@ public class view extends GLSurfaceView {
             		
             		
             	}
-            	public void run() 
+            	public void run()
             	{
-            		try 
-	    			{    					
-	    				Thread.sleep(100);					
-	    			} 
-	    			catch (InterruptedException e) 
+            		try
 	    			{
-	    				
-	   
+	    				Thread.sleep(100);
+	    			}
+	    			catch (InterruptedException e)
+	    			{
+
+
             		}
-            	
-    				if (Chartboost.hasMoreApps(CBLocation.LOCATION_GAME_SCREEN) && mView.mMoreAppsReady)
-    				{
-    					Chartboost.showMoreApps(CBLocation.LOCATION_GAME_SCREEN);
-    				
-    					Chartboost.cacheMoreApps(CBLocation.LOCATION_GAME_SCREEN);
-    				}
-    				else
-    				{
-    					mView.mContext.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/developer?id=Digital+Dash")));					
-    				}
-            	
+
+    				mView.mContext.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/developer?id=Digital+Dash")));
+
             	}
             }
 			
@@ -697,7 +641,7 @@ public class view extends GLSurfaceView {
 	        					act.sendHighScores();
 	        					
 	        					int REQUEST_LEADERBOARD = 1;
-								Games.getLeaderboardsClient(act, GoogleSignIn.getLastSignedInAccount(act))
+								PlayGames.getLeaderboardsClient(act)
 										.getAllLeaderboardsIntent()
 										.addOnSuccessListener(new OnSuccessListener<Intent>() {
 											@Override
@@ -722,7 +666,7 @@ public class view extends GLSurfaceView {
 	        					
 	        					int REQUEST_ACHIEVEMENTS = 2;
 
-								Games.getAchievementsClient(act, GoogleSignIn.getLastSignedInAccount(act))
+								PlayGames.getAchievementsClient(act)
 										.getAchievementsIntent()
 										.addOnSuccessListener(intent -> act.startActivityForResult(intent, RC_ACHIEVEMENTS_UI))
 										.addOnFailureListener(e -> Log.e("ACHV", "Error showing achievements", e));
@@ -750,32 +694,9 @@ public class view extends GLSurfaceView {
             		reqType = req;
             		
             	}
-            	public void run() 
+            	public void run()
             	{
-            		
-            		
-            		try 
-    				{    					
-    					Thread.sleep(100);					
-    				} 
-    				catch (InterruptedException e) 
-    				{
-    					
-    				}
-            		if (reqType == 1)
-        			{
-        				if (Chartboost.hasRewardedVideo(CBLocation.LOCATION_GAME_SCREEN)) 
-        				{
-        				    Chartboost.showRewardedVideo(CBLocation.LOCATION_GAME_SCREEN);
-        				    Chartboost.cacheRewardedVideo(CBLocation.LOCATION_GAME_SCREEN);
-        				}
-        				else 
-        				{
-        				    // We don't have a cached video right now, but try to get one for next time
-        				    Chartboost.cacheRewardedVideo(CBLocation.LOCATION_GAME_SCREEN);
-        				}
-
-        			}	
+            		// no rewarded video ad network wired up (Chartboost removed)
             	}
             }
 			

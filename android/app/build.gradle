@@ -63,6 +63,8 @@ def ndkBuildExe = org.gradle.internal.os.OperatingSystem.current().isWindows() ?
 def ndkDirProvider = androidComponents.sdkComponents.ndkDirectory
 
 task buildNative(type: Exec, description: 'Compile JNI source via NDK') {
+    inputs.dir file('src/main/jni')
+    outputs.dir file('src/main/libs')
     commandLine "${ndkDirProvider.get().asFile.absolutePath}/$ndkBuildExe",
             '-C', file('src/main/jni').absolutePath, // Change src/main/jni the relative path to your jni source
             '-j', Runtime.runtime.availableProcessors(),
@@ -78,9 +80,7 @@ task cleanNative(type: Exec, description: 'Clean JNI object files') {
 
 clean.dependsOn 'cleanNative'
 
-tasks.withType(JavaCompile) {
-    compileTask -> compileTask.dependsOn buildNative
-}
+preBuild.dependsOn buildNative
 
 configurations.all {
     exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
@@ -92,6 +92,7 @@ dependencies {
 
   //  implementation "com.google.android.gms:play-services-ads-identifier:11.0.0"
 
+    implementation 'androidx.core:core:1.15.0'
     implementation 'com.google.android.gms:play-services-base:18.2.0'
     implementation 'com.google.android.gms:play-services-ads:22.3.0'
     implementation 'com.google.android.gms:play-services-games-v2:22.0.0'
@@ -101,4 +102,6 @@ dependencies {
 
 // Billing Library'nin en son sürümü
     implementation "com.android.billingclient:billing:9.1.0"
+
+    implementation "com.squareup.okhttp3:okhttp:5.4.0"
 }

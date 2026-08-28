@@ -117,9 +117,7 @@ public class view extends GLSurfaceView {
 	public String mNickNameFromEngine;
 	
 	public boolean mSendInitAgain;
-	
-	public boolean mRoomClosed;
-	
+
 	public boolean mCloseAds;
 		
 	public int mMessageSendTryCount;
@@ -152,9 +150,7 @@ public class view extends GLSurfaceView {
         mNickNameFromEngine = ""; 
         
         mCloseAds = false;
-        
-        mRoomClosed = true;
-        
+
         mSurfaceCreateMessageTaken = false;
         
         mSendInitAgain = false;
@@ -918,7 +914,11 @@ public class view extends GLSurfaceView {
 			if (reqDisconnect != 0)
 			{
 				msA.Engine.game.sendIntData(66, 0);
-				//act.runOnUiThread(new MultiplayerRunnable(4));
+				act.runOnUiThread(new Runnable() {
+					public void run() {
+						act.closeMultiplayerConnection();
+					}
+				});
 			}
 
 			
@@ -972,18 +972,12 @@ public class view extends GLSurfaceView {
 			}
 			if (reqAutoMatch != 0)
 			{
-				msA.Engine.game.sendIntData(60, 0);	
-				try
-				{								
-
-					act.runOnUiThread(new UpdateGoogleIn(1));
-
-				}
-				catch(Exception e)
-				{
-
-				} 
-				
+				msA.Engine.game.sendIntData(60, 0);
+				act.runOnUiThread(new Runnable() {
+					public void run() {
+						act.connectMultiplayer();
+					}
+				});
 			}
 			
 			
@@ -1168,11 +1162,11 @@ public class view extends GLSurfaceView {
 			if (shotconfirmdataready != 0)
 			{
 				msA.Engine.game.sendIntData(64, 0);
-				
-				if (!mView.mRoomClosed)
-				{
-
-				}
+				act.runOnUiThread(new Runnable() {
+					public void run() {
+						act.sendMultiplayerShotConfirm();
+					}
+				});
 			}
     		
     	}

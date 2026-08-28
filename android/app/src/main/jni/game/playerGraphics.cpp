@@ -500,7 +500,8 @@ void playerGraphics::load()
 	mPlayerModel->setActiveAnimationId(PlayerIdle1);
 
 	mDynamicTextureGoalKeeper = fileManager::loadTexture("assets/textures/gkshirtnum.png");
-	
+	mDynamicRivalTexture = fileManager::loadTexture("assets/textures/gkshirtnum.png");
+
 
 }
 
@@ -808,5 +809,7 @@ void playerGraphics::restoreGPUDatas()
 	mDynamicTexture = mPlayerModel->getMesh(0)->getTexture(1);
 
 	mDynamicTextureGoalKeeper = fileManager::loadTexture("assets/textures/gkshirtnum.png");
-	
+	if (mDynamicRivalTexture == NULL)
+		mDynamicRivalTexture = fileManager::loadTexture("assets/textures/gkshirtnum.png");
+
 }

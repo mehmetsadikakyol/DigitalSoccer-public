@@ -20,7 +20,7 @@
 @class GADBannerView, GADRequest;
 
 
-@interface GameViewController : GLKViewController <GADBannerViewDelegate, GKGameCenterControllerDelegate, GKMatchmakerViewControllerDelegate, GKMatchDelegate, GKLocalPlayerListener>
+@interface GameViewController : GLKViewController <GADBannerViewDelegate, GKGameCenterControllerDelegate, GKLocalPlayerListener>
 {
     
     UITextField* textNickname;
@@ -44,15 +44,7 @@
     bool mSensorRegistered;
     
     bool mSignedIn;
-    
-    bool mRoomClosed;
-    
-    bool mMatchStarted;
-    
-    bool mRivalTextureSended;
-    
-    int mMessageSendTryCount;
-    
+
     bool mSignInOperationActive;
     
    
@@ -72,8 +64,6 @@
 @property UIView *mView;
 
 @property (nonatomic, retain) GADBannerView *adBanner;
-
-@property (nonatomic, strong) GKMatch *match;
 
 @property ScoreRefresher *mScoreRefresher;
 

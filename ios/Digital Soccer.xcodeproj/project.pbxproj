@@ -24,6 +24,7 @@
 		ABDFEF9E1E784AA800D11A58 /* soundon.png in Resources */ = {isa = PBXBuildFile; fileRef = ABDFEF9A1E784AA800D11A58 /* soundon.png */; };
 		ABDFEF9F1E784AA800D11A58 /* soundondown.png in Resources */ = {isa = PBXBuildFile; fileRef = ABDFEF9B1E784AA800D11A58 /* soundondown.png */; };
 		ABE7BD001E39FD35005D9FA8 /* ScoreRefresher.m in Sources */ = {isa = PBXBuildFile; fileRef = ABE7BCFF1E39FD35005D9FA8 /* ScoreRefresher.m */; };
+		98355320FB6512B67D28E0AD /* CloudflareMatchClient.m in Sources */ = {isa = PBXBuildFile; fileRef = A410606A0590D005327A7F44 /* CloudflareMatchClient.m */; };
 		ABE7BD021E3ABCEF005D9FA8 /* ddsupport.png in Resources */ = {isa = PBXBuildFile; fileRef = ABE7BD011E3ABCEF005D9FA8 /* ddsupport.png */; };
 		ABE7BD041E3AC55B005D9FA8 /* CloudKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ABE7BD031E3AC55B005D9FA8 /* CloudKit.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		ABE7BD0E1E3ACB00005D9FA8 /* GoogleMobileAds.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ABE7BD0D1E3ACB00005D9FA8 /* GoogleMobileAds.framework */; };
@@ -1035,6 +1036,8 @@
 		ABDFEF9B1E784AA800D11A58 /* soundondown.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = soundondown.png; sourceTree = "<group>"; };
 		ABE7BCFE1E39FD35005D9FA8 /* ScoreRefresher.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ScoreRefresher.h; sourceTree = "<group>"; };
 		ABE7BCFF1E39FD35005D9FA8 /* ScoreRefresher.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ScoreRefresher.m; sourceTree = "<group>"; };
+		699B5C3FFF72099AA2486CBF /* CloudflareMatchClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CloudflareMatchClient.h; sourceTree = "<group>"; };
+		A410606A0590D005327A7F44 /* CloudflareMatchClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CloudflareMatchClient.m; sourceTree = "<group>"; };
 		ABE7BD011E3ABCEF005D9FA8 /* ddsupport.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ddsupport.png; sourceTree = "<group>"; };
 		ABE7BD031E3AC55B005D9FA8 /* CloudKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CloudKit.framework; path = System/Library/Frameworks/CloudKit.framework; sourceTree = SDKROOT; };
 		ABE7BD051E3AC8F1005D9FA8 /* GoogleMobileAds.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GoogleMobileAds.framework; path = "Digital Soccer/ext/GoogleMobileAds.framework"; sourceTree = "<group>"; };
@@ -2210,6 +2213,8 @@
 			children = (
 				ABE7BCFE1E39FD35005D9FA8 /* ScoreRefresher.h */,
 				ABE7BCFF1E39FD35005D9FA8 /* ScoreRefresher.m */,
+				699B5C3FFF72099AA2486CBF /* CloudflareMatchClient.h */,
+				A410606A0590D005327A7F44 /* CloudflareMatchClient.m */,
 				ABF9C7BB1E38378B00FCC1A6 /* Digital Soccer.entitlements */,
 				ABF037AD1E3669880023D5EF /* InAppPurchaseController.h */,
 				ABF037AE1E3669880023D5EF /* InAppPurchaseController.m */,
@@ -4686,6 +4691,7 @@
 				ABF036201E3627E70023D5EF /* ftcache.c in Sources */,
 				ABF0370E1E3627E70023D5EF /* font.cpp in Sources */,
 				ABE7BD001E39FD35005D9FA8 /* ScoreRefresher.m in Sources */,
+				98355320FB6512B67D28E0AD /* CloudflareMatchClient.m in Sources */,
 				ABF036FE1E3627E70023D5EF /* type42.c in Sources */,
 				ABF037191E3627E70023D5EF /* scene.cpp in Sources */,
 				ABF035D01E3627E70023D5EF /* shotInputs.cpp in Sources */,

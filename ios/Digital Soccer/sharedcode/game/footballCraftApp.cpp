@@ -735,9 +735,7 @@ void footballCraftApp::step()
 				return;
 			}
 
-#ifndef IS_IOS
-           labelAutoMatchTimer->mVisible = true;
-#endif
+			labelAutoMatchTimer->mVisible = true;
 		
 			int it = mAutoMatchTimer;
 			std::stringstream ss;

@@ -590,6 +590,9 @@ void multi_tapped(float x, float y, float u, float v)
 #ifndef IS_IOS
     men->buttonAutoMatch->mVisible = true;
     men->buttonInvite->mVisible = true;
+#else
+    men->buttonAutoMatch->mVisible = true;
+    men->buttonInvite->mVisible = false; // GameKit invite removed - Auto Match now uses the cross-platform relay
 #endif
 	
 
@@ -654,7 +657,7 @@ void challenge_tapped(float x, float y, float u, float v, bool playSound)
 
 
 	men->buttonTournament->mVisible = true;
-	//men->buttonMultiPlayer->mVisible = true;
+	men->buttonMultiPlayer->mVisible = true;
 	men->buttonSurvival->mVisible = true;
 	men->buttonWallKick->mVisible = true;
     men->buttonCustomDistance->mVisible = true;
@@ -875,7 +878,7 @@ void playMenu::createComponents()
 	buttonSurvival->mTouchDown = survival_tapped;
 	buttonSurvival->mVerticalTextOffset = hofm * 0.265f;
 
-	buttonWallKick = createTapButton(hofm, aspect, 0.24 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
+	buttonWallKick = createTapButton(hofm, aspect, 0.56 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonWallKick->mFont = mSmallFont;
 	buttonWallKick->setIconTextureName("assets/gui/images/wallkick.png", 0.5, -0.03);
 	buttonWallKick->mText = "Wall Kick";
@@ -896,7 +899,7 @@ void playMenu::createComponents()
 	buttonHitTargets->mTouchDown = hittargets_tapped;
 	buttonHitTargets->mVerticalTextOffset = hofm * 0.265f;
 
-	buttonCustomDistance = createTapButton(hofm, aspect, 0.56 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
+	buttonCustomDistance = createTapButton(hofm, aspect, 0.72 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonCustomDistance->mFont = mSmallFont;
 	buttonCustomDistance->setIconTextureName("assets/gui/images/distance.png", 0.48, -0.03);
 	buttonCustomDistance->mText = "Distance";

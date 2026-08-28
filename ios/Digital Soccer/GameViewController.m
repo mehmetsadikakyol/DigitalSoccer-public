@@ -10,6 +10,7 @@
 #import "msAengineInterface.h"
 #import "GADBannerView.h"
 #import "GADInterstitial.h"
+#import "CloudflareMatchClient.h"
 
 @interface GameViewController () {
 }
@@ -45,22 +46,12 @@
 
 -(void)updateAchievement : (NSString*) achievementId : (int) index;
 
--(void)findAutoMatch : (int)numPlayers;
-
--(void)closeRoom;
-
--(void)sendShootConfrimData;
-
--(void)sendNetworkInitInfo;
-
--(void)retreivePlayerInfos;
-
 -(void)sendScreenShot;
 
 
 - (UIImage *)drawGlToImage;
 
-@property (nonatomic, strong) NSString* mOwnerId;
+@property (nonatomic, strong) CloudflareMatchClient *matchClient;
 
 @end
 
@@ -248,12 +239,12 @@
 
     mSignedIn = false;
     mSignInOperationActive = false;
-    mMatchStarted = false;
-    mRoomClosed = true;
     _leaderboardIdentifier = @"";
-    
+
     [self authenticateLocalPlayer];
-    
+
+    self.matchClient = [[CloudflareMatchClient alloc] init];
+
     self.mScoreRefresher = [[ScoreRefresher alloc]init];
     
     [self doInternetProcess];
@@ -580,14 +571,16 @@
     if (statusdataready != 0)
     {
         [msAengineInterface sendInt:64 : 0];
-        
-        if (mRoomClosed == false)
-        {
-            mMessageSendTryCount = 0;
-            [self sendShootConfrimData];
-        }
+        [self.matchClient sendShotConfirm];
     }
-    
+
+    if (self.matchClient.pendingRivalInfo)
+    {
+        self.matchClient.pendingRivalInfo = NO;
+        NSString *rivalNick = [msAengineInterface getWideString:82];
+        [msAengineInterface sendNickName:rivalNick :1];
+    }
+
 }
 
 
@@ -611,9 +604,8 @@
         int gamecenterVisReq = [msAengineInterface getInt:6];
         int interstitialvis = [msAengineInterface getInt:47];
         //int singoperation = [msAengineInterface getInt:21];
-        //int reqAutoMatch = [msAengineInterface getInt:60];
+        int reqAutoMatch = [msAengineInterface getInt:60];
         int reqDisconnect = [msAengineInterface getInt:66];
-        int reqInvite = [msAengineInterface getInt:67];
         //int reqHandleInvites = [msAengineInterface getInt:71];
         int pagelike = [msAengineInterface getInt:39];
         int watchvideo = [msAengineInterface getInt:40];
@@ -790,27 +782,17 @@
         
 
 
-        if (reqInvite != 0)
+        if (reqAutoMatch != 0)
         {
-            [msAengineInterface sendInt:67:0];
-            if (mSignedIn == true)
-            {
-                mRivalTextureSended = false;
-                int minPlayers = 2;
-                
-                [self findAutoMatch: minPlayers];
-            }
-            else
-            {
-                [self authenticateLocalPlayer];
-            }
+            [msAengineInterface sendInt:60:0];
+            [self.matchClient connect];
         }
 
-        
+
         if (reqDisconnect != 0)
         {
             [msAengineInterface sendInt:66:0];
-            [self closeRoom];
+            [self.matchClient close];
         }
         
    
@@ -984,14 +966,10 @@
             if ([GKLocalPlayer localPlayer].authenticated)
             {
                 [[GKLocalPlayer localPlayer] registerListener:self];
-                
-                
-                _mOwnerId = localPlayer.playerID;
+
                 mSignedIn = true;
                 [msAengineInterface sendInt:20: 1];
-                
-                NSLog(@"assign ettim id : %@", _mOwnerId);
-                
+
                 // Get the default leaderboard identifier.
                 [[GKLocalPlayer localPlayer] loadDefaultLeaderboardIdentifierWithCompletionHandler:^(NSString *leaderboardIdentifier, NSError *error)
                 {
@@ -1360,331 +1338,6 @@
             
         }
     }];
-}
-
--(void)findAutoMatch : (int)numPlayers
-{
-    if (mRoomClosed == false || mSignedIn == false) return;
-    
-    mMatchStarted = false;
-    
-    self.match = nil;
-    [self dismissViewControllerAnimated:NO completion:nil];
-    
-    GKMatchRequest *request = [[GKMatchRequest alloc] init];
-    request.minPlayers = numPlayers;
-    request.maxPlayers = numPlayers;
-    
-    GKMatchmakerViewController *mmvc =
-    [[GKMatchmakerViewController alloc] initWithMatchRequest:request];
-    mmvc.matchmakerDelegate = self;
-    
-    [self presentViewController:mmvc animated:YES completion:nil];
-}
-
-// The user has cancelled matchmaking
-- (void)matchmakerViewControllerWasCancelled:(GKMatchmakerViewController *)viewController {
-    [viewController dismissViewControllerAnimated:YES completion:nil];
-    [msAengineInterface sendInt: 62 : 1];
-    [self closeRoom];
-}
-
-// Matchmaking has failed with an error
-- (void)matchmakerViewController:(GKMatchmakerViewController *)viewController didFailWithError:(NSError *)error {
-    [viewController dismissViewControllerAnimated:YES completion:nil];
-    NSLog(@"Error finding match: %@", error.localizedDescription);
-    [msAengineInterface sendInt: 62 : 1];
-    [self closeRoom];
-}
-
-// A peer-to-peer match has been found, the game should start
-- (void)matchmakerViewController:(GKMatchmakerViewController *)viewController didFindMatch:(GKMatch *)match {
-    [viewController dismissViewControllerAnimated:YES completion:nil];
-    self.match = match;
-    match.delegate = self;
-    
-    // once buraya geldini varsayiyorum. onroomcreated gibi
-    [msAengineInterface sendString:61: _mOwnerId];
-    mRoomClosed = false;
-    
-    if (match.expectedPlayerCount == 0 && mMatchStarted == false)
-    {
-        mMatchStarted = true;
-        
-        [self retreivePlayerInfos];
-        
-        mMessageSendTryCount = 0;
-        [self sendNetworkInitInfo];
-        
-    }
-}
-
-// The match received data sent from the player.
-- (void)match:(GKMatch *)match didReceiveData:(NSData *)data fromPlayer:(NSString *)playerID {
-    if (_match != match) return;
-    
-    int len = (int)data.length;
-    unsigned char* pdata = (unsigned char*)[data bytes];
-    
-    [msAengineInterface sendNetwotkMsg:pdata :len :playerID];
-    
-    if (mRivalTextureSended ==false)
-    {
-        mRivalTextureSended = true;
-        
-        mMessageSendTryCount = 0;
-        [self sendNetworkInitInfo];
-        
-        NSString* rivalNick = [msAengineInterface getWideString:82];
-        
-        [msAengineInterface sendNickName: rivalNick : 1];
-
-    }
-    
-}
-
-// The player state changed (eg. connected or disconnected)
-- (void)match:(GKMatch *)match player:(NSString *)playerID didChangeState:(GKPlayerConnectionState)state {
-    if (_match != match) return;
-    
-   
-    
-    switch (state)
-    {
-        case GKPlayerStateConnected:
-            // handle a new player connection.
-            NSLog(@"Player connected!");
-        
-        
-            if (match.expectedPlayerCount == 0 && mMatchStarted == false)
-            {
-                mMatchStarted = true;
-                NSLog(@"Ready to start match!");
-                
-                [self retreivePlayerInfos];
-                mMessageSendTryCount = 0;
-                [self sendNetworkInitInfo];
-            }
-            
-            break;
-        
-        case GKPlayerStateDisconnected:
-            // a player just disconnected.
-            NSLog(@"Player disconnected!");
-            if (mRoomClosed == false)
-            {
-                [msAengineInterface sendInt: 72 : 1];
-                [self closeRoom];
-            }
-        
-            break;
-    }
-}
-
-// The match was unable to connect with the player due to an error.
-- (void)match:(GKMatch *)match connectionWithPlayerFailed:(NSString *)playerID withError:(NSError *)error {
-    
-    if (_match != match) return;
-    
-    NSLog(@"Failed to connect to player with error: %@", error.localizedDescription);
-    [msAengineInterface sendInt: 62 : 1];
-    [self closeRoom];
-}
-
-// The match was unable to be established with any players due to an error.
-- (void)match:(GKMatch *)match didFailWithError:(NSError *)error {
-    
-    if (_match != match) return;
-    
-    NSLog(@"Match failed with error: %@", error.localizedDescription);
-    [msAengineInterface sendInt: 62 : 1];
-    [self closeRoom];
-}
-
--(void)closeRoom
-{
-    if (mRoomClosed == false)
-    {
-        mRoomClosed = true;
-        [_match disconnect];
-    }
-}
-
-
--(void)sendShootConfrimData
-{
-    unsigned char* msg = [msAengineInterface getNetwotkMsg:3];
-    int len = [msAengineInterface getInt:90];
-    
-    NSData *packet = [NSData dataWithBytes: (const void *)msg length: len];
-    
-    
-    NSError *error;
-    [_match sendDataToAllPlayers: packet withDataMode: GKMatchSendDataReliable error: &error];
-    if (error != nil)
-    {
-        // handle the error
-        // try to send 20 times
-        mMessageSendTryCount ++;
-        if (mMessageSendTryCount < 20)
-        {
-            [self sendShootConfrimData];
-        }
-    }
-    
-}
-
--(void)sendNetworkInitInfo
-{
-    unsigned  char* msg = [msAengineInterface getNetwotkMsg:2];
-    int len = [msAengineInterface getInt:89];
-    
-    NSData *packet = [NSData dataWithBytes: (const void *)msg length: len];
-    
-    NSError *error;
-    [_match sendDataToAllPlayers: packet withDataMode: GKMatchSendDataReliable error: &error];
-    if (error != nil)
-    {
-        // handle the error
-        // try to send 20 times
-        mMessageSendTryCount ++;
-        if (mMessageSendTryCount < 20)
-        {
-            [self sendNetworkInitInfo];
-        }
-    }
-    
-}
-
-
--(void)player:(GKPlayer *)player didAcceptInvite:(GKInvite *)invite
-{
-    mMatchStarted = false;
-    mRivalTextureSended = false;
-    [msAengineInterface sendInt: 69 : 1];
-    
-    GKMatchmakerViewController *mmvc =
-    [[GKMatchmakerViewController alloc] initWithInvite:invite];
-    mmvc.matchmakerDelegate = self;
-    
-    [self presentViewController:mmvc animated:YES completion:nil];
-    
-}
-
-
--(void)player:(GKPlayer *)player didRequestMatchWithPlayers:(NSArray *)playerIDsToInvite
-{
-   /* mMatchStarted = false;
-    //......insert some cleanup code for managing view controllers
-    GKMatchRequest *match = [[GKMatchRequest alloc]init];
-    match.playersToInvite = playerIDsToInvite;
-    
-    GKMatchmakerViewController *mmvc = [[GKMatchmakerViewController alloc]initWithMatchRequest:match];
-    mmvc.matchmakerDelegate = self;
-    [[[[[UIApplication sharedApplication]delegate]window]rootViewController]presentViewController:mmvc animated:YES completion:nil];*/
-}
-
--(void)retreivePlayerInfos
-{
-    
-        
-    GKLocalPlayer *localPlayer = [GKLocalPlayer localPlayer];
-    [localPlayer loadPhotoForSize:GKPhotoSizeSmall withCompletionHandler:^(UIImage *photo, NSError *error)
-     {
-         if (error != nil)
-         {
-             NSLog(@"%@", error.localizedDescription);
-             [msAengineInterface sendPlayerInfo: NULL : 0 : localPlayer.playerID : localPlayer.alias];
-         }
-         else
-         {
-             if (photo != nil)
-             {
-                 UIGraphicsBeginImageContext(photo.size);
-                 [photo drawInRect:CGRectMake(0,0,photo.size.width,photo.size.height)];
-                 
-                 UIImage *newImage = UIGraphicsGetImageFromCurrentImageContext();
-                 UIGraphicsEndImageContext();
-                 
-                 NSData *imageData = UIImageJPEGRepresentation(newImage, 0.5f);
-                 int len = (int)[imageData length];
-                 char *byteData= (char*)malloc(len);
-                 [imageData  getBytes:byteData length:len];
-                 
-                 [msAengineInterface sendPlayerInfo: byteData : len : localPlayer.playerID : localPlayer.alias]; //isit alias
-             }
-             else
-             {
-                 [msAengineInterface sendPlayerInfo: NULL : 0 : localPlayer.playerID : localPlayer.alias];
-             }
-         }
-         
-         
-         
-     }];
-
-    NSLog(@"id sayisi %i", (int)_match.playerIDs.count);
-
-     
-    [GKPlayer loadPlayersForIdentifiers:_match.playerIDs
-                  withCompletionHandler:^(NSArray *players, NSError *error)
-     {
-  
-         if ( players != nil && error == nil)
-         {
-              NSLog(@"donen player sayisi %i", (int)players.count);
-             
-             for (GKPlayer* player in players)
-             {
-                 if (player != nil)
-                 {
-                 NSLog(@"bu da player adi %@", player.alias);
-                 
-                 [player loadPhotoForSize:GKPhotoSizeSmall withCompletionHandler:^(UIImage *photo, NSError *error)
-                  {
-                      if (error != nil)
-                      {
-                          NSLog(@"%@", error.localizedDescription);
-                          [msAengineInterface sendPlayerInfo: NULL : 0 : player.playerID : player.alias];
-                      }
-                      else
-                      {
-                          if (photo != nil)
-                          {
-                              UIGraphicsBeginImageContext(photo.size);
-                              [photo drawInRect:CGRectMake(0,0,photo.size.width,photo.size.height)];
-                              
-                              UIImage *newImage = UIGraphicsGetImageFromCurrentImageContext();
-                              UIGraphicsEndImageContext();
-                              
-                              NSData *imageData = UIImageJPEGRepresentation(newImage, 0.5f);
-                              int len = (int)[imageData length];
-                              char *byteData= (char*)malloc(len);
-                              [imageData  getBytes:byteData length:len];
-                              
-                              [msAengineInterface sendPlayerInfo: byteData : len : player.playerID : player.alias]; //isit alias
-                          }
-                          else
-                          {
-                              [msAengineInterface sendPlayerInfo: NULL : 0 : player.playerID : player.alias];
-                          }
-                      }
-                      
-                      
-                      
-                  }];
-                 }
-                 
-             }
-             
-         }
-         
-         
-     }];
-
-    
- 
-   
 }
 
 -(void)sendScreenShot

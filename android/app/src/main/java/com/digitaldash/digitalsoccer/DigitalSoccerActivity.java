@@ -868,6 +868,12 @@ implements SensorEventListener
 		mMultiplayerClient.close();
 	}
 
+	public void pollMultiplayerCpu()
+	{
+		mMultiplayerClient.pollCpuFallback();
+		mMultiplayerClient.pollCpuTurn();
+	}
+
 	public void connectToGoogle()
 	{
 		PlayGames.getGamesSignInClient(this).signIn()

@@ -88,7 +88,12 @@ public class game {
   public static native void sendPlateTexture(String plateText);
 
   public static native void sendNetwotkData(byte[] array, int size, String sender);
-  
+
+  public static native void injectCpuMatch();
+
+  public static native void injectCpuShot();
+
+
   public static native void sendAvatarTexture(byte[] jbIn, int size, String owner, String nick);
   
   public static native byte[] getNetwotkData(int index);

@@ -102,9 +102,9 @@ msAgame* gApp = NULL;
 #define MSG_AUTOMATCH_REQ						60
 #define MSG_OWNER_NETWORK_ID					61
 #define MSG_CREATE_GAME_FAILED					62
-//#define MSG_MIN_PLAYERS							63
+#define MSG_IS_CPU_MULTIPLAYER					63
 #define MSG_STATUS_DATA_READY					64
-//#define MSG_LOADING_FINISHED					65
+#define MSG_USER_PLAYER_TURN					65
 #define MSG_DISCONNECT_REQ						66
 #define MSG_INVITE_REQ							67
 #define MSG_PARTIPICANT_MODE					68
@@ -118,6 +118,8 @@ msAgame* gApp = NULL;
 #define MSG_SCORE_TYPE_15						75 // total score
 #define MSG_SCORE_TYPE_16						76 // goals in a row
 #define MSG_SCORE_TYPE_17						77 // total shots
+
+#define MSG_MULTIPLAYER_SHOT_INDEX				78
 
 #define MSG_SHIRT_NUMBER                        80
 #define MSG_RIVAL_SHIRT_NUMBER                  81
@@ -183,6 +185,10 @@ extern "C"
 	JNIEXPORT void JNICALL Java_msA_Engine_game_sendNetwotkData( JNIEnv * env, jobject obj, jbyteArray jbIn, jint size, jstring sender);
 
 	JNIEXPORT jbyteArray JNICALL Java_msA_Engine_game_getNetwotkData( JNIEnv * env, jobject obj, jint index);
+
+	JNIEXPORT void JNICALL Java_msA_Engine_game_injectCpuMatch( JNIEnv * env, jobject obj);
+
+	JNIEXPORT void JNICALL Java_msA_Engine_game_injectCpuShot( JNIEnv * env, jobject obj);
 
 	JNIEXPORT void JNICALL Java_msA_Engine_game_sendAvatarTexture( JNIEnv * env, jobject obj, jbyteArray jbIn, jint size, jstring owner, jstring nick);
 
@@ -633,6 +639,109 @@ JNIEXPORT void JNICALL Java_msA_Engine_game_sendNetwotkData( JNIEnv * env, jobje
 	env->ReleaseByteArrayElements(jbIn, barray, 0 );
 }
 
+JNIEXPORT void JNICALL Java_msA_Engine_game_injectCpuMatch( JNIEnv * env, jobject obj)
+{
+	footballCraftApp* app = dynamic_cast<footballCraftApp*>(gApp);
+	if (app == NULL)
+		return;
+
+	app->mIsCpuMultiplayer = true;
+
+	initNetworkInfo info;
+
+	// Guaranteed to string-compare greater than any real relay-issued id (those are
+	// lowercase-hex UUIDs), so mUserInitNetworkInfo.mPlayerNetworkId always sorts first
+	// and we're always treated as the server for this fake match.
+	std::stringstream idStream;
+	idStream << "zzz-cpu-" << (rand() % 1000000);
+	info.mPlayerNetworkId = idStream.str();
+
+	info.mReplayVersion = 1;
+
+	std::stringstream teamStream;
+	teamStream << "Player Team" << (1 + rand() % 99);
+	std::string teamNameNarrow = teamStream.str();
+	info.mTeamName = std::wstring(teamNameNarrow.begin(), teamNameNarrow.end());
+
+	info.mShotPowerStars = 1 + rand() % 3;
+	info.mSwerveStars = 1 + rand() % 3;
+	info.mPokerFaceStars = 1 + rand() % 3;
+	info.mKeeperSizeStars = 1 + rand() % 3;
+	info.mKeeperSpeedStars = 1 + rand() % 3;
+	info.mKeeperAnticipitationStars = 1 + rand() % 3;
+	info.mOnlineMedals = rand() % 21;
+
+	// We're the server, so our own already-generated positions are what both "sides" use.
+	for (int i = 0; i < 5; i++)
+	{
+		info.mBallPoses[i] = app->mUserInitNetworkInfo.mBallPoses[i];
+		info.mKeeperPoses[i] = app->mUserInitNetworkInfo.mKeeperPoses[i];
+		info.mDefenderPoses[i] = app->mUserInitNetworkInfo.mDefenderPoses[i];
+	}
+
+	info.mUserPlayerData.mPlayerShirtNumber = 2 + rand() % 21;
+	info.mUserPlayerData.mBallType = rand() % 3;
+
+	std::stringstream nickStream;
+	nickStream << "Player" << (10 + rand() % 90);
+	std::string nickNarrow = nickStream.str();
+	info.mUserPlayerData.mPlayerNickName = std::wstring(nickNarrow.begin(), nickNarrow.end());
+
+	const char* countries[] = { "US", "DE", "ES", "IT", "FR", "BR", "RU", "GB", "TR", "AR" };
+	std::string country = countries[rand() % 10];
+	info.mUserPlayerData.mCountry = country;
+	info.mUserPlayerData.mRivalCountry = country;
+
+	info.mUserPlayerData.mSkinType = rand() % 5;
+	info.mUserPlayerData.mHairType = rand() % 4;
+	info.mUserPlayerData.mShoeType = rand() % 3;
+	info.mUserPlayerData.mHairColor1 = ivec3(32, 32, 32);
+
+	info.mUserPlayerData.mShirtType = rand() % 6;
+	info.mUserPlayerData.mShortType = rand() % 4;
+	info.mUserPlayerData.mSockType = rand() % 2;
+
+	info.mUserPlayerData.mShirtColor1 = ivec3(255, 255, 255);
+
+	ivec3 shirtColor2Choices[] = { ivec3(0, 0, 0), ivec3(255, 0, 0), ivec3(0, 0, 255) };
+	info.mUserPlayerData.mShirtColor2 = shirtColor2Choices[rand() % 3];
+
+	info.mUserPlayerData.mShirtColor3 = ivec3(32, 32, 32);
+	info.mUserPlayerData.mShortColor1 = ivec3(255, 255, 255);
+	info.mUserPlayerData.mShortColor2 = ivec3(32, 32, 32);
+	info.mUserPlayerData.mSockColor1 = ivec3(32, 32, 32);
+	info.mUserPlayerData.mSockColor2 = ivec3(255, 255, 255);
+
+	app->mRivalInitNetworkInfo = info;
+}
+
+JNIEXPORT void JNICALL Java_msA_Engine_game_injectCpuShot( JNIEnv * env, jobject obj)
+{
+	footballCraftApp* app = dynamic_cast<footballCraftApp*>(gApp);
+	if (app == NULL)
+		return;
+
+	shotConfirmNetworkInfo info;
+	info.mPlayerNetworkId = app->mRivalInitNetworkInfo.mPlayerNetworkId;
+	info.mShootIndex = app->mMultiplayerCurrentShotIndex;
+	info.mLeftFoot = rand() % 2;
+
+	// Two bands away from center rather than one continuous range: +4..+10 or -10..-4.
+	if (rand() % 2 == 0)
+		info.mSignYawAngle = 4.0f + (rand() % 601) / 100.0f;
+	else
+		info.mSignYawAngle = -4.0f - (rand() % 601) / 100.0f;
+
+	info.mAimOffsetY = -35.0f + (rand() % 1501) / 100.0f;
+	info.mAimOffsetX = -80.0f + (rand() % 16001) / 100.0f;
+	info.mShotPowerPercent = 80.0f + (rand() % 2001) / 100.0f;
+	// mScore is irrelevant here - shotOk() skips the network-score-override for a CPU
+	// opponent and keeps its own locally-computed calculateBallWay() result instead.
+	info.mScore = 0;
+
+	app->mRivalShotConfirmNetworkInfo = info;
+}
+
 JNIEXPORT void JNICALL Java_msA_Engine_game_createApp( JNIEnv * env, jobject obj, jstring pkgname )
 {
 	jboolean res;
@@ -860,6 +969,18 @@ JNIEXPORT int JNICALL Java_msA_Engine_game_getIntData(JNIEnv * env, jobject obj,
 
 	case MSG_AUTOMATCH_REQ:
 		return app->reqAutoMatch;
+		break;
+
+	case MSG_IS_CPU_MULTIPLAYER:
+		return app->mIsCpuMultiplayer ? 1 : 0;
+		break;
+
+	case MSG_USER_PLAYER_TURN:
+		return app->mUserPlayerTurn ? 1 : 0;
+		break;
+
+	case MSG_MULTIPLAYER_SHOT_INDEX:
+		return app->mMultiplayerCurrentShotIndex;
 		break;
 
 
@@ -1405,6 +1526,10 @@ JNIEXPORT void JNICALL Java_msA_Engine_game_sendIntData(JNIEnv * env, jobject ob
 
 	case MSG_AUTOMATCH_REQ:
 		app->reqAutoMatch = val;
+		break;
+
+	case MSG_IS_CPU_MULTIPLAYER:
+		app->mIsCpuMultiplayer = (val != 0);
 		break;
 
 
@@ -2109,6 +2234,10 @@ void sendIntData(int index, int val)
 		app->reqAutoMatch = val;
 		break;
 
+	case MSG_IS_CPU_MULTIPLAYER:
+		app->mIsCpuMultiplayer = (val != 0);
+		break;
+
 
 	case MSG_CUSTOM_TEXTBOX_VISIBILITY:
 		app->mNickNameEditTextVisibilityRequest = val;
@@ -2343,7 +2472,19 @@ int getIntData(int index)
 	case MSG_AUTOMATCH_REQ:
 		return app->reqAutoMatch;
 		break;
-	
+
+	case MSG_IS_CPU_MULTIPLAYER:
+		return app->mIsCpuMultiplayer ? 1 : 0;
+		break;
+
+	case MSG_USER_PLAYER_TURN:
+		return app->mUserPlayerTurn ? 1 : 0;
+		break;
+
+	case MSG_MULTIPLAYER_SHOT_INDEX:
+		return app->mMultiplayerCurrentShotIndex;
+		break;
+
 
 	case MSG_CUSTOM_TEXTBOX_VISIBILITY:
 		return app->mNickNameEditTextVisibilityRequest;

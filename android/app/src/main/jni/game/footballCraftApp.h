@@ -424,6 +424,8 @@ enum ParticipantMode
 
 	bool mUserIsServer;
 
+	bool mIsCpuMultiplayer;
+
 	void setOwnerNetworkId(std::string val);
 
 	std::string mOwnerNetworkId;

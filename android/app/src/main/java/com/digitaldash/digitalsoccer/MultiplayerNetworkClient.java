@@ -22,10 +22,22 @@ public class MultiplayerNetworkClient {
 	private final DigitalSoccerActivity mActivity;
 	private final OkHttpClient mClient = new OkHttpClient();
 
-	private WebSocket mWebSocket;
-	private String mOpponentId;
-	private boolean mMatched;
-	private boolean mClosing;
+	// volatile: written from OkHttp's callback thread (marshaled onto the UI thread via
+	// runOnUiThread) but read from the GLSurfaceView's render thread (pollCpuFallback/
+	// pollCpuTurn, sendShotConfirm) - without this a stale read on the render thread could
+	// see the old value right after it changed on the UI thread.
+	private volatile WebSocket mWebSocket;
+	private volatile String mOpponentId;
+	private volatile boolean mMatched;
+	private volatile boolean mClosing;
+
+	// CPU-opponent fallback: only ever touched from the render thread (pollCpuFallback/
+	// pollCpuTurn, called every frame from view.java), matching how mSendRivalNickName's
+	// consumption is deferred to that same thread - native engine state must only be
+	// written from there.
+	private long mCpuFallbackAtMillis;
+	private int mCpuShotScheduledForIndex = -1;
+	private long mCpuShotReadyAtMillis;
 
 	public MultiplayerNetworkClient(DigitalSoccerActivity activity) {
 		mActivity = activity;
@@ -58,9 +70,64 @@ public class MultiplayerNetworkClient {
 				handleDisconnected();
 			}
 		});
+
+		mCpuShotScheduledForIndex = -1;
+		mCpuShotReadyAtMillis = 0;
+		long delayMs = 50_000 + (long) (Math.random() * 10_000); // last 10s of the native 60s auto-match wait
+		mCpuFallbackAtMillis = System.currentTimeMillis() + delayMs;
+	}
+
+	// Called every frame from view.java's updateGameRequest() (render thread). If no real
+	// opponent has been found by the scheduled deadline, falls back to a CPU opponent -
+	// injecting directly into native engine state, so this must run on the same thread the
+	// engine itself steps on.
+	public void pollCpuFallback() {
+		if (mCpuFallbackAtMillis == 0) return;
+		if (mMatched) {
+			mCpuFallbackAtMillis = 0;
+			return;
+		}
+		if (System.currentTimeMillis() < mCpuFallbackAtMillis) return;
+
+		mCpuFallbackAtMillis = 0;
+
+		// Marks this socket's pending callbacks as stale before closing it, so the
+		// resulting onClosed/onFailure is ignored instead of clobbering the matched state
+		// this method is about to set up for the CPU match.
+		mClosing = true;
+		mMatched = true;
+		if (mWebSocket != null) {
+			mWebSocket.close(1000, "cpu-fallback");
+			mWebSocket = null;
+		}
+
+		msA.Engine.game.injectCpuMatch();
+		mActivity.mView.mSendRivalNickName = true;
+	}
+
+	// Called every frame from view.java's updateGameRequest() (render thread), same
+	// reasoning as pollCpuFallback() - injectCpuShot() writes native engine state directly.
+	public void pollCpuTurn() {
+		if (msA.Engine.game.getIntData(63) == 0) return; // not a CPU match
+		if (msA.Engine.game.getIntData(9) != 11) return; // not ShotWatchStatus
+		if (msA.Engine.game.getIntData(65) != 0) return; // it's our turn, not the CPU's
+
+		int shotIndex = msA.Engine.game.getIntData(78);
+		if (shotIndex != mCpuShotScheduledForIndex) {
+			mCpuShotScheduledForIndex = shotIndex;
+			long delayMs = 2_000 + (long) (Math.random() * 3_000);
+			mCpuShotReadyAtMillis = System.currentTimeMillis() + delayMs;
+			return;
+		}
+
+		if (mCpuShotReadyAtMillis != 0 && System.currentTimeMillis() >= mCpuShotReadyAtMillis) {
+			mCpuShotReadyAtMillis = 0;
+			msA.Engine.game.injectCpuShot();
+		}
 	}
 
 	public void sendShotConfirm() {
+		if (msA.Engine.game.getIntData(63) != 0) return; // CPU match - nothing to send, no real peer
 		if (mWebSocket == null || !mMatched) return;
 
 		byte[] data = msA.Engine.game.getNetwotkData(3);
@@ -70,6 +137,11 @@ public class MultiplayerNetworkClient {
 	}
 
 	public void close() {
+		mCpuFallbackAtMillis = 0;
+		mCpuShotScheduledForIndex = -1;
+		mCpuShotReadyAtMillis = 0;
+		msA.Engine.game.sendIntData(63, 0);
+
 		mClosing = true;
 		if (mWebSocket != null) {
 			mWebSocket.close(1000, "client-closed");

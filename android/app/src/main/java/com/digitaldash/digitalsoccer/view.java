@@ -1068,13 +1068,13 @@ public class view extends GLSurfaceView {
 			{
 				mView.mSendRivalNickName = false;
 				mView.mNickNameChangeFromTextBox = false;
-				
+
 				String rivalNick = msA.Engine.game.getWideStringData(82);
-							
+
 				act.sendNickNameTexture(rivalNick, 1);
-				
+
 			}
-			  
+
     	} 
     	
     	public void updatePostGameRequest()
@@ -1236,7 +1236,12 @@ public class view extends GLSurfaceView {
 			
 		
 			updatePostGameRequest();
-			
+
+			// Unconditional every frame, unlike updateGameRequest() above (only called
+			// during menu/waiting/loading status) - pollCpuTurn() specifically needs to run
+			// during ShotWatchStatus, while a match is actually in progress.
+			act.pollMultiplayerCpu();
+
 			
 			endTime = java.lang.System.currentTimeMillis();
 		    long dt = endTime - startTime;

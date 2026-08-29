@@ -178,13 +178,8 @@ void automatch_click(float x, float y, float u, float v)
 	footballCraftApp* app = dynamic_cast<footballCraftApp*>(engine::getInstance()->mGame);
 	playMenu* men = dynamic_cast<playMenu*>(app->mGui->getMenu(gui::PlayMenu));
 
-#ifndef IS_PC
-	if (app->mSignedIn == 0)
-	{
-		app->reqSignOperation = 1;
-		return;
-	}
-#endif
+	// Auto Match no longer needs Google Play Games sign-in - it uses its own relay (with a
+	// CPU-opponent fallback) now, not Play Games' real-time multiplayer.
 	app->prepareNewOnline();
 
 	app->reqAutoMatch = 1;

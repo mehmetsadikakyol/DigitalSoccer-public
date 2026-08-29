@@ -1,5 +1,6 @@
 
 #include "footballCraftApp.h"
+#include "localization.h"
 #include "../msA/Graphics/modelLoader.h"
 #include "../msA/Graphics/shaderDB.h"
 #include "../msA/Physics/collisionTester.h"
@@ -742,7 +743,7 @@ void footballCraftApp::step()
 		
 			int it = mAutoMatchTimer;
 			std::stringstream ss;
-			ss << "Search Time : ";
+			ss << L(STR_SEARCH_TIME_PREFIX);
 			ss << it;
 			labelAutoMatchTimer->mText = ss.str();
 

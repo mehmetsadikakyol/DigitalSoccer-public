@@ -3,6 +3,7 @@
 #include "../msA/Graphics/modelLoader.h"
 #include "../msA/Util/stringUtil.h"
 #include "footballCraftApp.h"
+#include "localization.h"
 #include <sstream>
 #include "../msA/Graphics/shaderDB.h"
 
@@ -352,11 +353,7 @@ void shotInputs::updateTeamNames()
 			{
                 clientnametaken = true;
 				
-				std::stringstream ss;
-				ss << app->mProfilePictures[i].mNickName;
-				ss << "'s Turn";
-
-				labelOtherPlayerTurn->mText = ss.str();
+				labelOtherPlayerTurn->mText = formatPlayerTurn(app->mProfilePictures[i].mNickName);
                 if (app->mProfilePictures[i].mAvatarTexture != NULL)
                 {
                     imageOtherPlayer->setTexture(0 , app->mProfilePictures[i].mAvatarTexture);
@@ -368,11 +365,7 @@ void shotInputs::updateTeamNames()
         if (!clientnametaken)
         {
             text = fileManager::loadTexture("assets/gui/images/avatar.png", false);
-            std::stringstream ss;
-            ss << ToStdString(app->mRivalInitNetworkInfo.mUserPlayerData.mPlayerNickName);
-            ss << "'s Turn";
-            
-            labelOtherPlayerTurn->mText = ss.str();
+            labelOtherPlayerTurn->mText = formatPlayerTurn(ToStdString(app->mRivalInitNetworkInfo.mUserPlayerData.mPlayerNickName));
         }
 		if (!clienttaken)
 		{
@@ -544,7 +537,7 @@ void shotInputs::resreshSurvivalComps()
 	footballCraftApp* app = dynamic_cast<footballCraftApp*>(engine::getInstance()->mGame);
 
 	std::stringstream ss;
-	ss << "Score : ";
+	ss << L(STR_SCORE_PREFIX);
 	ss << app->mSurvivalGoalCount;
 	labelSurvivalScore->mText = ss.str();
 }
@@ -580,7 +573,7 @@ void shotInputs::load()
 	float bstw = (0.1 * 2.4) / renderer::getInstance()->mRatio;
 	buttonSkipTutorial = men->createButton(0.1, 2.4, 0.04 + bstw * 0.5, 0.1, 0.05, "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png","assets/gui/images/gbutton.png", true);
 	buttonSkipTutorial->setColor(vec4(1,1,1,1));
-	buttonSkipTutorial->mText = "Skip Tutorial";
+	buttonSkipTutorial->mText = L(STR_SKIP_TUTORIAL);
 	buttonSkipTutorial->mVisible = false;	
 	buttonSkipTutorial->mClick = quitGame;
 
@@ -666,12 +659,12 @@ void shotInputs::load()
 	panelConnectionBack->mVisible = false;
 	panelConnectionBack->mEnabledOnPause = true;
 
-	labelConnectionLostInfo = men->createLabel(men->mFont, 0.5, 0.43, "Connection lost with opponent.");
+	labelConnectionLostInfo = men->createLabel(men->mFont, 0.5, 0.43, L(STR_CONNECTION_LOST));
 	labelConnectionLostInfo->mVisible = false;
 	labelConnectionLostInfo->mEnabledOnPause = true;
 
 	buttonConnectionLost = men->createButton(0.1, 2.0, 0.5, 0.56, 0.04, "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
-	buttonConnectionLost->mText = "Ok";
+	buttonConnectionLost->mText = L(STR_OK);
 	buttonConnectionLost->mVerticalTextOffset = -0.001;
 	buttonConnectionLost->mVisible = false;
 	buttonConnectionLost->mEnabledOnPause = true;
@@ -679,19 +672,19 @@ void shotInputs::load()
 
 
 
-	labelPaused = men->createLabel(men->mBiggerFont, 0.5, 0.28, "Paused");
+	labelPaused = men->createLabel(men->mBiggerFont, 0.5, 0.28, L(STR_PAUSED));
 	labelPaused->mVisible = false;
 	labelPaused->mEnabledOnPause = true;
 
 	buttonResume = men->createButton(0.1, 2.25, 0.5, 0.51, 0.04, "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
-	buttonResume->mText = "Resume";
+	buttonResume->mText = L(STR_RESUME);
 	buttonResume->mVerticalTextOffset = -0.001;
 	buttonResume->mVisible = false;
 	buttonResume->mEnabledOnPause = true;
 	buttonResume->mClick = resumeGame;
 
 	buttonQuit = men->createButton(0.1, 2.25, 0.5, 0.68, 0.04, "assets/gui/images/mbutton.png", "assets/gui/images/mbuttondown.png");
-	buttonQuit->mText = "Quit";
+	buttonQuit->mText = L(STR_QUIT);
 	buttonQuit->mVisible = false;
 	buttonQuit->mEnabledOnPause = true;
 	buttonQuit->mClick = quitGame;
@@ -715,7 +708,7 @@ void shotInputs::load()
 	imageOtherPlayer->resize(imageOtherPlayer->mLeft,imageOtherPlayer->mTop,imageOtherPlayer->mWidth,imageOtherPlayer->mHeight);
 	imageOtherPlayer->mVisible = false;
 
-	labelOtherPlayerTurn = men->createLabel(men->mFont, 0.5f, 0.2f, "Other Player's Turn");
+	labelOtherPlayerTurn = men->createLabel(men->mFont, 0.5f, 0.2f, L(STR_OTHER_PLAYERS_TURN));
 	labelOtherPlayerTurn->mLeft = imageOtherPlayer->mLeft + imageOtherPlayer->mWidth + 0.005;
 	labelOtherPlayerTurn->mTop = panelScoreBack->mTop + panelScoreBack->mHeight + 0.02f;
 	labelOtherPlayerTurn->mVisible = false;
@@ -727,17 +720,14 @@ void shotInputs::load()
 	panelTutorialBack = men->createPanel(0.14, 3.43, middlescore2, 0.1, 0.06);
 	panelTutorialBack->mVisible = false;
 
-	std::vector<std::string> linest;
-	linest.push_back("Welcome to Digital Soccer.");
-	linest.push_back("To skip tutorial you can");
-	linest.push_back("tap 'Skip Tutorial' button.");
+	std::vector<std::string> linest = L_lines(STR_TUTORIAL_WELCOME);
 	labelTutorialInfo= men->createLabel(men->mFont, middlescore2, 0.06f, linest);
 	labelTutorialInfo->mVisible = false;
 
-	labelGoalKeeperUpgraded = men->createLabel(men->mBiggerFont, 0.5f, 0.2f, "Goalkeeper Upgraded!");
+	labelGoalKeeperUpgraded = men->createLabel(men->mBiggerFont, 0.5f, 0.2f, L(STR_GOALKEEPER_UPGRADED));
 	labelGoalKeeperUpgraded->mVisible = false;
 
-	labelBallLeft = men->createLabel(men->mFont, 0.5f, 0.084f, "Ball Left :");
+	labelBallLeft = men->createLabel(men->mFont, 0.5f, 0.084f, L(STR_BALL_LEFT_PREFIX));
 	labelBallLeft->mLeft =  panelScoreBack->mLeft + wb * 0.5;
 	labelBallLeft->mVisible = false;
 

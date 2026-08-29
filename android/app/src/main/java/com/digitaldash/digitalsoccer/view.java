@@ -210,6 +210,7 @@ public class view extends GLSurfaceView {
 		String deviceID = "AND" + System.getString(mContext.getContentResolver(), System.ANDROID_ID);
 		
 		String countryCode = mContext.getResources().getConfiguration().locale.getCountry();
+		String languageCode = mContext.getResources().getConfiguration().locale.getLanguage();
 		
     	Calendar c = Calendar.getInstance();
     	SimpleDateFormat df = new SimpleDateFormat("HH-mm-ss");
@@ -226,6 +227,7 @@ public class view extends GLSurfaceView {
 		msA.Engine.game.sendStringData(2, countryCode);
 		msA.Engine.game.sendStringData(3, mStoragePath);
 		msA.Engine.game.sendStringData(4, formattedTime);
+		msA.Engine.game.sendStringData(101, languageCode);
 		
         msA.Engine.game.createApp(info.applicationInfo.sourceDir);
 

@@ -34,6 +34,7 @@
 
 
 #include "footballCraftApp.h"
+#include "localization.h"
 
 bool gAppOpened = false;
 msAgame* gApp = NULL;
@@ -137,6 +138,7 @@ msAgame* gApp = NULL;
 
 #define MSG_DEVICE_QUALITY                      99
 #define MSG_RESTORE_PURCHASES                   100
+#define MSG_LANGUAGE_CODE                       101
 
 
 
@@ -1165,6 +1167,10 @@ JNIEXPORT void JNICALL Java_msA_Engine_game_sendStringData(JNIEnv * env, jobject
 
 	case MSG_COUNTRY_CODE:
 		profileRepository::setCountryCode(buffer);
+		break;
+
+	case MSG_LANGUAGE_CODE:
+		setLanguage(languageFromCode(buffer));
 		break;
 
 	case MSG_SAVE_PATH:

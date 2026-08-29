@@ -3,6 +3,7 @@
 #include "../msA/Graphics/modelLoader.h"
 #include "../msA/Util/stringUtil.h"
 #include "footballCraftApp.h"
+#include "localization.h"
 #include <sstream>
 
 
@@ -630,25 +631,25 @@ void matchScreen::load()
 
 
 
-	labelVs = men->createLabel(men->mFont, 0.5f, 0.1660f, "VS");
+	labelVs = men->createLabel(men->mFont, 0.5f, 0.1660f, L(STR_VS));
 	labelVs->mVisible = false;
 
 	labelResultScore = men->createLabel(men->mFont, 0.5f, 0.162f, "0 - 0");
 	labelResultScore->mVisible = false;
 
-	labelSuccessVal= men->createLabel(men->mBiggerFont, 0.5f, 0.33f, "Succeed");
+	labelSuccessVal= men->createLabel(men->mBiggerFont, 0.5f, 0.33f, L(STR_SUCCEED));
 	labelSuccessVal->mVisible = false;
 
-	labelFailVal= men->createLabel(men->mBiggerFont, 0.5f, 0.33f, "Failed");
+	labelFailVal= men->createLabel(men->mBiggerFont, 0.5f, 0.33f, L(STR_FAILED));
 	labelFailVal->mVisible = false;
 
-	labelWin= men->createLabel(men->mBiggerFont, 0.5f, 0.28f, "You Win");
+	labelWin= men->createLabel(men->mBiggerFont, 0.5f, 0.28f, L(STR_YOU_WIN));
 	labelWin->mVisible = false;
 
-	labelDraw= men->createLabel(men->mBiggerFont, 0.5f, 0.28f, "Draw");
+	labelDraw= men->createLabel(men->mBiggerFont, 0.5f, 0.28f, L(STR_DRAW));
 	labelDraw->mVisible = false;
 
-	labelLose= men->createLabel(men->mBiggerFont, 0.5f, 0.28f, "You Lose");
+	labelLose= men->createLabel(men->mBiggerFont, 0.5f, 0.28f, L(STR_YOU_LOSE));
 	labelLose->mVisible = false;
 
 	labelPlusPoints= men->createLabel(men->mFont, 0.5f, 0.37f, "+0");
@@ -664,12 +665,12 @@ void matchScreen::load()
 
 
 	buttonContinue = men->createButton(0.1f, 2.1f, 0.5f, 0.5f, 0.05f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
-	buttonContinue->mText = "Continue";
+	buttonContinue->mText = L(STR_CONTINUE);
 	buttonContinue->mVerticalTextOffset = -0.0025f;
 	buttonContinue->mClick = continue_click;
 	buttonContinue->mVisible = false;
 
-	labelLoading = men->createLabel(men->mBiggerFont, 0.5f, 0.65f, "loading...");
+	labelLoading = men->createLabel(men->mBiggerFont, 0.5f, 0.65f, L(STR_LOADING));
 	labelLoading->mVisible = false;
 
 	imageCountry = men->createImage(0.04, 1.5f, imageBack->mLeft + 0.35f * imageBack->mWidth, 0.1660f, 0.08, "assets/flagtextures/US.bmp");
@@ -726,22 +727,22 @@ void matchScreen::load()
 
 	float lineoff = 0.06;
 
-	labelShootPower = men->createLabel(men->mSmallFont, 0.5, 0.25f + 0.0 * lineoff, "Shoot Power");
+	labelShootPower = men->createLabel(men->mSmallFont, 0.5, 0.25f + 0.0 * lineoff, L(STR_SHOOT_POWER));
 	labelShootPower->mVisible = false;
 
-	labelSwerve = men->createLabel(men->mSmallFont, 0.5, 0.25f + 1.0 * lineoff, "Swerve");
+	labelSwerve = men->createLabel(men->mSmallFont, 0.5, 0.25f + 1.0 * lineoff, L(STR_SWERVE));
 	labelSwerve->mVisible = false;
 
-	labelPokerFace = men->createLabel(men->mSmallFont, 0.5, 0.25f + 2.0 * lineoff, "Poker Face");
+	labelPokerFace = men->createLabel(men->mSmallFont, 0.5, 0.25f + 2.0 * lineoff, L(STR_POKER_FACE));
 	labelPokerFace->mVisible = false;
 
-	labelSize = men->createLabel(men->mSmallFont, 0.5f, 0.25 + 3.0 * lineoff, "Size");
+	labelSize = men->createLabel(men->mSmallFont, 0.5f, 0.25 + 3.0 * lineoff, L(STR_SIZE));
 	labelSize->mVisible = false;
 
-	labelSpeed = men->createLabel(men->mSmallFont, 0.5f, 0.25 + 4.0 * lineoff, "Speed");
+	labelSpeed = men->createLabel(men->mSmallFont, 0.5f, 0.25 + 4.0 * lineoff, L(STR_SPEED));
 	labelSpeed->mVisible = false;
 
-	labelAnticipation = men->createLabel(men->mSmallFont, 0.5, 0.25f + 5.0 * lineoff, "Anticipation");
+	labelAnticipation = men->createLabel(men->mSmallFont, 0.5, 0.25f + 5.0 * lineoff, L(STR_ANTICIPATION));
 	labelAnticipation->mVisible = false;
 
 

@@ -29,20 +29,30 @@
 //Some STL headers
 #include <vector>
 #include <string>
+#include <unordered_map>
 
+
+struct glyph_t {
+	float advance;
+	float width;
+	float height;
+	float tex_x1;
+	float tex_x2;
+	float tex_y1;
+	float tex_y2;
+	float offset_x;
+	float offset_y;
+};
+
+typedef struct glyph_t glyph_t;
 
 struct font_t {
 	unsigned int font_texture;
 	float pt;
-	float advance[128];
-	float width[128];
-	float height[128];
-	float tex_x1[128];
-	float tex_x2[128];
-	float tex_y1[128];
-	float tex_y2[128];
-	float offset_x[128];
-	float offset_y[128];
+	// Keyed by Unicode codepoint (not byte value) so glyphs outside ASCII - the
+	// accented Latin letters and Cyrillic alphabet needed for localization - can
+	// coexist with the original 0-127 set without a fixed-size array limit.
+	std::unordered_map<int, glyph_t> glyphs;
 	int initialized;
 };
 

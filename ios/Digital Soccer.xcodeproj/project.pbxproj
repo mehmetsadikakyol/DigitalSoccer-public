@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		5591E7C030336FDA00E35E4B /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5591E7BF30336FDA00E35E4B /* StoreKit.framework */; };
+		98355320FB6512B67D28E0AD /* CloudflareMatchClient.m in Sources */ = {isa = PBXBuildFile; fileRef = A410606A0590D005327A7F44 /* CloudflareMatchClient.m */; };
 		AB01D6C31E48C37B0089BAE2 /* transparentspb.png in Resources */ = {isa = PBXBuildFile; fileRef = AB01D6C21E48C37B0089BAE2 /* transparentspb.png */; };
 		AB8644471E39659300044EBC /* menumusic.wav in Resources */ = {isa = PBXBuildFile; fileRef = AB8644461E39659300044EBC /* menumusic.wav */; };
 		AB8B78C91E37524F0071B69B /* templatenull.png in Resources */ = {isa = PBXBuildFile; fileRef = AB8B78C81E37524F0071B69B /* templatenull.png */; };
@@ -24,7 +25,6 @@
 		ABDFEF9E1E784AA800D11A58 /* soundon.png in Resources */ = {isa = PBXBuildFile; fileRef = ABDFEF9A1E784AA800D11A58 /* soundon.png */; };
 		ABDFEF9F1E784AA800D11A58 /* soundondown.png in Resources */ = {isa = PBXBuildFile; fileRef = ABDFEF9B1E784AA800D11A58 /* soundondown.png */; };
 		ABE7BD001E39FD35005D9FA8 /* ScoreRefresher.m in Sources */ = {isa = PBXBuildFile; fileRef = ABE7BCFF1E39FD35005D9FA8 /* ScoreRefresher.m */; };
-		98355320FB6512B67D28E0AD /* CloudflareMatchClient.m in Sources */ = {isa = PBXBuildFile; fileRef = A410606A0590D005327A7F44 /* CloudflareMatchClient.m */; };
 		ABE7BD021E3ABCEF005D9FA8 /* ddsupport.png in Resources */ = {isa = PBXBuildFile; fileRef = ABE7BD011E3ABCEF005D9FA8 /* ddsupport.png */; };
 		ABE7BD041E3AC55B005D9FA8 /* CloudKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ABE7BD031E3AC55B005D9FA8 /* CloudKit.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		ABE7BD0E1E3ACB00005D9FA8 /* GoogleMobileAds.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ABE7BD0D1E3ACB00005D9FA8 /* GoogleMobileAds.framework */; };
@@ -1011,7 +1011,6 @@
 		ABF037A01E3659770023D5EF /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ABF0379F1E3659770023D5EF /* MessageUI.framework */; };
 		ABF037A21E3659820023D5EF /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ABF037A11E3659820023D5EF /* SystemConfiguration.framework */; };
 		ABF037A41E365A6F0023D5EF /* GLKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ABF037A31E365A6F0023D5EF /* GLKit.framework */; };
-		ABF037AA1E365CC30023D5EF /* CoreBluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ABF037A91E365CC30023D5EF /* CoreBluetooth.framework */; };
 		ABF037AC1E365D340023D5EF /* SafariServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ABF037AB1E365D340023D5EF /* SafariServices.framework */; };
 		ABF037B11E3669880023D5EF /* InAppPurchaseController.m in Sources */ = {isa = PBXBuildFile; fileRef = ABF037AE1E3669880023D5EF /* InAppPurchaseController.m */; };
 		ABF037B21E3669880023D5EF /* msAengineInterface.mm in Sources */ = {isa = PBXBuildFile; fileRef = ABF037B01E3669880023D5EF /* msAengineInterface.mm */; };
@@ -1019,6 +1018,8 @@
 
 /* Begin PBXFileReference section */
 		5591E7BF30336FDA00E35E4B /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
+		699B5C3FFF72099AA2486CBF /* CloudflareMatchClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CloudflareMatchClient.h; sourceTree = "<group>"; };
+		A410606A0590D005327A7F44 /* CloudflareMatchClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CloudflareMatchClient.m; sourceTree = "<group>"; };
 		AB01D6C21E48C37B0089BAE2 /* transparentspb.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = transparentspb.png; sourceTree = "<group>"; };
 		AB8644461E39659300044EBC /* menumusic.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = menumusic.wav; sourceTree = "<group>"; };
 		AB8B78C81E37524F0071B69B /* templatenull.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = templatenull.png; sourceTree = "<group>"; };
@@ -1036,8 +1037,6 @@
 		ABDFEF9B1E784AA800D11A58 /* soundondown.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = soundondown.png; sourceTree = "<group>"; };
 		ABE7BCFE1E39FD35005D9FA8 /* ScoreRefresher.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ScoreRefresher.h; sourceTree = "<group>"; };
 		ABE7BCFF1E39FD35005D9FA8 /* ScoreRefresher.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ScoreRefresher.m; sourceTree = "<group>"; };
-		699B5C3FFF72099AA2486CBF /* CloudflareMatchClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CloudflareMatchClient.h; sourceTree = "<group>"; };
-		A410606A0590D005327A7F44 /* CloudflareMatchClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CloudflareMatchClient.m; sourceTree = "<group>"; };
 		ABE7BD011E3ABCEF005D9FA8 /* ddsupport.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ddsupport.png; sourceTree = "<group>"; };
 		ABE7BD031E3AC55B005D9FA8 /* CloudKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CloudKit.framework; path = System/Library/Frameworks/CloudKit.framework; sourceTree = SDKROOT; };
 		ABE7BD051E3AC8F1005D9FA8 /* GoogleMobileAds.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GoogleMobileAds.framework; path = "Digital Soccer/ext/GoogleMobileAds.framework"; sourceTree = "<group>"; };
@@ -2143,7 +2142,6 @@
 			files = (
 				ABE7BD041E3AC55B005D9FA8 /* CloudKit.framework in Frameworks */,
 				ABF037AC1E365D340023D5EF /* SafariServices.framework in Frameworks */,
-				ABF037AA1E365CC30023D5EF /* CoreBluetooth.framework in Frameworks */,
 				ABF037A41E365A6F0023D5EF /* GLKit.framework in Frameworks */,
 				ABF037A21E3659820023D5EF /* SystemConfiguration.framework in Frameworks */,
 				ABF037A01E3659770023D5EF /* MessageUI.framework in Frameworks */,

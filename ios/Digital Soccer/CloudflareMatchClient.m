@@ -73,6 +73,7 @@ static const int kMsgTypeInit = 2;
     }
 
     [msAengineInterface injectCpuMatch];
+    self.pendingRivalInfo = YES;
 }
 
 - (void)listen
@@ -191,7 +192,7 @@ static const int kMsgTypeInit = 2;
 
     self.cpuShotScheduledForIndex = shotIndex;
 
-    NSTimeInterval thinkDelay = 1.0 + (arc4random_uniform(150) / 100.0);
+    NSTimeInterval thinkDelay = 2.0 + (arc4random_uniform(300) / 100.0);
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(thinkDelay * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
         if ([msAengineInterface getInt:63] == 0) return; // left the match while waiting
         [msAengineInterface injectCpuShot];

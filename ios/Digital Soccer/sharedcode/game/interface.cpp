@@ -2797,10 +2797,16 @@ void injectCpuShot()
 	info.mPlayerNetworkId = app->mRivalInitNetworkInfo.mPlayerNetworkId;
 	info.mShootIndex = app->mMultiplayerCurrentShotIndex;
 	info.mLeftFoot = arc4random_uniform(2);
-	info.mSignYawAngle = -10.0f + (arc4random_uniform(2001) / 100.0f);
-	info.mAimOffsetY = -30.0f + (arc4random_uniform(2001) / 100.0f);
+
+	// Two bands away from center rather than one continuous range: +4..+10 or -10..-4.
+	if (arc4random_uniform(2) == 0)
+		info.mSignYawAngle = 4.0f + (arc4random_uniform(601) / 100.0f);
+	else
+		info.mSignYawAngle = -4.0f - (arc4random_uniform(601) / 100.0f);
+
+	info.mAimOffsetY = -35.0f + (arc4random_uniform(1501) / 100.0f);
 	info.mAimOffsetX = -80.0f + (arc4random_uniform(16001) / 100.0f);
-	info.mShotPowerPercent = 60.0f + (arc4random_uniform(4001) / 100.0f);
+	info.mShotPowerPercent = 80.0f + (arc4random_uniform(2001) / 100.0f);
 	// mScore is irrelevant here - shotOk() skips the network-score-override for a CPU
 	// opponent and keeps its own locally-computed calculateBallWay() result instead.
 	info.mScore = 0;

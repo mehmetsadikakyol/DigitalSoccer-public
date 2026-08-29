@@ -262,5 +262,15 @@
     sendNickNameTexture( index, byteData, (int)len);
 }
 
++ (void)injectCpuMatch
+{
+    injectCpuMatch();
+}
+
++ (void)injectCpuShot
+{
+    injectCpuShot();
+}
+
 //
 @end

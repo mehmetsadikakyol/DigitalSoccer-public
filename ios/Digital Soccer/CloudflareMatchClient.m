@@ -11,11 +11,21 @@ static const int kMsgTypeInit = 2;
 
 @interface CloudflareMatchClient ()
 
-@property (nonatomic, strong) NSURLSession *session;
-@property (nonatomic, strong) NSURLSessionWebSocketTask *task;
-@property (nonatomic, strong) NSString *opponentId;
-@property (nonatomic, assign) BOOL matched;
-@property (nonatomic, assign) BOOL closing;
+// atomic, not nonatomic: these are written on the main thread (connect/close/
+// cpuFallbackFired/onMatchedWithPlayerId) and read on the WebSocket task's background
+// delivery thread (listen's completion handler) - nonatomic gave no memory-visibility
+// guarantee across that thread hop, so a stale read could see closing/matched still at
+// their old values right after being changed, misrouting handleDisconnected down the
+// wrong branch. This is very likely also what caused the earlier release-build-only
+// auto-match freeze (optimized builds make stale cross-thread reads far more likely).
+@property (atomic, strong) NSURLSession *session;
+@property (atomic, strong) NSURLSessionWebSocketTask *task;
+@property (atomic, strong) NSString *opponentId;
+@property (atomic, assign) BOOL matched;
+@property (atomic, assign) BOOL closing;
+
+@property (nonatomic, strong) NSTimer *cpuFallbackTimer;
+@property (nonatomic, assign) int cpuShotScheduledForIndex;
 
 @end
 
@@ -23,6 +33,8 @@ static const int kMsgTypeInit = 2;
 
 - (void)connect
 {
+    NSLog(@"[CFDIAG] connect() called, existing task=%@", self.task);
+
     self.closing = NO;
     self.matched = NO;
     self.opponentId = nil;
@@ -31,21 +43,54 @@ static const int kMsgTypeInit = 2;
     NSURL *url = [NSURL URLWithString:kMatchURLString];
     self.task = [self.session webSocketTaskWithURL:url];
     [self.task resume];
+    NSLog(@"[CFDIAG] task created and resumed, state=%ld", (long)self.task.state);
     [self listen];
+
+    self.cpuShotScheduledForIndex = -1;
+    [self.cpuFallbackTimer invalidate];
+    NSTimeInterval cpuFallbackDelay = 50.0 + arc4random_uniform(10);
+    self.cpuFallbackTimer = [NSTimer scheduledTimerWithTimeInterval:cpuFallbackDelay
+                                                               target:self
+                                                             selector:@selector(cpuFallbackFired)
+                                                             userInfo:nil
+                                                              repeats:NO];
+}
+
+- (void)cpuFallbackFired
+{
+    self.cpuFallbackTimer = nil;
+    if (self.matched) return;
+
+    // Marks this task's already-armed receive as stale before cancelling it, so the
+    // cancellation error it delivers a moment later is ignored instead of clobbering the
+    // matched/opponentId state this method is about to set up for the CPU match.
+    self.closing = YES;
+    self.matched = YES;
+    if (self.task != nil)
+    {
+        [self.task cancelWithCloseCode:NSURLSessionWebSocketCloseCodeNormalClosure reason:nil];
+        self.task = nil;
+    }
+
+    [msAengineInterface injectCpuMatch];
 }
 
 - (void)listen
 {
+    NSLog(@"[CFDIAG] listen() arming receive, task state=%ld", (long)self.task.state);
     __weak typeof(self) weakSelf = self;
     [self.task receiveMessageWithCompletionHandler:^(NSURLSessionWebSocketMessage * _Nullable message, NSError * _Nullable error) {
         __strong typeof(weakSelf) strongSelf = weakSelf;
-        if (strongSelf == nil) return;
+        if (strongSelf == nil || strongSelf.closing) return;
 
         if (error != nil)
         {
+            NSLog(@"[CFDIAG] receive error: %@", error);
             [strongSelf handleDisconnected];
             return;
         }
+
+        NSLog(@"[CFDIAG] received message type=%ld", (long)message.type);
 
         if (message.type == NSURLSessionWebSocketMessageTypeString)
         {
@@ -62,6 +107,7 @@ static const int kMsgTypeInit = 2;
 
 - (void)handleControlMessage:(NSString *)text
 {
+    NSLog(@"[CFDIAG] control message: %@", text);
     NSData *jsonData = [text dataUsingEncoding:NSUTF8StringEncoding];
     NSDictionary *obj = [NSJSONSerialization JSONObjectWithData:jsonData options:0 error:nil];
     if (obj == nil) return;
@@ -79,6 +125,10 @@ static const int kMsgTypeInit = 2;
 
 - (void)onMatchedWithPlayerId:(NSString *)myId opponentId:(NSString *)opponentId
 {
+    NSLog(@"[CFDIAG] matched! myId=%@ opponentId=%@", myId, opponentId);
+    [self.cpuFallbackTimer invalidate];
+    self.cpuFallbackTimer = nil;
+
     self.matched = YES;
     self.opponentId = opponentId;
 
@@ -120,6 +170,7 @@ static const int kMsgTypeInit = 2;
 
 - (void)sendShotConfirm
 {
+    if ([msAengineInterface getInt:63] != 0) return; // CPU match - nothing to send, no real peer
     if (self.task == nil || !self.matched) return;
 
     unsigned char *msg = [msAengineInterface getNetwotkMsg:3];
@@ -127,6 +178,24 @@ static const int kMsgTypeInit = 2;
     if (msg == NULL || len <= 0) return;
 
     [self sendBinary:[NSData dataWithBytes:(const void *)msg length:len]];
+}
+
+- (void)pollCpuTurn
+{
+    if ([msAengineInterface getInt:63] == 0) return; // not a CPU match
+    if ([msAengineInterface getInt:9] != 11) return; // not ShotWatchStatus
+    if ([msAengineInterface getInt:65] != 0) return; // it's our turn, not the CPU's
+
+    int shotIndex = [msAengineInterface getInt:78];
+    if (shotIndex == self.cpuShotScheduledForIndex) return;
+
+    self.cpuShotScheduledForIndex = shotIndex;
+
+    NSTimeInterval thinkDelay = 1.0 + (arc4random_uniform(150) / 100.0);
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(thinkDelay * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        if ([msAengineInterface getInt:63] == 0) return; // left the match while waiting
+        [msAengineInterface injectCpuShot];
+    });
 }
 
 - (void)sendBinary:(NSData *)data
@@ -139,6 +208,7 @@ static const int kMsgTypeInit = 2;
 
 - (void)handleDisconnected
 {
+    NSLog(@"[CFDIAG] handleDisconnected closing=%d matched=%d", self.closing, self.matched);
     if (!self.closing)
     {
         if (!self.matched)
@@ -159,6 +229,10 @@ static const int kMsgTypeInit = 2;
 
 - (void)close
 {
+    [self.cpuFallbackTimer invalidate];
+    self.cpuFallbackTimer = nil;
+    [msAengineInterface sendInt:63 :0];
+
     self.closing = YES;
     if (self.task != nil)
     {

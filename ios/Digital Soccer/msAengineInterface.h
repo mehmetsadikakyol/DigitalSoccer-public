@@ -68,4 +68,8 @@
 
 + (void)sendSavedGam: (int) index : (NSString*) saveddate : (NSString*) filename;
 
++ (void)injectCpuMatch;
+
++ (void)injectCpuShot;
+
 @end

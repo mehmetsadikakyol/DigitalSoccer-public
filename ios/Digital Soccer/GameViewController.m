@@ -581,11 +581,21 @@
         [msAengineInterface sendNickName:rivalNick :1];
     }
 
+    [self.matchClient pollCpuTurn];
+
 }
 
 
 - (void)update
 {
+    static NSTimeInterval lastHeartbeat = 0;
+    NSTimeInterval now = [NSDate date].timeIntervalSince1970;
+    if (now - lastHeartbeat > 5.0)
+    {
+        lastHeartbeat = now;
+        NSLog(@"[CFDIAG] heartbeat, main thread alive, status=%d", [msAengineInterface getInt:9]);
+    }
+
     //menustatus or waitingnetworkstatus or loadingstatus
     int currentStatus = [msAengineInterface getInt:9];
     if (currentStatus == 6 || currentStatus == 10 || currentStatus == 9)
@@ -784,6 +794,7 @@
 
         if (reqAutoMatch != 0)
         {
+            NSLog(@"[CFDIAG] reqAutoMatch seen, calling connect()");
             [msAengineInterface sendInt:60:0];
             [self.matchClient connect];
         }
@@ -791,6 +802,7 @@
 
         if (reqDisconnect != 0)
         {
+            NSLog(@"[CFDIAG] reqDisconnect seen, calling close()");
             [msAengineInterface sendInt:66:0];
             [self.matchClient close];
         }

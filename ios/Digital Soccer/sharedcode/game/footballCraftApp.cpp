@@ -319,6 +319,7 @@ void footballCraftApp::prepareNewOnline()
 
 	mRivalInitNetworkInfo.mPlayerNetworkId = "null";
 	mRivalShotConfirmNetworkInfo.mPlayerNetworkId = "null";
+	mIsCpuMultiplayer = false;
 
 
 	for (int i = 0; i < mProfilePictures.size(); i++)
@@ -1222,9 +1223,13 @@ void footballCraftApp::shotOk()
 			if (mRivalShotConfirmNetworkInfo.mPlayerNetworkId.compare("null") != 0 &&
 				mRivalShotConfirmNetworkInfo.mShootIndex == mMultiplayerCurrentShotIndex)
 			{
-				mShotCalculator->mReplayData->mReplayRawData.mScore = mRivalShotConfirmNetworkInfo.mScore;
+				// A CPU opponent has no independent device computing its own authoritative
+				// score - our own calculateBallWay() above (run with the CPU's injected shot
+				// params) is the only score that exists, so it must not be overwritten.
+				if (!mIsCpuMultiplayer)
+					mShotCalculator->mReplayData->mReplayRawData.mScore = mRivalShotConfirmNetworkInfo.mScore;
 				mRivalShotConfirmNetworkInfo.mShootIndex = -1;
-			}			
+			}
 		}
 	}
 

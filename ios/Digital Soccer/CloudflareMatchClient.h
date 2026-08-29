@@ -28,4 +28,9 @@
 
 - (void)close;
 
+// Called every frame from GameViewController's postUpdate. If this match fell back to a
+// CPU opponent and it's now the CPU's turn to shoot, schedules (once per shot) a short
+// "thinking" delay after which a fake shot is injected into the native engine.
+- (void)pollCpuTurn;
+
 @end

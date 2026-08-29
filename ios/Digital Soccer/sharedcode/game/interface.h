@@ -81,6 +81,10 @@ void sendNickNameTexture(int index, unsigned char* jbIn, int size);
 
 void sendSavedGame(int index, std::string saveddate, std::string filename);
 
+void injectCpuMatch();
+
+void injectCpuShot();
+
 #endif
 
 

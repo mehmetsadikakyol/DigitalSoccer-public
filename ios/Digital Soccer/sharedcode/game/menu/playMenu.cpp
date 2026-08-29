@@ -179,11 +179,13 @@ void automatch_click(float x, float y, float u, float v)
 	playMenu* men = dynamic_cast<playMenu*>(app->mGui->getMenu(gui::PlayMenu));
 
 #ifndef IS_PC
+#if defined(IS_ANDROID)
 	if (app->mSignedIn == 0)
 	{
 		app->reqSignOperation = 1;
 		return;
 	}
+#endif
 #endif
 	app->prepareNewOnline();
 
@@ -326,10 +328,12 @@ void wallkick_tapped(float x, float y, float u, float v, bool playSound)
 
 	untabplaymenusubcomponents();
 
-	men->buttonWallKick->mTapped = true;
-	men->buttonTournament->mTapped = false;
+    men->buttonTournament->mTapped = false;
+    men->buttonMultiPlayer->mTapped = false;
     men->buttonSurvival->mTapped = false;
-	men->buttonCustomDistance->mTapped = false;
+    men->buttonWallKick->mTapped = true;
+    men->buttonCustomDistance->mTapped = false;
+
 
 
 	men->panelSBack->mVisible = true;
@@ -407,10 +411,12 @@ void customdistance_tapped(float x, float y, float u, float v)
 
 	untabplaymenusubcomponents();
 
-	men->buttonWallKick->mTapped = false;
-	men->buttonTournament->mTapped = false;
+    men->buttonTournament->mTapped = false;
+    men->buttonMultiPlayer->mTapped = false;
     men->buttonSurvival->mTapped = false;
-	men->buttonCustomDistance->mTapped = true;
+    men->buttonWallKick->mTapped = false;
+    men->buttonCustomDistance->mTapped = true;
+
 
 	men->panelSBack->mVisible = true;
 	men->labelSdifficulty->mVisible = true;
@@ -580,9 +586,11 @@ void multi_tapped(float x, float y, float u, float v)
 
 	untabplaymenusubcomponents();
 
-	men->buttonTournament->mTapped = false;
-	men->buttonMultiPlayer->mTapped = true;
-	men->buttonSurvival->mTapped = false;
+    men->buttonTournament->mTapped = false;
+    men->buttonMultiPlayer->mTapped = true;
+    men->buttonSurvival->mTapped = false;
+    men->buttonWallKick->mTapped = false;
+    men->buttonCustomDistance->mTapped = false;
 
 	men->panelSBack->mVisible = true;
 	men->labelOnlineScore->mVisible = true;

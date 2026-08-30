@@ -4,6 +4,7 @@
 #include "../../msA/Util/profileRepository.h"
 #include "../../msA/Util/flags.h"
 #include "../../msA/Util/stringUtil.h"
+#include "../localization.h"
 #include <sstream>
 
 
@@ -1650,7 +1651,7 @@ void world_tapped(float x, float y, float u, float v, bool playSound)
 	men->panelBack->mVisible = true;
 	men->scrollBarPanelBack->mVisible = true;
 	men->labelListHeader->mVisible = true;
-	men->labelListHeader->mText = "WORLD BEST GOALS";
+	men->labelListHeader->mText = L(STR_WORLD_BEST_GOALS);
 
 	int maxreplays  = WORLD_REPLAY_COUNT;
 
@@ -1720,7 +1721,7 @@ void todays_tapped(float x, float y, float u, float v)
 	
 	men->panelBack->mVisible = true;
 	men->labelListHeader->mVisible = true;
-	men->labelListHeader->mText = "TODAY'S BEST GOALS";
+	men->labelListHeader->mText = L(STR_TODAYS_BEST_GOALS);
 
 
 
@@ -1787,7 +1788,7 @@ void player_tapped(float x, float y, float u, float v)
 	men->panelBack->mVisible = true;
 	men->labelListHeader->mVisible = true;
 	men->scrollBarPanelBack->mVisible = true;
-	men->labelListHeader->mText = "YOUR BEST GOALS";
+	men->labelListHeader->mText = L(STR_YOUR_BEST_GOALS);
 
 	int maxreplays  = PLAYER_REPLAY_COUNT;
 
@@ -1868,7 +1869,7 @@ void bestGoalsMenu::createComponents()
 	buttonPlayer->mTouchDown = player_tapped;
 
 
-	labelListHeader =  new label(0.17f, 0.2, "WORLD BEST GOALS");
+	labelListHeader =  new label(0.17f, 0.2, L(STR_WORLD_BEST_GOALS));
 	labelListHeader->setTextColor(mTextColor[0], mTextColor[1], mTextColor[2], mTextColor[3]);
 	labelListHeader->mFont = mFont;
 	engine::getInstance()->mGuiManager->addComponent(labelListHeader);

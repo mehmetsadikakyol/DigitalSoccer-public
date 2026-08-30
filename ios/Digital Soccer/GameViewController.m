@@ -95,9 +95,11 @@
     // country
     NSLocale *locale = [NSLocale currentLocale];
     NSString *mCountry = [locale objectForKey: NSLocaleCountryCode];
-    
-    
+    NSString *mLanguage = [locale objectForKey: NSLocaleLanguageCode];
+
+
     [msAengineInterface createApp:path :udid:mCountry:savePath];
+    [msAengineInterface sendString:101 :mLanguage];
     
     /////////////////////////////////////////////////////////////////////////////////////////
     // create components

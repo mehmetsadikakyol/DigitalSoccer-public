@@ -858,6 +858,7 @@
 		ABF035BC1E3627E70023D5EF /* goalKeeper.cpp in Sources */ = {isa = PBXBuildFile; fileRef = ABF032921E3627E60023D5EF /* goalKeeper.cpp */; };
 		ABF035BD1E3627E70023D5EF /* gui.cpp in Sources */ = {isa = PBXBuildFile; fileRef = ABF032941E3627E60023D5EF /* gui.cpp */; };
 		ABF035BE1E3627E70023D5EF /* interface.cpp in Sources */ = {isa = PBXBuildFile; fileRef = ABF032961E3627E60023D5EF /* interface.cpp */; };
+		087345214C284F629B6ED1F6 /* localization.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4B2A8F3886DE5BF0A346009C /* localization.cpp */; };
 		ABF035BF1E3627E70023D5EF /* maps.cpp in Sources */ = {isa = PBXBuildFile; fileRef = ABF032981E3627E60023D5EF /* maps.cpp */; };
 		ABF035C01E3627E70023D5EF /* matchScreen.cpp in Sources */ = {isa = PBXBuildFile; fileRef = ABF0329A1E3627E60023D5EF /* matchScreen.cpp */; };
 		ABF035C11E3627E70023D5EF /* baseMenu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = ABF0329D1E3627E60023D5EF /* baseMenu.cpp */; };
@@ -1883,6 +1884,8 @@
 		ABF032951E3627E60023D5EF /* gui.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gui.h; sourceTree = "<group>"; };
 		ABF032961E3627E60023D5EF /* interface.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = interface.cpp; sourceTree = "<group>"; };
 		ABF032971E3627E60023D5EF /* interface.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = interface.h; sourceTree = "<group>"; };
+		4B2A8F3886DE5BF0A346009C /* localization.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = localization.cpp; sourceTree = "<group>"; };
+		0DF2517C4A3E5CBAD4CF3AB9 /* localization.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = localization.h; sourceTree = "<group>"; };
 		ABF032981E3627E60023D5EF /* maps.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = maps.cpp; sourceTree = "<group>"; };
 		ABF032991E3627E60023D5EF /* maps.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = maps.h; sourceTree = "<group>"; };
 		ABF0329A1E3627E60023D5EF /* matchScreen.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = matchScreen.cpp; sourceTree = "<group>"; };
@@ -3202,6 +3205,8 @@
 				ABF032951E3627E60023D5EF /* gui.h */,
 				ABF032961E3627E60023D5EF /* interface.cpp */,
 				ABF032971E3627E60023D5EF /* interface.h */,
+				4B2A8F3886DE5BF0A346009C /* localization.cpp */,
+				0DF2517C4A3E5CBAD4CF3AB9 /* localization.h */,
 				ABF032981E3627E60023D5EF /* maps.cpp */,
 				ABF032991E3627E60023D5EF /* maps.h */,
 				ABF0329A1E3627E60023D5EF /* matchScreen.cpp */,
@@ -3770,6 +3775,13 @@
 			knownRegions = (
 				English,
 				en,
+				fr,
+				de,
+				it,
+				es,
+				"pt-BR",
+				ru,
+				tr,
 				Base,
 			);
 			mainGroup = ABF02BE71E3607720023D5EF;
@@ -4666,6 +4678,7 @@
 				ABF0374F1E3627E70023D5EF /* textureLoader.cpp in Sources */,
 				ABF036161E3627E70023D5EF /* bdf.c in Sources */,
 				ABF035BE1E3627E70023D5EF /* interface.cpp in Sources */,
+				087345214C284F629B6ED1F6 /* localization.cpp in Sources */,
 				ABF035D11E3627E70023D5EF /* sign.cpp in Sources */,
 				ABF0374D1E3627E70023D5EF /* stringUtil.cpp in Sources */,
 				ABF0373F1E3627E70023D5EF /* MapSearchNode.cpp in Sources */,

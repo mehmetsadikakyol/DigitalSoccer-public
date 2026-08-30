@@ -5,6 +5,7 @@
 #include "../maps.h"
 #include "../../msA/Util/profileRepository.h"
 #include "../../msA/Graphics/shaderdb.h"
+#include "../localization.h"
 #include <sstream>
 
 
@@ -872,7 +873,7 @@ void exitfromgame_click(float x, float y, float u, float v)
 
 		men->buttonNo->mClick = installfreeno_click;
 
-		men->exitInfo->mText = "Install a free game?";
+		men->exitInfo->mText = L(STR_INSTALL_FREE_GAME);
 
 		float w, h;
 		men->mFont->getTextSize(men->exitInfo->mText, &w, &h);
@@ -1179,7 +1180,7 @@ void mainMenu::createComponents()
 
 	buttonPlay = createButton(hofm, aspect, 0.9 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
 	buttonPlay->setIconTextureName("assets/gui/images/play.png", 0.45, -0.03);
-	buttonPlay->mText = "Play";
+	buttonPlay->mText = L(STR_PLAY);
 	buttonPlay->mClick = play_click;
 	buttonPlay->mVerticalTextOffset = hofm * 0.275f;
 	
@@ -1199,19 +1200,19 @@ void mainMenu::createComponents()
 
 	buttonMoreApps = createButton(hofm, aspect, 0.5 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/mbuttondown.png");
 	buttonMoreApps->setIconTextureName("assets/gui/images/othergames.png", 0.4, -0.03);
-	buttonMoreApps->mText = "Other Games";
+	buttonMoreApps->mText = L(STR_OTHER_GAMES);
 	buttonMoreApps->mClick = moreapps_click;
 	buttonMoreApps->mVerticalTextOffset = hofm * 0.25f;
 
 	buttonBestGoals = createButton(hofm, aspect, 0.3 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/mbuttondown.png");
 	buttonBestGoals->setIconTextureName("assets/gui/images/ball.png", 0.4, -0.03);
-	buttonBestGoals->mText = "Best Goals";
+	buttonBestGoals->mText = L(STR_BEST_GOALS);
 	buttonBestGoals->mClick = bestgoals_click;
 	buttonBestGoals->mVerticalTextOffset = hofm * 0.25f;
 	
 	buttonPlayerProfile = createButton(hofm, aspect, 0.1 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/mbuttondown.png");
 	buttonPlayerProfile->setIconTextureName("assets/gui/images/profile.png", 0.4, -0.03);
-	buttonPlayerProfile->mText = "Profile";
+	buttonPlayerProfile->mText = L(STR_PROFILE);
 	buttonPlayerProfile->mClick = profile_click;
 	buttonPlayerProfile->mVerticalTextOffset = hofm * 0.25f;
 	
@@ -1268,26 +1269,26 @@ void mainMenu::createComponents()
 	panelPopUpBack->mEnabledOnPause = true;
 	engine::getInstance()->mGuiManager->addComponent(panelPopUpBack);
 
-	exitInfo =  createLabel(mFont, 0.5, 0.42, "Exit from game?");
+	exitInfo =  createLabel(mFont, 0.5, 0.42, L(STR_EXIT_FROM_GAME));
 	exitInfo->mEnabledOnPause = true;
 
 	buttonYes = createButton(0.1f, 2.1f, 0.59f, 0.58f, 0.0005f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
-	buttonYes->mText = "Yes";
+	buttonYes->mText = L(STR_YES);
 	buttonYes->mEnabledOnPause = true;
 	buttonYes->mClick = exitfromgame_click;
 
 	buttonNo = createButton(0.1f, 2.1f, 0.41f, 0.58f, 0.0005f,  "assets/gui/images/mbutton.png", "assets/gui/images/mbuttondown.png");
-	buttonNo->mText = "No";
+	buttonNo->mText = L(STR_NO);
 	buttonNo->mEnabledOnPause = true;
 	buttonNo->mClick = dontexitfromgame_click;
 
 	buttonRateYes = createButton(0.1f, 2.1f, 0.59f, 0.58f, 0.0005f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
-	buttonRateYes->mText = "Go go go :)";
+	buttonRateYes->mText = L(STR_YES);
 	buttonRateYes->mEnabledOnPause = true;
 	buttonRateYes->mClick = rateyes_click;
 
 	buttonRateNo = createButton(0.1f, 2.1f, 0.41f, 0.58f, 0.0005f,  "assets/gui/images/mbutton.png", "assets/gui/images/mbuttondown.png");
-	buttonRateNo->mText = "Not now";
+	buttonRateNo->mText = L(STR_NOT_NOW);
 	buttonRateNo->mEnabledOnPause = true;
 	buttonRateNo->mClick = rateno_click;
 	
@@ -1305,7 +1306,7 @@ void mainMenu::createComponents()
 	rateInfo->mEnabledOnPause = true;
     
     buttonConnectInfoOk = createButton(0.1f, 2.1f, 0.5f, 0.58f, 0.0005f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
-    buttonConnectInfoOk->mText = "Ok";
+    buttonConnectInfoOk->mText = L(STR_OK);
     buttonConnectInfoOk->mEnabledOnPause = true;
     buttonConnectInfoOk->mClick = connectok_click;
   
@@ -1326,14 +1327,14 @@ void mainMenu::createComponents()
 	gameServiceInfo->mEnabledOnPause = true;
 
 	buttonAchivements = createButton(0.1f, 2.5f, 0.63f, 0.58f, 0.0005f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
-	buttonAchivements->mText = "Achievements";
+	buttonAchivements->mText = L(STR_ACHIEVEMENTS);
 	buttonAchivements->mEnabledOnPause = true;
 	buttonAchivements->mClick = achivements_click;
 	buttonAchivements->setIconTextureName("assets/gui/images/cup.png", 0.45, -0.02);
 	buttonAchivements->mVerticalTextOffset = hofm * 0.15f;
 
 	buttonLeaderboards = createButton(0.1f, 2.5f, 0.37f, 0.58f, 0.0005f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
-	buttonLeaderboards->mText = "Leaderboards";
+	buttonLeaderboards->mText = L(STR_LEADERBOARDS);
 	buttonLeaderboards->mEnabledOnPause = true;
 	buttonLeaderboards->mClick = leaderboards_click;
 	buttonLeaderboards->setIconTextureName("assets/gui/images/leaderboard.png", 0.5, -0.02);
@@ -1356,14 +1357,12 @@ void mainMenu::createComponents()
 	
 	
 	std::vector<std::string> lines;
-	lines.push_back("If you liked the game please");
-	lines.push_back("tell your friends about Digital Soccer.");
-	lines.push_back("Have a nice day :)");
+	lines.push_back(L(STR_SEE_YOU_LATER));
 	labelTellFriends = createLabel(mFont, 0.5, 0.37, lines);
 	labelTellFriends->mEnabledOnPause = true;
 
 	buttonTellFriends = createButton(0.1f, 2.1f, 0.5f, 0.6f, 0.0005f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
-	buttonTellFriends->mText = "Ok";
+	buttonTellFriends->mText = L(STR_OK);
 	buttonTellFriends->mEnabledOnPause = true;
 	buttonTellFriends->mClick = installfreeno_click;
 
@@ -1414,7 +1413,7 @@ void mainMenu::createComponents()
 	panelSaveLoadBack->mEnabledOnPause = true;
 	engine::getInstance()->mGuiManager->addComponent(panelSaveLoadBack);
 
-	labelSavedGameHeader = createLabel(mFont, 0.25f, panelSaveLoadBack->mTop + panelSaveLoadBack->mHeight / 12.0f, "iCloud Saved Games  <<  ");
+	labelSavedGameHeader = createLabel(mFont, 0.25f, panelSaveLoadBack->mTop + panelSaveLoadBack->mHeight / 12.0f, L(STR_CLOUD_SAVED_GAMES));
 	labelSavedGameHeader->mLeft = 0.22f;
 	labelSavedGameHeader->mEnabledOnPause = true;
 
@@ -1424,7 +1423,7 @@ void mainMenu::createComponents()
 	float bsngw = 0.09 * 2.4 / renderer::getInstance()->mRatio;
 	buttonSaveNewName = createButton(0.09, 2.4, labelSavedGameHeader->mLeft + thw + bsngw * 0.5, 
 		panelSaveLoadBack->mTop + panelSaveLoadBack->mHeight / 12.0f, 0.003f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
-	buttonSaveNewName->mText = "New Save";
+	buttonSaveNewName->mText = L(STR_NEW_SAVE);
 	buttonSaveNewName->mClick = savenewgame_click;
 	buttonSaveNewName->mEnabledOnPause = true;
 
@@ -1452,7 +1451,7 @@ void mainMenu::createComponents()
 		
 		float blw = 0.09 * 1.8 / renderer::getInstance()->mRatio; 
 		buttonLoadSavedGame[i] = createButton(0.09, 1.8, panelSaveLoadBack->mLeft + panelSaveLoadBack->mWidth - 0.02 - blw * 0.5f, hstart + parth * 0.5f, 0.003f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
-		buttonLoadSavedGame[i]->mText = "Load";
+		buttonLoadSavedGame[i]->mText = L(STR_LOAD);
 		if (i == 0)
 			buttonLoadSavedGame[i]->mClick = load1_click;
 		if (i == 1)
@@ -1466,7 +1465,7 @@ void mainMenu::createComponents()
 		buttonLoadSavedGame[i]->mEnabledOnPause = true;
 	}
 
-	labelDailyBonus  = createLabel(mBiggerFont, 0.5, 0.26, "Daily Bonus");
+	labelDailyBonus  = createLabel(mBiggerFont, 0.5, 0.26, L(STR_DAILY_BONUS));
 	labelDailyBonus->mEnabledOnPause = true;
 
 
@@ -1530,7 +1529,7 @@ void mainMenu::createComponents()
 		labelTimeLeft[i]->mEnabledOnPause = true;
 
 		buttonCollectBonuses[i] = createButton(0.09, 1.8, wstart + partw * 0.5f, 0.655, 0.003f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
-		buttonCollectBonuses[i]->mText = "Collect";
+		buttonCollectBonuses[i]->mText = L(STR_COLLECT);
 		if (i == 0)
 			buttonCollectBonuses[i]->mClick = collect1_click;
 		if (i == 1)
@@ -1611,25 +1610,25 @@ void mainMenu::createComponents()
 		buttonCompBonuses[i]->mEnabledOnPause = true;
 		if (i == 0)
 		{
-			buttonCompBonuses[i]->mText = "Like";
+			buttonCompBonuses[i]->mText = L(STR_LIKE);
 			buttonCompBonuses[i]->setColor(vec4(0.02,1.43,2.70,1));
 			buttonCompBonuses[i]->mClick = facelike_click;
 		}
 		if (i == 1)
 		{
-			buttonCompBonuses[i]->mText = "Follow";
+			buttonCompBonuses[i]->mText = L(STR_FOLLOW);
 			buttonCompBonuses[i]->setColor(vec4(1.69,3.45,4.27,1));
 			buttonCompBonuses[i]->mClick = twitterfollow_click;
 		}
 		if (i == 2)
 		{
-			buttonCompBonuses[i]->mText = "Subscribe";
+			buttonCompBonuses[i]->mText = L(STR_SUBSCRIBE);
 			buttonCompBonuses[i]->setColor(vec4(3.45,0.84,0.74,1));
 			buttonCompBonuses[i]->mClick = youtubesubs_click;
 		}
 		if (i == 3)
 		{
-			buttonCompBonuses[i]->mText = "Watch";
+			buttonCompBonuses[i]->mText = L(STR_WATCH);
 			buttonCompBonuses[i]->setColor(vec4(1.38,2.76, 0.0,1));
 			buttonCompBonuses[i]->mClick = watchvideo_click;
 		}

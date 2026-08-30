@@ -1,7 +1,7 @@
 #include "font.h"
 #include "shaderDB.h"
 #include "renderer.h"
-#include "../util/fileManager.h"
+#include "../Util/fileManager.h"
 
 
 //--------------------------------------------------------------------------------------
@@ -21,16 +21,93 @@ static inline int
 	return val;
 }
 //--------------------------------------------------------------------------------------
+// Every Unicode codepoint the glyph atlas needs to load, beyond the original ASCII
+// 0-127 range: Latin-1 Supplement/Latin Extended-A accented letters (French, German,
+// Italian, Spanish, Portuguese, Turkish) and the Cyrillic alphabet (Russian).
+//--------------------------------------------------------------------------------------
+static std::vector<int> getLocalizedCodepoints()
+{
+	std::vector<int> codepoints;
+
+	for (int cp = 0; cp < 128; cp++)
+		codepoints.push_back(cp);
+
+	// Latin-1 Supplement: inverted question/exclamation marks (Spanish) plus the full
+	// accented-letter block (French/German/Italian/Spanish/Portuguese).
+	for (int cp = 0xA1; cp <= 0xFF; cp++)
+		codepoints.push_back(cp);
+
+	// Latin Extended-A: French Oe ligature, Turkish's dotted/dotless I and soft G,
+	// Turkish S-cedilla, and capital Y-diaeresis.
+	int latinExtendedA[] = { 0x0152, 0x0153, 0x015E, 0x015F, 0x011E, 0x011F, 0x0130, 0x0131, 0x0178 };
+	for (int cp : latinExtendedA)
+		codepoints.push_back(cp);
+
+	// Cyrillic: Ё/ё sit outside the main contiguous block, everything else (А-я) is
+	// one contiguous range.
+	codepoints.push_back(0x0401);
+	codepoints.push_back(0x0451);
+	for (int cp = 0x0410; cp <= 0x044F; cp++)
+		codepoints.push_back(cp);
+
+	return codepoints;
+}
+//--------------------------------------------------------------------------------------
+// Decodes one UTF-8 codepoint starting at byte index i, advances i past it. Every
+// codepoint this engine needs to render (ASCII, Latin-1 Supplement, Latin Extended-A,
+// Cyrillic) is at most U+044F, which UTF-8 always encodes in 1 or 2 bytes - so only
+// those two forms need handling here.
+//--------------------------------------------------------------------------------------
+static int decodeUtf8Codepoint(const std::string& msg, size_t& i)
+{
+	unsigned char b0 = (unsigned char)msg[i];
+
+	if (b0 < 0x80)
+	{
+		i += 1;
+		return b0;
+	}
+
+	if ((b0 & 0xE0) == 0xC0 && i + 1 < msg.size())
+	{
+		unsigned char b1 = (unsigned char)msg[i + 1];
+		i += 2;
+		return ((b0 & 0x1F) << 6) | (b1 & 0x3F);
+	}
+
+	// Unsupported (3/4-byte) sequence - skip the lead byte rather than misreading it
+	// as a Latin-1 codepoint.
+	i += 1;
+	return '?';
+}
+//--------------------------------------------------------------------------------------
+// Looks up a glyph by codepoint, falling back to '?' for anything the atlas doesn't
+// have loaded (e.g. a codepoint outside the curated localized set).
+//--------------------------------------------------------------------------------------
+static const glyph_t& lookupGlyph(font_t* f, int codepoint)
+{
+	auto it = f->glyphs.find(codepoint);
+	if (it != f->glyphs.end())
+		return it->second;
+
+	static const glyph_t empty = {};
+	auto fallback = f->glyphs.find('?');
+	if (fallback != f->glyphs.end())
+		return fallback->second;
+
+	return empty;
+}
+//--------------------------------------------------------------------------------------
 // load font and create opengl resources
 //--------------------------------------------------------------------------------------
-font_t* font::load_font(const char* path, int point_size, int dpi) 
+font_t* font::load_font(const char* path, int point_size, int dpi)
 {
 	FT_Library library;
 	FT_Face face;
-	int c;
 	int i, j;
 	font_t* font;
 
+	std::vector<int> codepoints = getLocalizedCodepoints();
 
 	if(FT_Init_FreeType(&library)) {
 		LOGE("Error loading Freetype library\n");
@@ -45,14 +122,14 @@ font_t* font::load_font(const char* path, int point_size, int dpi)
                             fileBuffer,    /* first byte in memory */
                             len,      /* size in bytes        */
                             0,         /* face_index           */
-                            &face )) 
+                            &face ))
 	{
 		LOGE("Error loading font %s\n", path);
 		return NULL;
 	}
 
 
- 
+
 
 	/*if (FT_New_Face(library, path,0,&face)) {
 		LOGE("Error loading font %s\n", path);
@@ -66,25 +143,25 @@ font_t* font::load_font(const char* path, int point_size, int dpi)
 		return NULL;
 	}
 
-	font = (font_t*) malloc(sizeof(font_t));
+	font = new font_t();
 	font->initialized = 0;
 
 	glGenTextures(1, &(font->font_texture));
 
-	/*Let each glyph reside in 32x32 section of the font texture */
+	/*Let each glyph reside in a fixed-size section of the font texture */
 	int segment_size_x = 0, segment_size_y = 0;
 	int num_segments_x = 16;
-	int num_segments_y = 8;
+	int num_segments_y = (int)((codepoints.size() + num_segments_x - 1) / num_segments_x);
 
 	FT_GlyphSlot slot;
 	FT_Bitmap bmp;
 	int glyph_width, glyph_height;
 
 	/*First calculate the max width and height of a character in a passed font*/
-	for(c = 0; c < 128; c++) {
-		if(FT_Load_Char(face, c, FT_LOAD_RENDER)) {
+	for (size_t idx = 0; idx < codepoints.size(); idx++) {
+		if(FT_Load_Char(face, codepoints[idx], FT_LOAD_RENDER)) {
 			LOGE("FT_Load_Char failed\n");
-			free(font);
+			delete font;
 			return NULL;
 		}
 
@@ -113,25 +190,27 @@ font_t* font::load_font(const char* path, int point_size, int dpi)
 
 	if (!font_texture_data) {
 		LOGE( "Failed to allocate memory for font texture\n");
-		free(font);
+		delete font;
 		return NULL;
 	}
 
 	float originy = 0.0f;
 	if(FT_Load_Char(face, 95, FT_LOAD_RENDER)) {
 			LOGE("FT_Load_Char failed\n");
-			free(font);
+			delete font;
 			return NULL;
 		}
 	originy = slot->bitmap_top;
 
 	/* Fill font texture bitmap with individual bmp data and record appropriate size,
 	texture coordinates and offsets for every glyph */
-	for(c = 0; c < 128; c++) {
-		
+	for (size_t idx = 0; idx < codepoints.size(); idx++) {
+
+		int c = codepoints[idx];
+
 		if(FT_Load_Char(face, c, FT_LOAD_RENDER)) {
 			LOGE("FT_Load_Char failed\n");
-			free(font);
+			delete font;
 			return NULL;
 		}
 
@@ -141,7 +220,7 @@ font_t* font::load_font(const char* path, int point_size, int dpi)
 		glyph_width = nextp2(bmp.width);
 		glyph_height = nextp2(bmp.rows);
 
-		div_t temp = div(c, num_segments_x);
+		div_t temp = div((int)idx, num_segments_x);
 
 		bitmap_offset_x = segment_size_x * temp.rem;
 		bitmap_offset_y = segment_size_y * temp.quot;
@@ -154,16 +233,18 @@ font_t* font::load_font(const char* path, int point_size, int dpi)
 			}
 		}
 
-		font->advance[c] = (float)(slot->advance.x >> 6);
-		font->tex_x1[c] = (float)bitmap_offset_x / (float) font_tex_width;
-		font->tex_x2[c] = (float)(bitmap_offset_x + bmp.width) / (float)font_tex_width;
-		font->tex_y1[c] = (float)bitmap_offset_y / (float) font_tex_height;
-		font->tex_y2[c] = (float)(bitmap_offset_y + bmp.rows) / (float)font_tex_height;
-		font->width[c] = bmp.width;
-		font->height[c] = bmp.rows;
-		font->offset_x[c] = (float)slot->bitmap_left;
-		font->offset_y[c] =  (float)((slot->metrics.horiBearingY-face->glyph->metrics.height) >> 6);
-		font->offset_y[c] =  mFontSize * 0.75 - (float)slot->bitmap_top;
+		glyph_t glyph;
+		glyph.advance = (float)(slot->advance.x >> 6);
+		glyph.tex_x1 = (float)bitmap_offset_x / (float) font_tex_width;
+		glyph.tex_x2 = (float)(bitmap_offset_x + bmp.width) / (float)font_tex_width;
+		glyph.tex_y1 = (float)bitmap_offset_y / (float) font_tex_height;
+		glyph.tex_y2 = (float)(bitmap_offset_y + bmp.rows) / (float)font_tex_height;
+		glyph.width = bmp.width;
+		glyph.height = bmp.rows;
+		glyph.offset_x = (float)slot->bitmap_left;
+		glyph.offset_y =  mFontSize * 0.75 - (float)slot->bitmap_top;
+
+		font->glyphs[c] = glyph;
 
 	}
 
@@ -182,19 +263,20 @@ font_t* font::load_font(const char* path, int point_size, int dpi)
 
 	if (err != 0) {
 		LOGE( "GL Error 0x%x", err);
-		free(font);
+		delete font;
 		return NULL;
 	}
 
 	font->initialized = 1;
-	for(c = 0; c < 128; c++)
+	for (auto& entry : font->glyphs)
 	{
-		font->advance[c] /= renderer::getInstance()->mDensity;
-		font->width[c] /= renderer::getInstance()->mDensity;
-		font->height[c] /= renderer::getInstance()->mDensity;
-	
-		font->offset_x[c] /= renderer::getInstance()->mDensity;
-		font->offset_y[c] /= renderer::getInstance()->mDensity;
+		glyph_t& glyph = entry.second;
+		glyph.advance /= renderer::getInstance()->mDensity;
+		glyph.width /= renderer::getInstance()->mDensity;
+		glyph.height /= renderer::getInstance()->mDensity;
+
+		glyph.offset_x /= renderer::getInstance()->mDensity;
+		glyph.offset_y /= renderer::getInstance()->mDensity;
 	}
 
 	return font;
@@ -202,32 +284,31 @@ font_t* font::load_font(const char* path, int point_size, int dpi)
 //--------------------------------------------------------------------------------------
 // measures the given text width and height
 //--------------------------------------------------------------------------------------
-void font::getTextSize(std::string msg, float* width, float* height) 
+void font::getTextSize(std::string msg, float* width, float* height)
 {
-	int i, c;
-
-	if (width) 
+	if (width)
 	{
 		/* Width of a text rectangle is a sum advances for every glyph in a string */
 		*width = 0.0f;
 
-		for(i = 0; i < strlen(msg.c_str()); ++i) {
-			c = msg[i];
-			*width += mFont->advance[c];
+		for (size_t i = 0; i < msg.size(); ) {
+			int c = decodeUtf8Codepoint(msg, i);
+			*width += lookupGlyph(mFont, c).advance;
 		}
 	}
 
-	if (height) 
+	if (height)
 	{
 		/* Height of a text rectangle is a high of a tallest glyph in a string */
 		*height = 0.0f;
 
-		for(i = 0; i < strlen(msg.c_str()); ++i) 
+		for (size_t i = 0; i < msg.size(); )
 		{
-			c = msg[i];
+			int c = decodeUtf8Codepoint(msg, i);
+			const glyph_t& glyph = lookupGlyph(mFont, c);
 
-			if (*height < mFont->height[c] + mFont->offset_y[c]) {
-				*height = mFont->height[c] + mFont->offset_y[c];
+			if (*height < glyph.height + glyph.offset_y) {
+				*height = glyph.height + glyph.offset_y;
 			}
 		}
 	}
@@ -283,11 +364,8 @@ void font::render(std::vector<std::string> Texts, std::vector<float> lineOffsets
 //--------------------------------------------------------------------------------------
 // renders single line text
 //--------------------------------------------------------------------------------------
-void font::render(std::string msg, float x, float y, float red, float green, float blue, float alpha, bool enabledOnPause) 
+void font::render(std::string msg, float x, float y, float red, float green, float blue, float alpha, bool enabledOnPause)
 {
-	int i, c;
-
-
 	float pen_x = 0.0f;
 
 	if (!mFont) {
@@ -327,25 +405,21 @@ void font::render(std::string msg, float x, float y, float red, float green, flo
 	int ScreenX = renderer::getInstance()->mWidth;
 	int ScreenY = renderer::getInstance()->mHeight;
 
-	for(i = 0; i < strlen(msg.c_str()); ++i) 
+	for (size_t i = 0; i < msg.size(); )
 	{
-		c = msg[i];
+		int c = decodeUtf8Codepoint(msg, i);
+		const glyph_t& glyph = lookupGlyph(mFont, c);
 
-		if (c < 0 && c >= -128)
-		{
-			LOGE("unknown charachter %i", c);
-			c = 256 + c;
-		}
-		float   U=mFont->tex_x1[c];
-		float   V=mFont->tex_y1[c];
-		float   U1=mFont->tex_x2[c];
-		float   V1=mFont->tex_y2[c];
+		float   U=glyph.tex_x1;
+		float   V=glyph.tex_y1;
+		float   U1=glyph.tex_x2;
+		float   V1=glyph.tex_y2;
 
 
-		float left = ((float)x + pen_x + mFont->offset_x[c]) / (float)ScreenX;
-		float top = ((float)y + mFont->offset_y[c] ) / (float)ScreenY;
-		float mWidth = ((float)mFont->width[c]) / (float)ScreenX;
-		float mHeight = ((float)mFont->height[c]) / (float)ScreenY;
+		float left = ((float)x + pen_x + glyph.offset_x) / (float)ScreenX;
+		float top = ((float)y + glyph.offset_y ) / (float)ScreenY;
+		float mWidth = ((float)glyph.width) / (float)ScreenX;
+		float mHeight = ((float)glyph.height) / (float)ScreenY;
 		float depth = 1.0f;
 		mVertices[0] =  left + mWidth;
 		mVertices[1] =  top;
@@ -401,7 +475,7 @@ void font::render(std::string msg, float x, float y, float red, float green, flo
 		glUtil::checkGlError("glDrawArrays");
 
 		/* Assume we are only working with typewriter fonts */
-		pen_x += mFont->advance[c];
+		pen_x += glyph.advance;
 	}
 
 	glEnable(GL_DEPTH_TEST);

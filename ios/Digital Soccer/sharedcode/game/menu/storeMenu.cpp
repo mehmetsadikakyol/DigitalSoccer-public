@@ -6,6 +6,7 @@
 #include "../../msA/Util/stringUtil.h"
 #include <sstream>
 #include "../../msA/Graphics/shaderDB.h"
+#include "../localization.h"
 
 
 void storemenuback_click(float x, float y, float u, float v)
@@ -128,14 +129,14 @@ void storeMenu::createComponents()
 	buttonBack->mClick = storemenuback_click;
     
     restorePurchases = createButton(pHei, 0.2 * renderer::getInstance()->mRatio / pHei, wid * 1.05 + 0.1f ,  pHei * 0.5, 0.07f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
-    restorePurchases->mText = "Restore No-Ads";
+    restorePurchases->mText = L(STR_RESTORE_NO_ADS);
     restorePurchases->mClick = restore_click;
 
 	panelStoreBack = new panel(0.15f, 0.12f, 0.7f, 0.7f, 0.01f );	
 	engine::getInstance()->mGuiManager->addComponent(panelStoreBack);
 
-	labelTopInfo= createLabel(mFont,  0.5f, 0.045, "Market");
-	labelBottomInfo= createLabel(mFont,  0.5f, 0.925, "Note : Any of the purchases will remove advertisements!");
+	labelTopInfo= createLabel(mFont,  0.5f, 0.045, L(STR_MARKET));
+	labelBottomInfo= createLabel(mFont,  0.5f, 0.925, L(STR_STORE_NOTE));
 
 	float lineh = 1.0 / mHeight;	
 	float lw = lineh / renderer::getInstance()->mRatio;

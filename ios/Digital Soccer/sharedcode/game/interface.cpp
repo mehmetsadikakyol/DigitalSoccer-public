@@ -34,6 +34,7 @@
 
 
 #include "footballCraftApp.h"
+#include "localization.h"
 
 bool gAppOpened = false;
 msAgame* gApp = NULL;
@@ -137,6 +138,7 @@ msAgame* gApp = NULL;
 
 #define MSG_DEVICE_QUALITY                      99
 #define MSG_RESTORE_PURCHASES                   100
+#define MSG_LANGUAGE_CODE                       101
 
 
 
@@ -1776,6 +1778,10 @@ void sendStringData(int index, std::string val)
 
 	case MSG_COUNTRY_CODE:
 		profileRepository::setCountryCode(val);
+		break;
+
+	case MSG_LANGUAGE_CODE:
+		setLanguage(languageFromCode(val));
 		break;
 
 	case MSG_SAVE_PATH:

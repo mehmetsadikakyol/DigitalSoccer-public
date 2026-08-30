@@ -3,6 +3,7 @@
 #include "../footballCraftApp.h"
 #include "../../msA/Util/profileRepository.h"
 #include "../../msA/Util/flags.h"
+#include "../localization.h"
 #include <sstream>
 
 
@@ -173,17 +174,17 @@ void refreshSkillUpgradeComponents()
 	int val3 = app->mProfile->mPokerFaceStars;
 	{
 		std::stringstream spow;
-		spow << "Shoot Power : ";
+		spow << L(STR_SHOOT_POWER_PREFIX);
 		spow << val1 + powerbonus;
 		men->labelShootPower->mText = spow.str();
 
 		std::stringstream sswe;
-		sswe << "Swerve : ";
+		sswe << L(STR_SWERVE_PREFIX);
 		sswe << val2 + swervebonus;
 		men->labelSwerve->mText = sswe.str();
 
 		std::stringstream spok;
-		spok << "Poker Face : ";
+		spok << L(STR_POKER_FACE_PREFIX);
 		spok << val3 + pokerfacebonus;
 		men->labelPokerFace->mText = spok.str();
 	}
@@ -194,17 +195,17 @@ void refreshSkillUpgradeComponents()
 		val3 = app->mProfile->mKeeperAnticipitationStars;
 		{
 			std::stringstream spow;
-			spow << "Size : ";
+			spow << L(STR_SIZE_PREFIX);
 			spow << val1;
 			men->labelShootPower->mText = spow.str();
 
 			std::stringstream sswe;
-			sswe << "Speed : ";
+			sswe << L(STR_SPEED_PREFIX);
 			sswe << val2;
 			men->labelSwerve->mText = sswe.str();
 
 			std::stringstream spok;
-			spok << "Anticipation : ";
+			spok << L(STR_ANTICIPATION_PREFIX);
 			spok << val3;
 			men->labelPokerFace->mText = spok.str();
 		}
@@ -2193,17 +2194,17 @@ void profileMenu::createComponents()
 
 
 	std::stringstream spow;
-	spow << "Shoot Power : ";
+	spow << L(STR_SHOOT_POWER_PREFIX);
 	spow << app->mProfile->mShotPowerStars;
 	labelShootPower = createLabel(mFont,0.5, 0.3, spow.str());
 	labelShootPower->mLeft = panelBack->mLeft + 0.05;
 	std::stringstream sswe;
-	sswe << "Swerve : ";
+	sswe << L(STR_SWERVE_PREFIX);
 	sswe << app->mProfile->mSwerveStars;
 	labelSwerve = createLabel(mFont,0.5, 0.46,sswe.str());
 	labelSwerve->mLeft = panelBack->mLeft + 0.05;
 	std::stringstream spok;
-	spok << "Poker Face : ";
+	spok << L(STR_POKER_FACE_PREFIX);
 	spok << app->mProfile->mPokerFaceStars;
 	labelPokerFace = createLabel(mFont,0.5, 0.62,spok.str());
 	labelPokerFace->mLeft = panelBack->mLeft + 0.05;
@@ -2262,16 +2263,16 @@ void profileMenu::createComponents()
 	imageNextPokerFaceUp->setColor(vec4(1.0,1.25,0.5,1.0));
 
 	std::vector<std::string> texts;
-	texts.push_back("You don't have enough gold for this upgrade.");
-	texts.push_back("Would you like to purchase some gold?");
+	texts.push_back(L(STR_NOT_ENOUGH_GOLD));
+	texts.push_back(L(STR_PURCHASE_GOLD_PROMPT));
 	labelNotEnough = createLabel(mFont, 0.5, 0.45, texts);
 	
 
 	buttonNotEnoughBack = createButton(0.09, 1.8,  panelBack->mLeft + 0.3 * panelBack->mWidth, 0.66f, 0.08, "assets/gui/images/mbutton.png", "assets/gui/images/mbuttondown.png");
-	buttonNotEnoughBack->mText = "No";
+	buttonNotEnoughBack->mText = L(STR_NO);
 	buttonNotEnoughBack->mClick = notenoughback_click;
 	buttonNotEnoughBuy = createButton(0.09, 1.8,  panelBack->mLeft + panelBack->mWidth - 0.3 * panelBack->mWidth, 0.66f, 0.08, "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
-	buttonNotEnoughBuy->mText = "Yes";
+	buttonNotEnoughBuy->mText = L(STR_YES);
 	buttonNotEnoughBuy->mClick = notenoughback_buy;
 
 	refreshSkillUpgradeComponents();
@@ -2333,77 +2334,77 @@ void profileMenu::createComponents()
 	buttonShirtType = createTapButton(hofm, aspect, 0.08 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonShirtType->mFont = mSmallFont;
 	buttonShirtType->setIconTextureName("assets/gui/images/type.png", 0.5, -0.03);
-	buttonShirtType->mText = "Shirt Type";
+	buttonShirtType->mText = L(STR_SHIRT_TYPE);
 	buttonShirtType->mTouchDown = shirtty_tapped;
 	buttonShirtType->mVerticalTextOffset = hofm * 0.265f;
 
 	buttonShirtPriColor = createTapButton(hofm, aspect, 0.24 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonShirtPriColor->mFont = mSmallFont;
 	buttonShirtPriColor->setIconTextureName("assets/gui/images/paint.png", 0.4, -0.03);
-	buttonShirtPriColor->mText = "Primary Color";
+	buttonShirtPriColor->mText = L(STR_PRIMARY_COLOR);
 	buttonShirtPriColor->mTouchDown = shirtpricolor_tapped;
 	buttonShirtPriColor->mVerticalTextOffset = hofm * 0.265f;
 
 	buttonShirtSecColor = createTapButton(hofm, aspect, 0.4 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonShirtSecColor->mFont = mSmallFont;
 	buttonShirtSecColor->setIconTextureName("assets/gui/images/paint.png", 0.4, -0.03);
-	buttonShirtSecColor->mText = "Secondary Color";
+	buttonShirtSecColor->mText = L(STR_SECONDARY_COLOR);
 	buttonShirtSecColor->mTouchDown = shirtseccolor_tapped;
 	buttonShirtSecColor->mVerticalTextOffset = hofm * 0.265f;
 
 	buttonShirtText = createTapButton(hofm, aspect, 0.56 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonShirtText->mFont = mSmallFont;
 	buttonShirtText->setIconTextureName("assets/gui/images/text.png", 0.6, -0.032);
-	buttonShirtText->mText = "Shirt Text";
+	buttonShirtText->mText = L(STR_SHIRT_TEXT);
 	buttonShirtText->mTouchDown = shirttext_tapped;
 	buttonShirtText->mVerticalTextOffset = hofm * 0.25f;
 
 	buttonShirtTextColor = createTapButton(hofm, aspect, 0.72 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonShirtTextColor->mFont = mSmallFont;
 	buttonShirtTextColor->setIconTextureName("assets/gui/images/paint.png", 0.4, -0.03);
-	buttonShirtTextColor->mText = "Text Color";
+	buttonShirtTextColor->mText = L(STR_TEXT_COLOR);
 	buttonShirtTextColor->mTouchDown = shirttextcolor_tapped;
 	buttonShirtTextColor->mVerticalTextOffset = hofm * 0.25f;
 
 	buttonShortType = createTapButton(hofm, aspect, 0.08 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonShortType->mFont = mSmallFont;
 	buttonShortType->setIconTextureName("assets/gui/images/type.png", 0.5, -0.03);
-	buttonShortType->mText = "Short Type";
+	buttonShortType->mText = L(STR_SHORT_TYPE);
 	buttonShortType->mTouchDown = shortty_tapped;
 	buttonShortType->mVerticalTextOffset = hofm * 0.265f;
 
 	buttonShortPriColor = createTapButton(hofm, aspect, 0.24 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonShortPriColor->mFont = mSmallFont;
 	buttonShortPriColor->setIconTextureName("assets/gui/images/paint.png", 0.4, -0.03);
-	buttonShortPriColor->mText = "Primary Color";
+	buttonShortPriColor->mText = L(STR_PRIMARY_COLOR);
 	buttonShortPriColor->mTouchDown = shortpricolor_tapped;
 	buttonShortPriColor->mVerticalTextOffset = hofm * 0.265f;
 
 	buttonShortSecColor = createTapButton(hofm, aspect, 0.4 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonShortSecColor->mFont = mSmallFont;
 	buttonShortSecColor->setIconTextureName("assets/gui/images/paint.png", 0.4, -0.03);
-	buttonShortSecColor->mText = "Secondary Color";
+	buttonShortSecColor->mText = L(STR_SECONDARY_COLOR);
 	buttonShortSecColor->mTouchDown = shortseccolor_tapped;
 	buttonShortSecColor->mVerticalTextOffset = hofm * 0.265f;
 
 	buttonSockType = createTapButton(hofm, aspect, 0.08 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonSockType->mFont = mSmallFont;
 	buttonSockType->setIconTextureName("assets/gui/images/type.png", 0.5, -0.03);
-	buttonSockType->mText = "Socks Type";
+	buttonSockType->mText = L(STR_SOCKS_TYPE);
 	buttonSockType->mTouchDown = sockty_tapped;
 	buttonSockType->mVerticalTextOffset = hofm * 0.265f;
 
 	buttonSockPriColor = createTapButton(hofm, aspect, 0.24 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonSockPriColor->mFont = mSmallFont;
 	buttonSockPriColor->setIconTextureName("assets/gui/images/paint.png", 0.4, -0.03);
-	buttonSockPriColor->mText = "Primary Color";
+	buttonSockPriColor->mText = L(STR_PRIMARY_COLOR);
 	buttonSockPriColor->mTouchDown = sockpricolor_tapped;
 	buttonSockPriColor->mVerticalTextOffset = hofm * 0.265f;
 
 	buttonSockSecColor = createTapButton(hofm, aspect, 0.4 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonSockSecColor->mFont = mSmallFont;
 	buttonSockSecColor->setIconTextureName("assets/gui/images/paint.png", 0.4, -0.03);
-	buttonSockSecColor->mText = "Secondary Color";
+	buttonSockSecColor->mText = L(STR_SECONDARY_COLOR);
 	buttonSockSecColor->mTouchDown = sockseccolor_tapped;
 	buttonSockSecColor->mVerticalTextOffset = hofm * 0.265f;
 
@@ -2411,56 +2412,56 @@ void profileMenu::createComponents()
 	buttonHairType = createTapButton(hofm, aspect, 0.08 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonHairType->mFont = mSmallFont;
 	buttonHairType->setIconTextureName("assets/gui/images/type.png", 0.5, -0.03);
-	buttonHairType->mText = "Hair Type";
+	buttonHairType->mText = L(STR_HAIR_TYPE);
 	buttonHairType->mTouchDown = hair_tapped;
 	buttonHairType->mVerticalTextOffset = hofm * 0.265f;
 
 	buttonHairColor = createTapButton(hofm, aspect, 0.24 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonHairColor->mFont = mSmallFont;
 	buttonHairColor->setIconTextureName("assets/gui/images/paint.png", 0.4, -0.03);
-	buttonHairColor->mText = "Hair Color";
+	buttonHairColor->mText = L(STR_HAIR_COLOR);
 	buttonHairColor->mTouchDown = haircolor_tapped;
 	buttonHairColor->mVerticalTextOffset = hofm * 0.265f;
 
 	buttonSkinType = createTapButton(hofm, aspect, 0.4 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonSkinType->mFont = mSmallFont;
 	buttonSkinType->setIconTextureName("assets/gui/images/type.png", 0.5, -0.03);
-	buttonSkinType->mText = "Skin Type";
+	buttonSkinType->mText = L(STR_SKIN_TYPE);
 	buttonSkinType->mTouchDown = skintype_tapped;
 	buttonSkinType->mVerticalTextOffset = hofm * 0.265f;
 
 	buttonCountry = createTapButton(hofm, aspect, 0.56 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonCountry->mFont = mSmallFont;
 	buttonCountry->setIconTextureName("assets/gui/images/flag.png", 0.45, -0.03);
-	buttonCountry->mText = "Team";
+	buttonCountry->mText = L(STR_TEAM);
 	buttonCountry->mTouchDown = country_tapped;
 	buttonCountry->mVerticalTextOffset = hofm * 0.25f;
 
 	buttonOffensiveSkills = createTapButton(hofm, aspect, 0.08 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonOffensiveSkills->mFont = mSmallFont;
 	buttonOffensiveSkills->setIconTextureName("assets/gui/images/skills.png", 0.45, -0.03);
-	buttonOffensiveSkills->mText = "Offensive Skills";
+	buttonOffensiveSkills->mText = L(STR_OFFENSIVE_SKILLS);
 	buttonOffensiveSkills->mTouchDown = offensivesk_tapped;
 	buttonOffensiveSkills->mVerticalTextOffset = hofm * 0.265f;
 
 	buttonDefensiveSkills = createTapButton(hofm, aspect, 0.24 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonDefensiveSkills->mFont = mSmallFont;
 	buttonDefensiveSkills->setIconTextureName("assets/gui/images/skills.png", 0.45, -0.03);
-	buttonDefensiveSkills->mText = "Defensive Skills";
+	buttonDefensiveSkills->mText = L(STR_DEFENSIVE_SKILLS);
 	buttonDefensiveSkills->mTouchDown = defensiveskills_tapped;
 	buttonDefensiveSkills->mVerticalTextOffset = hofm * 0.265f;
 
 	buttonShoeType = createTapButton(hofm, aspect, 0.4 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonShoeType->mFont = mSmallFont;
 	buttonShoeType->setIconTextureName("assets/gui/images/shoes.png", 0.6, -0.03);
-	buttonShoeType->mText = "Shoes";
+	buttonShoeType->mText = L(STR_SHOES);
 	buttonShoeType->mTouchDown = shoetype_tapped;
 	buttonShoeType->mVerticalTextOffset = hofm * 0.265f;
 
 	buttonBallType = createTapButton(hofm, aspect, 0.56 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonBallType->mFont = mSmallFont;
 	buttonBallType->setIconTextureName("assets/gui/images/ball.png", 0.4, -0.032);
-	buttonBallType->mText = "Ball Type";
+	buttonBallType->mText = L(STR_BALL_TYPE);
 	buttonBallType->mTouchDown = balltype_tapped;
 	buttonBallType->mVerticalTextOffset = hofm * 0.25f;
 
@@ -2656,15 +2657,15 @@ void profileMenu::createComponents()
 			tabButtonShoeTypes[i]->mEnabled = false;
 
 		if (i == 0)
-			labelShoeTypes[i] = createLabel(mFont, 0.7, 0.115 + (float)(i) * 0.15f, "Standard:No Bonus");
+			labelShoeTypes[i] = createLabel(mFont, 0.7, 0.115 + (float)(i) * 0.15f, std::string("Standard:") + L(STR_BONUS_NONE));
 		if (i == 1)
-			labelShoeTypes[i] = createLabel(mFont, 0.7, 0.115 + (float)(i) * 0.15f, "Blue:+1 Power");
+			labelShoeTypes[i] = createLabel(mFont, 0.7, 0.115 + (float)(i) * 0.15f, std::string("Blue:") + L(STR_BONUS_PLUS1_POWER));
 		if (i == 2)
-			labelShoeTypes[i] = createLabel(mFont, 0.7, 0.115 + (float)(i) * 0.15f, "Red:+1 Swerve");
+			labelShoeTypes[i] = createLabel(mFont, 0.7, 0.115 + (float)(i) * 0.15f, std::string("Red:") + L(STR_BONUS_PLUS1_SWERVE));
 		if (i == 3)
-			labelShoeTypes[i] = createLabel(mFont, 0.7, 0.115 + (float)(i) * 0.15f, "Silver:+1 Power,+1 Swerve");
+			labelShoeTypes[i] = createLabel(mFont, 0.7, 0.115 + (float)(i) * 0.15f, std::string("Silver:") + L(STR_BONUS_PLUS1_POWER_SWERVE));
 		if (i == 4)
-			labelShoeTypes[i] = createLabel(mFont, 0.7, 0.115 + (float)(i) * 0.15f, "Gold:+2 Power,+2 Swerve");
+			labelShoeTypes[i] = createLabel(mFont, 0.7, 0.115 + (float)(i) * 0.15f, std::string("Gold:") + L(STR_BONUS_PLUS2_POWER_SWERVE));
 		labelShoeTypes[i]->mLeft = 0.62f + tabButtonShoeTypes[i]->mWidth * 0.15f;
 
 		buttonUnlockShoeTypes[i] = createButton(0.09, 1.0, 0.95, 0.19 + (float)(i) * 0.15f, 0.08f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
@@ -2730,11 +2731,11 @@ void profileMenu::createComponents()
 			tabButtonBallTypes[i]->mEnabled = false;
 
 		if (i == 0)
-			labelBallTypes[i] = createLabel(mFont, 0.7, bcoffset + 0.115 + (float)(i) * 0.19f, "Europass:No Bonus");
+			labelBallTypes[i] = createLabel(mFont, 0.7, bcoffset + 0.115 + (float)(i) * 0.19f, std::string("Europass:") + L(STR_BONUS_NONE));
 		if (i == 1)
-			labelBallTypes[i] = createLabel(mFont, 0.7, bcoffset + 0.115 + (float)(i) * 0.19f, "Teamgeist:+1 Poker Face");
+			labelBallTypes[i] = createLabel(mFont, 0.7, bcoffset + 0.115 + (float)(i) * 0.19f, std::string("Teamgeist:") + L(STR_BONUS_PLUS1_POKERFACE));
 		if (i == 2)
-			labelBallTypes[i] = createLabel(mFont, 0.7, bcoffset + 0.115 + (float)(i) * 0.19f, "Jabulani:+2 Poker Face");
+			labelBallTypes[i] = createLabel(mFont, 0.7, bcoffset + 0.115 + (float)(i) * 0.19f, std::string("Jabulani:") + L(STR_BONUS_PLUS2_POKERFACE));
 		
 		labelBallTypes[i]->mLeft = 0.62f + tabButtonBallTypes[i]->mWidth * 0.15f;
 

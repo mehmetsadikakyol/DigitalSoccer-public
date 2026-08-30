@@ -3,6 +3,7 @@
 #include "footballCraftApp.h"
 #include "maps.h"
 #include "../msA/Graphics/shaderDB.h"
+#include "localization.h"
 
 
 gameModeManager::gameModeManager()
@@ -323,10 +324,7 @@ void gameModeManager::update()
 				app->mShotInputs->panelTutorialBack->mVisible = true;	
 				app->mShotInputs->labelTutorialInfo->mVisible = true;
 
-				std::vector<std::string> linest;
-				linest.push_back("Hold down turn left button");
-				linest.push_back("until shooting direction");
-				linest.push_back("shows the left crossbar.");
+				std::vector<std::string> linest = L_lines(STR_TUTORIAL_TURN);
 
 				
 				men->refreshLabel(app->mShotInputs->labelTutorialInfo, middlescore, 0.06, linest);
@@ -379,10 +377,7 @@ void gameModeManager::update()
 					app->mShotInputs->panelTutorialBack->mVisible = true;	
 					app->mShotInputs->labelTutorialInfo->mVisible = true;
 
-					std::vector<std::string> linest;
-					linest.push_back("Now drag your finger on");
-					linest.push_back("the red area to move kick");
-					linest.push_back("point on blinking target.");
+					std::vector<std::string> linest = L_lines(STR_TUTORIAL_AIM);
 
 					float wtp = (0.2 * 2.4) / renderer::getInstance()->mRatio;
 					men->refreshLabel(app->mShotInputs->labelTutorialInfo, middlescore, 0.06, linest);
@@ -419,10 +414,7 @@ void gameModeManager::update()
 					app->mShotInputs->panelTutorialBack->mVisible = true;	
 					app->mShotInputs->labelTutorialInfo->mVisible = true;
 
-					std::vector<std::string> linest;
-					linest.push_back("Now drag your finger on");
-					linest.push_back("the power bar to adjust");
-					linest.push_back("your shoot power.");
+					std::vector<std::string> linest = L_lines(STR_TUTORIAL_POWER);
 
 					float wtp = (0.2 * 2.4) / renderer::getInstance()->mRatio;
 					men->refreshLabel(app->mShotInputs->labelTutorialInfo, middlescore, 0.06, linest);
@@ -470,10 +462,7 @@ void gameModeManager::update()
 					app->mShotInputs->panelTutorialBack->mVisible = true;	
 					app->mShotInputs->labelTutorialInfo->mVisible = true;
 
-					std::vector<std::string> linest;
-					linest.push_back("Now it is time to confirm");
-					linest.push_back("your shoot. Press kick");
-					linest.push_back("button to complete tutorial.");
+					std::vector<std::string> linest = L_lines(STR_TUTORIAL_CONFIRM);
 
 					float wtp = (0.2 * 2.4) / renderer::getInstance()->mRatio;
 					men->refreshLabel(app->mShotInputs->labelTutorialInfo, middlescore, 0.06, linest);

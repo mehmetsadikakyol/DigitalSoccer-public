@@ -5,6 +5,7 @@
 #include "../../msA/Util/profileRepository.h"
 #include "../../msA/Util/flags.h"
 #include "../../msA/Util/stringUtil.h"
+#include "../localization.h"
 #include <sstream>
 
 void tournament_tapped(float x, float y, float u, float v, bool playSound);
@@ -24,9 +25,9 @@ void refreshdifficultycomps()
 
 	if (men->buttonCustomDistance->mTapped )
 	{
-		sd << "Distance : ";
+		sd << L(STR_DISTANCE_PREFIX);
 
-		
+
 		if (app->mGameDistanceDifficulty == 0)
 			sd << "20m - 30m";
 		else if (app->mGameDistanceDifficulty == 1)
@@ -34,19 +35,19 @@ void refreshdifficultycomps()
 		else if (app->mGameDistanceDifficulty == 2)
 			sd << "40m - 50m";
 		else
-			sd << "Unknown";
+			sd << L(STR_UNKNOWN);
 	}
 	else
 	{
-		sd << "Difficulty : ";
+		sd << L(STR_DIFFICULTY_PREFIX);
 		if (app->mGameDifficulty == 0)
-			sd << "Easy";
+			sd << L(STR_EASY);
 		else if (app->mGameDifficulty == 1)
-			sd << "Medium";
+			sd << L(STR_MEDIUM);
 		else if (app->mGameDifficulty == 2)
-			sd << "Hard";
+			sd << L(STR_HARD);
 		else
-			sd << "Unknown";
+			sd << L(STR_UNKNOWN);
 	}
 
 
@@ -484,15 +485,15 @@ void tournament_tapped(float x, float y, float u, float v, bool playSound)
 		int mapindex = maps::getMapIndex(currentCountry);
 
 		std::stringstream sd;
-		sd << "Difficulty : ";
+		sd << L(STR_DIFFICULTY_PREFIX);
 		if (app->mCurrentStage.mDifficulty == 0)
-			sd << "Easy";
+			sd << L(STR_EASY);
 		else if (app->mCurrentStage.mDifficulty == 1)
-			sd << "Medium";
+			sd << L(STR_MEDIUM);
 		else if (app->mCurrentStage.mDifficulty == 2)
-			sd << "Hard";
+			sd << L(STR_HARD);
 		else
-			sd << "Unknown";
+			sd << L(STR_UNKNOWN);
 
 		men->labelTdifficulty->mText = sd.str();
 		float tw, th;
@@ -500,7 +501,7 @@ void tournament_tapped(float x, float y, float u, float v, bool playSound)
 		men->labelTdifficulty->mLeft = 0.5 - (tw * 0.5) / men->mWidth;
 
 		std::stringstream ssn;
-		ssn << "Stage : ";
+		ssn << L(STR_STAGE_PREFIX);
 		ssn << (app->mProfile->mLastPlayedStageNumber + 1);
 		men->labelTstagenum->mText = ssn.str();
 
@@ -606,7 +607,7 @@ void multi_tapped(float x, float y, float u, float v)
 
 
 	std::stringstream ss;
-	ss << "Your Multiplayer Points : ";
+	ss << L(STR_MULTIPLAYER_POINTS_PREFIX);
 	ss << app->mProfile->mOnlineMedals;
 
 	men->labelOnlineScore->mText = ss.str();
@@ -638,7 +639,7 @@ void survival_tapped(float x, float y, float u, float v)
 	men->labelSurvivalRecord->mVisible = true;
 
 	std::stringstream ss;
-	ss << "Your Best Record : ";
+	ss << L(STR_BEST_RECORD_PREFIX);
 	ss << app->mProfile->mBestSurvivalScore;
 
 	men->labelSurvivalRecord->mText = ss.str();
@@ -736,7 +737,7 @@ void playMenu::createComponents()
 	imageInvites->mClick = handleInvites_click;
 
 	panelSBack = createPanel(0.4, 1.8, 0.5, 0.47, 0.1);
-	labelSdifficulty = createLabel(mFont, 0.5, 0.47, "Difficulty : Easy");
+	labelSdifficulty = createLabel(mFont, 0.5, 0.47, std::string(L(STR_DIFFICULTY_PREFIX)) + L(STR_EASY));
 
 	float wo = 0.0375 / renderer::getInstance()->mRatio;
 	float bw = 0.125 / renderer::getInstance()->mRatio;
@@ -747,20 +748,20 @@ void playMenu::createComponents()
 	buttonDifficultyNext->mClick = nextdiff_click;
 
 
-	labelSurvivalRecord = createLabel(mFont, 0.5, 0.47, "Your Best Record : 0");
+	labelSurvivalRecord = createLabel(mFont, 0.5, 0.47, std::string(L(STR_BEST_RECORD_PREFIX)) + "0");
 #ifdef IS_IOS
-	labelOnlineScore = createLabel(mFont, 0.5, 0.47, "Your Multiplayer Points : 0");
+	labelOnlineScore = createLabel(mFont, 0.5, 0.47, std::string(L(STR_MULTIPLAYER_POINTS_PREFIX)) + "0");
 #else
-    labelOnlineScore = createLabel(mFont, 0.5, 0.41, "Your Multiplayer Points : 0");
+    labelOnlineScore = createLabel(mFont, 0.5, 0.41, std::string(L(STR_MULTIPLAYER_POINTS_PREFIX)) + "0");
 #endif
 
 	std::vector<std::string> elines;
-	elines.push_back("Can't start multiplayer game !");
-	elines.push_back("Please try again later.");
+	elines.push_back(L(STR_CANT_START_MULTIPLAYER));
+	elines.push_back(L(STR_PLEASE_TRY_AGAIN_LATER));
 	labelGameError = createLabel(mFont, 0.5, 0.41, elines);
 
 	buttonGameError = createButton(0.1f, 2.1f, 0.5, 0.57f, 0.05f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
-	buttonGameError->mText = "Ok";
+	buttonGameError->mText = L(STR_OK);
 	buttonGameError->mVerticalTextOffset = -0.0025f;
 	buttonGameError->mClick = errorok_click;
 
@@ -774,12 +775,12 @@ void playMenu::createComponents()
 	float bmw = (0.1 * 2.1) / renderer::getInstance()->mRatio;
 
 	buttonAutoMatch = createButton(0.1f, 2.1f, panelSBack->mLeft + bmw, 0.57f, 0.05f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
-	buttonAutoMatch->mText = "Auto Match";
+	buttonAutoMatch->mText = L(STR_AUTO_MATCH);
 	buttonAutoMatch->mVerticalTextOffset = -0.0025f;
 	buttonAutoMatch->mClick = automatch_click;
 
 	buttonInvite = createButton(0.1f, 2.1f, panelSBack->mLeft + panelSBack->mWidth - bmw, 0.57f, 0.05f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
-	buttonInvite->mText = "Invite";
+	buttonInvite->mText = L(STR_INVITE);
 	buttonInvite->mVerticalTextOffset = -0.0025f;
 	buttonInvite->mClick = invite_click;
 
@@ -806,8 +807,8 @@ void playMenu::createComponents()
 	imageCountry->setTextureName(0, sflagpath.str());
 	engine::getInstance()->mGuiManager->addComponent(imageCountry);
 
-	labelTdifficulty = createLabel(mFont, 0.5, panelBack->mTop + 0.04, "Difficulty : Easy");
-	labelTstagenum = createLabel(mFont, 0.5, 0.45, "Stage 1");
+	labelTdifficulty = createLabel(mFont, 0.5, panelBack->mTop + 0.04, std::string(L(STR_DIFFICULTY_PREFIX)) + L(STR_EASY));
+	labelTstagenum = createLabel(mFont, 0.5, 0.45, std::string(L(STR_STAGE_PREFIX)) + "1");
 	labelTstagenum->mLeft = panelBack->mLeft+ 0.02;
 	labelTstagename = createLabel(mFont, 0.5, 0.49, "Los Angles");
 	labelTstagename->mLeft = panelBack->mLeft+ 0.02;
@@ -815,8 +816,8 @@ void playMenu::createComponents()
 	labelTcountryname->mLeft = panelBack->mLeft+ 0.015;
 
 	std::vector<std::string> lines;
-	lines.push_back("All Stages");
-	lines.push_back("Completed!");
+	lines.push_back(L(STR_ALL_STAGES));
+	lines.push_back(L(STR_COMPLETED));
 	labelAllStages = createLabel(mFont, 0.6, panelBack->mTop + 0.04, lines);
 	labelAllStages->setTextColor(0.0, 0.6, 1.0, 1.0);
 	float tw, th;
@@ -868,49 +869,49 @@ void playMenu::createComponents()
 	buttonTournament = createTapButton(hofm, aspect, 0.08 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonTournament->mFont = mSmallFont;
 	buttonTournament->setIconTextureName("assets/gui/images/cup.png", 0.4, -0.03);
-	buttonTournament->mText = "Tournament";
+	buttonTournament->mText = L(STR_TOURNAMENT);
 	buttonTournament->mTouchDown = tour_tapped;
 	buttonTournament->mVerticalTextOffset = hofm * 0.265f;
 
 	buttonMultiPlayer = createTapButton(hofm, aspect, 0.24 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonMultiPlayer->mFont = mSmallFont;
 	buttonMultiPlayer->setIconTextureName("assets/gui/images/multiplayer.png", 0.4, -0.03);
-	buttonMultiPlayer->mText = "Multi Player";
+	buttonMultiPlayer->mText = L(STR_MULTI_PLAYER);
 	buttonMultiPlayer->mTouchDown = multi_tapped;
 	buttonMultiPlayer->mVerticalTextOffset = hofm * 0.265f;
 
 	buttonSurvival = createTapButton(hofm, aspect, 0.4 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonSurvival->mFont = mSmallFont;
 	buttonSurvival->setIconTextureName("assets/gui/images/survival.png", 0.9, -0.03);
-	buttonSurvival->mText = "Survival";
+	buttonSurvival->mText = L(STR_SURVIVAL);
 	buttonSurvival->mTouchDown = survival_tapped;
 	buttonSurvival->mVerticalTextOffset = hofm * 0.265f;
 
 	buttonWallKick = createTapButton(hofm, aspect, 0.56 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonWallKick->mFont = mSmallFont;
 	buttonWallKick->setIconTextureName("assets/gui/images/wallkick.png", 0.5, -0.03);
-	buttonWallKick->mText = "Wall Kick";
+	buttonWallKick->mText = L(STR_WALL_KICK);
 	buttonWallKick->mTouchDown = wall_tapped;
 	buttonWallKick->mVerticalTextOffset = hofm * 0.265f;
 
 	buttonRandomShoots = createTapButton(hofm, aspect, 0.24 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonRandomShoots->mFont = mSmallFont;
 	buttonRandomShoots->setIconTextureName("assets/gui/images/random.png", 0.4, -0.03);
-	buttonRandomShoots->mText = "Random Shoots";
+	buttonRandomShoots->mText = L(STR_RANDOM_SHOOTS);
 	buttonRandomShoots->mTouchDown = randomshoots_tapped;
 	buttonRandomShoots->mVerticalTextOffset = hofm * 0.265f;
 
 	buttonHitTargets = createTapButton(hofm, aspect, 0.08 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonHitTargets->mFont = mSmallFont;
 	buttonHitTargets->setIconTextureName("assets/gui/images/target.png", 0.4, -0.03);
-	buttonHitTargets->mText = "Hit Targets";
+	buttonHitTargets->mText = L(STR_HIT_TARGETS);
 	buttonHitTargets->mTouchDown = hittargets_tapped;
 	buttonHitTargets->mVerticalTextOffset = hofm * 0.265f;
 
 	buttonCustomDistance = createTapButton(hofm, aspect, 0.72 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonCustomDistance->mFont = mSmallFont;
 	buttonCustomDistance->setIconTextureName("assets/gui/images/distance.png", 0.48, -0.03);
-	buttonCustomDistance->mText = "Distance";
+	buttonCustomDistance->mText = L(STR_DISTANCE);
 	buttonCustomDistance->mTouchDown = customdistance_tapped;
 	buttonCustomDistance->mVerticalTextOffset = hofm * 0.265f;
 

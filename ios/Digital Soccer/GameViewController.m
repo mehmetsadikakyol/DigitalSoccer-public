@@ -95,7 +95,14 @@
     // country
     NSLocale *locale = [NSLocale currentLocale];
     NSString *mCountry = [locale objectForKey: NSLocaleCountryCode];
-    NSString *mLanguage = [locale objectForKey: NSLocaleLanguageCode];
+
+    // Use the app's preferred language (respects per-app language overrides,
+    // e.g. Xcode's scheme "App Language" or Settings > App > Language) rather
+    // than currentLocale, which only reflects system region formatting and
+    // does not follow per-app language overrides.
+    NSString *preferredLanguage = [[NSLocale preferredLanguages] firstObject];
+    NSDictionary *languageComponents = [NSLocale componentsFromLocaleIdentifier:preferredLanguage];
+    NSString *mLanguage = [languageComponents objectForKey: NSLocaleLanguageCode];
 
 
     [msAengineInterface createApp:path :udid:mCountry:savePath];

@@ -625,7 +625,11 @@ void matchScreen::load()
 
 	float rw,rh;
 
-	imageBack = men->createImage(1.0f, 2.0f, 0.5f, 0.5f, 0.1f, "assets/gui/images/matchscreen.png");
+ 	float maxAspect = w / h;
+    if (maxAspect < 2.0f)
+        maxAspect = 2.0f;
+
+	imageBack = men->createImage(1.0f, maxAspect, 0.5f, 0.5f, 0.1f, "assets/gui/images/matchscreen.png");
 	imageBack->mVisible = false;
 
 

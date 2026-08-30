@@ -1300,7 +1300,7 @@ void mainMenu::createComponents()
 	buttonNo->mClick = dontexitfromgame_click;
 
 	buttonRateYes = createButton(0.1f, 2.1f, 0.59f, 0.58f, 0.0005f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
-	buttonRateYes->mText = L(STR_GO_GO_GO);
+	buttonRateYes->mText = L(STR_YES);
 	buttonRateYes->mEnabledOnPause = true;
 	buttonRateYes->mClick = rateyes_click;
 
@@ -1374,9 +1374,7 @@ void mainMenu::createComponents()
 	
 	
 	std::vector<std::string> lines;
-	lines.push_back("If you liked the game please");
-	lines.push_back("tell your friends about Digital Soccer.");
-	lines.push_back("Have a nice day :)");
+	lines.push_back(L(STR_SEE_YOU_LATER));
 	labelTellFriends = createLabel(mFont, 0.5, 0.37, lines);
 	labelTellFriends->mEnabledOnPause = true;
 

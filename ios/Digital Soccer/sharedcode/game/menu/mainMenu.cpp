@@ -1375,21 +1375,21 @@ void mainMenu::createComponents()
 	engine::getInstance()->mGuiManager->addComponent(panelGift);
 
 	buttonDailyBonus = createButton(0.125, 1.0, 0.1, 0.46, 0.08, "assets/gui/images/pbutton.png","assets/gui/images/pbuttond.png" );
-	buttonDailyBonus->mLeft = bso;
+	buttonDailyBonus->mLeft = bso + buttonDailyBonus->mWidth;
 	buttonDailyBonus->resize(buttonDailyBonus->mLeft,buttonDailyBonus->mTop,buttonDailyBonus->mWidth,buttonDailyBonus->mHeight);
 	buttonDailyBonus->setIconTextureName("assets/gui/images/dailybonus.png", 0.9, 0.0);
 	buttonDailyBonus->mClick = dailybonus_click;
 
 
 	buttonGift = createButton(0.125, 1.0, 0.1, 0.61, 0.08, "assets/gui/images/pbutton.png","assets/gui/images/pbuttond.png" );
-	buttonGift->mLeft = bso;
+	buttonGift->mLeft = bso + buttonGift->mWidth;
 	buttonGift->resize(buttonGift->mLeft,buttonGift->mTop,buttonGift->mWidth,buttonGift->mHeight);
 	buttonGift->setIconTextureName("assets/gui/images/gift.png", 0.6, 0.0);
 	buttonGift->mClick = gif_click;
 
 
 	buttonSaveLoad = createButton(0.125, 1.0, 0.1, 0.76, 0.08, "assets/gui/images/pbutton.png","assets/gui/images/pbuttond.png" );
-	buttonSaveLoad->mLeft = bso;
+	buttonSaveLoad->mLeft = bso + buttonSaveLoad->mWidth;
 	buttonSaveLoad->resize(buttonSaveLoad->mLeft,buttonSaveLoad->mTop,buttonSaveLoad->mWidth,buttonSaveLoad->mHeight);
 	buttonSaveLoad->setIconTextureName("assets/gui/images/saveload.png", 0.6, 0.0);
 	buttonSaveLoad->mClick = saveload_click;

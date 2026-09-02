@@ -391,7 +391,7 @@ void ball::update()
              engine::getInstance()->mRenderer->mScene->getCamera()->look(from.x, from.y, from.z, 
 				 to.x, to.y, to.z,
 				  0,1,0);
-            if (app->mGameStatus = footballCraftApp::ShotStartedStatus)
+            if (app->mGameStatus == footballCraftApp::ShotStartedStatus)
             {
             	 engine::getInstance()->mRenderer->mSuperSlowMotion = false;
 			 if (app->mShotCalculator->mReplayData->mReplayRawData.mScore >= 1250 && abs(app->mShotCalculator->mReplayData->mTargetIndex - index) < 35)

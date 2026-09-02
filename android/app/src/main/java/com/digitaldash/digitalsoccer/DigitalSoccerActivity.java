@@ -17,6 +17,12 @@ import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.Continuation;
 
+import com.google.android.ump.ConsentForm;
+import com.google.android.ump.ConsentInformation;
+import com.google.android.ump.ConsentRequestParameters;
+import com.google.android.ump.FormError;
+import com.google.android.ump.UserMessagingPlatform;
+
 import com.digitaldash.digitalsoccer.R;
 
 
@@ -157,6 +163,8 @@ implements SensorEventListener
 	public AdView mAdView;
 	
 	public InterstitialAd mInterstitialAd;
+
+	private ConsentInformation mConsentInformation;
 	
 	public RelativeLayout mLayout;
 
@@ -322,8 +330,8 @@ implements SensorEventListener
 
         initEditText();
   
-        initAdMob();
-           
+        requestConsentAndInitAds();
+
         initInAppPurchase();
 
         if (mUsesAccelerometer)
@@ -1168,7 +1176,42 @@ implements SensorEventListener
 		}
 
 
-	    
+
+		public void requestConsentAndInitAds()
+		{
+			ConsentRequestParameters params = new ConsentRequestParameters.Builder().build();
+			mConsentInformation = UserMessagingPlatform.getConsentInformation(this);
+
+			mConsentInformation.requestConsentInfoUpdate(
+				this,
+				params,
+				new ConsentInformation.OnConsentInfoUpdateSuccessListener() {
+					@Override
+					public void onConsentInfoUpdateSuccess() {
+						UserMessagingPlatform.loadAndShowConsentFormIfRequired(
+							DigitalSoccerActivity.this,
+							new ConsentForm.OnConsentFormDismissedListener() {
+								@Override
+								public void onConsentFormDismissed(FormError formError) {
+									if (mConsentInformation.canRequestAds()) {
+										MobileAds.initialize(DigitalSoccerActivity.this);
+										initAdMob();
+									}
+								}
+							});
+					}
+				},
+				new ConsentInformation.OnConsentInfoUpdateFailureListener() {
+					@Override
+					public void onConsentInfoUpdateFailure(FormError requestConsentError) {
+						if (mConsentInformation.canRequestAds()) {
+							MobileAds.initialize(DigitalSoccerActivity.this);
+							initAdMob();
+						}
+					}
+				});
+		}
+
 		public void initAdMob()
 		{
 	    	

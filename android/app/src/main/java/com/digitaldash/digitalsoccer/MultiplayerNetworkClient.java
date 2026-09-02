@@ -73,7 +73,12 @@ public class MultiplayerNetworkClient {
 
 		mCpuShotScheduledForIndex = -1;
 		mCpuShotReadyAtMillis = 0;
-		long delayMs = 50_000 + (long) (Math.random() * 10_000); // last 10s of the native 60s auto-match wait
+		// Must fire safely before the native side's own fixed 60s auto-match timeout
+		// (footballCraftApp::step, mAutoMatchTimer), which starts counting from the button
+		// tap - earlier than this class's connect() does. Cutting it close to 60s here risked
+		// losing that race (especially on a cold app start) and surfacing "Can not start
+		// match" instead of silently falling back to a CPU opponent.
+		long delayMs = 45_000 + (long) (Math.random() * 10_000);
 		mCpuFallbackAtMillis = System.currentTimeMillis() + delayMs;
 	}
 

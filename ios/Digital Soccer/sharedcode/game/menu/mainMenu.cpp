@@ -127,11 +127,7 @@ void play_click(float x, float y, float u, float v)
 		bool lobbywaiting = false;
 		if (men->buttonScoreModes->mTapped)
 		{
-			if (men->buttonWallKick->mTapped)
-			{
-				app->mGameMode = footballCraftApp::WallKickMode;
-			}
-			else if (men->buttonRandomShoots->mTapped)
+			if (men->buttonRandomShoots->mTapped)
 			{
 				app->mGameMode = footballCraftApp::FreeShotsMode;
 			}
@@ -139,17 +135,13 @@ void play_click(float x, float y, float u, float v)
 			{
 				app->mGameMode = footballCraftApp::HitTargetsMode;
 			}
-			else if (men->buttonCustomDistance->mTapped)
-			{
-				app->mGameMode = footballCraftApp::CustonDistanceMode;
-			}
 		}
 		else
 		{
 			if (men->buttonSurvival->mTapped)
 			{
 				app->mSurvivalGoalCount = 0;
-				app->mRemainingShoots = 5;				
+				app->mRemainingShoots = 5;
 				app->mGameMode = footballCraftApp::SurvivalMode;
 			}
 			else if (men->buttonMultiPlayer->mTapped)
@@ -166,6 +158,14 @@ void play_click(float x, float y, float u, float v)
 			{
 				app->mCurrentStageIndex = 0;
 				app->mGameMode = footballCraftApp::TournamentMode;
+			}
+			else if (men->buttonWallKick->mTapped)
+			{
+				app->mGameMode = footballCraftApp::WallKickMode;
+			}
+			else if (men->buttonCustomDistance->mTapped)
+			{
+				app->mGameMode = footballCraftApp::CustonDistanceMode;
 			}
 		}
 		

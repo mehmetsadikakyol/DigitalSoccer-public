@@ -24,9 +24,9 @@ void mainMenu::updateGoldLabel()
 	float sw, sh;
 	mFont->getTextSize(sgold.str(), &sw, &sh);
 
-	labelGold->mLeft = 1.0 - wid - wid2 * 1.5f - (sw / mWidth); 
+	labelGold->mLeft = 1.0 - wid * 1.5 - wid2 * 1.5f - (sw / mWidth);
 
-	imageGold->mLeft = 1.0 - wid - wid2 * 1.25;
+	imageGold->mLeft = 1.0 - wid * 1.5 - wid2 * 1.25;
 
 	if (dynamic_cast<storeMenu*>(app->mGui->getMenu(gui::StoreMenu)) != NULL)
 	{
@@ -1229,12 +1229,12 @@ void mainMenu::createComponents()
 
 	buttonBack->mClick = mainmenuback_click;
 
-	buttonPurchase = createButton(0.09f, 1.5f, 1.0 - wid * 0.5f ,  0.045, 0.07f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
+	buttonPurchase = createButton(0.09f, 1.5f, 1.0 - wid ,  0.045, 0.07f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
 	buttonPurchase->setIconTextureName("assets/gui/images/plus.png", 0.7, 0.0);
 	buttonPurchase->mClick = purchase_click;
 	
 	float wid2 = (0.05f / renderer::getInstance()->mRatio ) * 1.0f ;
-	imageGold = createImage(0.05, 1.0, 1.0 - wid - wid2 * 0.75,  0.045, 0.07f,  "assets/gui/images/gold.png");
+	imageGold = createImage(0.05, 1.0, 1.0 - wid * 1.5 - wid2 * 0.75,  0.045, 0.07f,  "assets/gui/images/gold.png");
 
 	labelGold = createLabel(mFont, 0.8, 0.045, "12818");	
 	labelGold->setTextColor(1.0, 0.86, 0.54, 1.0);
@@ -1375,21 +1375,21 @@ void mainMenu::createComponents()
 	engine::getInstance()->mGuiManager->addComponent(panelGift);
 
 	buttonDailyBonus = createButton(0.125, 1.0, 0.1, 0.46, 0.08, "assets/gui/images/pbutton.png","assets/gui/images/pbuttond.png" );
-	buttonDailyBonus->mLeft = bso + buttonDailyBonus->mWidth;
+	buttonDailyBonus->mLeft = bso + buttonDailyBonus->mWidth * 0.6;
 	buttonDailyBonus->resize(buttonDailyBonus->mLeft,buttonDailyBonus->mTop,buttonDailyBonus->mWidth,buttonDailyBonus->mHeight);
 	buttonDailyBonus->setIconTextureName("assets/gui/images/dailybonus.png", 0.9, 0.0);
 	buttonDailyBonus->mClick = dailybonus_click;
 
 
 	buttonGift = createButton(0.125, 1.0, 0.1, 0.61, 0.08, "assets/gui/images/pbutton.png","assets/gui/images/pbuttond.png" );
-	buttonGift->mLeft = bso + buttonGift->mWidth;
+	buttonGift->mLeft = bso + buttonGift->mWidth * 0.6;
 	buttonGift->resize(buttonGift->mLeft,buttonGift->mTop,buttonGift->mWidth,buttonGift->mHeight);
 	buttonGift->setIconTextureName("assets/gui/images/gift.png", 0.6, 0.0);
 	buttonGift->mClick = gif_click;
 
 
 	buttonSaveLoad = createButton(0.125, 1.0, 0.1, 0.76, 0.08, "assets/gui/images/pbutton.png","assets/gui/images/pbuttond.png" );
-	buttonSaveLoad->mLeft = bso + buttonSaveLoad->mWidth;
+	buttonSaveLoad->mLeft = bso + buttonSaveLoad->mWidth * 0.6;
 	buttonSaveLoad->resize(buttonSaveLoad->mLeft,buttonSaveLoad->mTop,buttonSaveLoad->mWidth,buttonSaveLoad->mHeight);
 	buttonSaveLoad->setIconTextureName("assets/gui/images/saveload.png", 0.6, 0.0);
 	buttonSaveLoad->mClick = saveload_click;
@@ -1695,8 +1695,8 @@ void mainMenu::enable()
 		buttonPlayerProfile->mVisible = true;	
 		imageBottomBack->mVisible = true;	
 		imageTopBack->mVisible = true;
-        buttonBack->mVisible = true;
-		buttonPurchase->mVisible = true;	
+        buttonBack->mVisible = false;
+		buttonPurchase->mVisible = true;
 		labelGold->mVisible = true;	
 		imageGold->mVisible = true;	
 

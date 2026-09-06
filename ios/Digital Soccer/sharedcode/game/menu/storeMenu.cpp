@@ -124,7 +124,7 @@ void storeMenu::createComponents()
 	float wid = (pHei / renderer::getInstance()->mRatio ) * 1.5f ;
   
     
-	buttonBack = createButton(pHei, 1.5f, wid * 0.5f ,  pHei * 0.5, 0.07f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
+	buttonBack = createButton(pHei, 1.5f, wid,  pHei * 0.5, 0.07f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
 	buttonBack->setIconTextureName("assets/gui/images/back.png", 0.8, 0.0);
 	buttonBack->mClick = storemenuback_click;
     

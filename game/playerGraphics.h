@@ -121,10 +121,11 @@ public:
 	program* mStaticProgram;
 	program* mDefenderStaticProgram;
 
-	bitmapInterface* bitmapTypes;    
-    bitmapInterface* bitmapParts2;    
+	bitmapInterface* bitmapTypes;
+    bitmapInterface* bitmapParts2;
     bitmapInterface* bitmapParts1;
 	bitmapInterface* bitmapDetail;
+	bitmapInterface* bitmapSkinNormal;
 
 	bitmapInterface* defTexture;
 };

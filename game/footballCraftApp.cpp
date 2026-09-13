@@ -1396,7 +1396,7 @@ void footballCraftApp::shotOk()
 
 			mProfile->mTotalShots ++;
 			mProfile->mTotalScore += mShotCalculator->mReplayData->mReplayRawData.mScore;
-			mProfile->mGold += mShotCalculator->mReplayData->mReplayRawData.mScore;
+			mProfile->mGold += mShotCalculator->mReplayData->mReplayRawData.mScore / 2;
 
 			if (mShotCalculator->mReplayData->mReplayRawData.mScore <= 0)
 			{
@@ -1438,8 +1438,8 @@ void footballCraftApp::shotOk()
 		{
 			mProfile->mTotalShots ++;
 			mProfile->mTotalScore += mShotCalculator->mReplayData->mReplayRawData.mScore;
-			mProfile->mGold += mShotCalculator->mReplayData->mReplayRawData.mScore;
-			mProfile->saveProfile();		
+			mProfile->mGold += mShotCalculator->mReplayData->mReplayRawData.mScore / 2;
+			mProfile->saveProfile();
 			mainMenu* men = dynamic_cast<mainMenu*>(mGui->getMenu(gui::MainMenu));
 			men->updateGoldLabel();
 		}

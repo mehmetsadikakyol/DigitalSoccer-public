@@ -2,7 +2,7 @@
 #include "../Util/glUtil.h"
 
 #include <PxPhysicsAPI.h>
-#include "vehicle.h"
+#include "Vehicle.h"
 #include "PhyScene.h"
 #include "VehicleManager.h"
 #include "vehiclephy.h"

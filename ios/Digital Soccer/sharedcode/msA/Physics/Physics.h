@@ -1,8 +1,8 @@
 #pragma once
 
 #include <vector>
-#include "../Graphics/Model.h"
-#include "vehicle.h"
+#include "../Graphics/model.h"
+#include "Vehicle.h"
 
 
 class Physics

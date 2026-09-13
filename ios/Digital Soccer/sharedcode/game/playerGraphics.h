@@ -3,7 +3,7 @@
 #include "../msA/Engine/engine.h"
 #include "playerData.h"
 #include <string>
-#include "../msA/util/bitmapInterface.h"
+#include "../msA/Util/bitmapInterface.h"
 
 
 enum AnimationTypeEnum

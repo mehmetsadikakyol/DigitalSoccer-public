@@ -1,7 +1,7 @@
 #pragma once
 
 
-#include "../Util/Definitions.h"
+#include "../Util/definitions.h"
 #include "../Util/matrix.h"
 #include "../Util/vec2.h"
 #include "../Util/vec3.h"

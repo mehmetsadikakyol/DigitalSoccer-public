@@ -1,5 +1,5 @@
 #include "profileRepository.h"
-#include "glutil.h"
+#include "glUtil.h"
 #include <iostream>
 #include <string>
 #include <sstream>

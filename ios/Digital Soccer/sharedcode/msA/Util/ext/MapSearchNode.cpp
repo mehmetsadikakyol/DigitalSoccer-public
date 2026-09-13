@@ -1,5 +1,5 @@
 #include "MapSearchNode.h"
-#include "../Mathutil.h"
+#include "../mathUtil.h"
 #include "../vec2.h"
 #include "math.h"
 

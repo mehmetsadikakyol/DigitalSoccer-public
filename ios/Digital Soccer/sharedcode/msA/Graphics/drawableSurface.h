@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../util/definitions.h"
+#include "../Util/definitions.h"
 
 #ifdef IS_IOS
 #include <OpenGLES/ES2/gl.h>
@@ -15,7 +15,7 @@
  
 #include "surface.h"
 #include "camera.h"
-#include "../util/vec2.h"
+#include "../Util/vec2.h"
 
 
 

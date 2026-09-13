@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../util/definitions.h"
+#include "../Util/definitions.h"
 
 #ifdef IS_IOS
 #include <OpenGLES/ES2/gl.h>
@@ -13,11 +13,11 @@
 #endif
 
  
-#include "../graphics/surface.h"
-#include "../graphics/transformable.h"
-#include "../graphics/particle.h"
-#include "../graphics/camera.h"
-#include "../graphics/billboard.h"
+#include "../Graphics/surface.h"
+#include "../Graphics/transformable.h"
+#include "../Graphics/particle.h"
+#include "../Graphics/camera.h"
+#include "../Graphics/billboard.h"
 
 
 

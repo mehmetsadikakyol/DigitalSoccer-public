@@ -1,8 +1,8 @@
 #pragma once
 
 #include "../../msA/Engine/engine.h"
-#include "../../msA/util/bitmapInterface.h"
-#include "../../msA/gui/verticalScrollBar.h"
+#include "../../msA/Util/bitmapInterface.h"
+#include "../../msA/Gui/verticalScrollBar.h"
 
 #include "baseMenu.h"
 

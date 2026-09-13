@@ -1,9 +1,9 @@
 
 #include "gameModeManager.h"
 #include "footballCraftApp.h"
+#include "localization.h"
 #include "maps.h"
 #include "../msA/Graphics/shaderDB.h"
-#include "localization.h"
 
 
 gameModeManager::gameModeManager()
@@ -326,7 +326,6 @@ void gameModeManager::update()
 
 				std::vector<std::string> linest = L_lines(STR_TUTORIAL_TURN);
 
-				
 				men->refreshLabel(app->mShotInputs->labelTutorialInfo, middlescore, 0.06, linest);
 
 				app->mCurrentTutorialStatus = footballCraftApp::TutorialStatusTurn;

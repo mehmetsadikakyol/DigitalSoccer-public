@@ -19,7 +19,7 @@
 #include "profile.h"
 #include "replayManager.h"
 #include "targetModel.h"
-#include "../msA/util/bitmapInterface.h"
+#include "../msA/Util/bitmapInterface.h"
 #include "stage.h"
 #include "matchScreen.h"
 

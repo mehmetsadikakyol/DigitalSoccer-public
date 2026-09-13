@@ -6,10 +6,10 @@
 #include "menu/baseMenu.h"
 #include "menu/mainMenu.h"
 #include "menu/profileMenu.h"
-#include "menu/BestGoalsMenu.h"
+#include "menu/bestGoalsMenu.h"
 #include "menu/playMenu.h"
 #include "menu/storeMenu.h"
-#include "../msA/util/bitmapInterface.h"
+#include "../msA/Util/bitmapInterface.h"
 
 
 

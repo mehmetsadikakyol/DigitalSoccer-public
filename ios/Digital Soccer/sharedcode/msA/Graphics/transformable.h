@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../util/definitions.h"
+#include "../Util/definitions.h"
 
 #ifdef IS_IOS
 #include <OpenGLES/ES2/gl.h>

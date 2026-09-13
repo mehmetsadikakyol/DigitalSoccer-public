@@ -2,10 +2,10 @@
 #include "mainMenu.h"
 #include "playMenu.h"
 #include "../footballCraftApp.h"
+#include "../localization.h"
 #include "../maps.h"
 #include "../../msA/Util/profileRepository.h"
-#include "../../msA/Graphics/shaderdb.h"
-#include "../localization.h"
+#include "../../msA/Graphics/shaderDB.h"
 #include <sstream>
 
 
@@ -24,9 +24,13 @@ void mainMenu::updateGoldLabel()
 	float sw, sh;
 	mFont->getTextSize(sgold.str(), &sw, &sh);
 
+#ifdef IS_IOS
 	labelGold->mLeft = 1.0 - wid * 1.5 - wid2 * 1.5f - (sw / mWidth);
-
 	imageGold->mLeft = 1.0 - wid * 1.5 - wid2 * 1.25;
+#else
+	labelGold->mLeft = 1.0 - wid - wid2 * 1.5f - (sw / mWidth);
+	imageGold->mLeft = 1.0 - wid - wid2 * 1.25;
+#endif
 
 	if (dynamic_cast<storeMenu*>(app->mGui->getMenu(gui::StoreMenu)) != NULL)
 	{
@@ -848,13 +852,24 @@ void installfreeno_click(float x, float y, float u, float v)
 	footballCraftApp* app = dynamic_cast<footballCraftApp*>(engine::getInstance()->mGame);
 #ifndef IS_IOS
     app->reqExit = 2;
-#else
+
     mainMenu* men = dynamic_cast<mainMenu*>(app->mGui->getMenu(gui::MainMenu));
-    
     men->panelPopUpBack->mVisible = false;
     men->labelTellFriends->mVisible = false;
     men->buttonTellFriends->mVisible = false;
-    
+
+    men->buttonYes->mVisible = false;
+ 	men->buttonNo->mVisible = false;
+    men->exitInfo->mVisible = false;
+
+    engine::getInstance()->resume();
+#else
+    mainMenu* men = dynamic_cast<mainMenu*>(app->mGui->getMenu(gui::MainMenu));
+
+    men->panelPopUpBack->mVisible = false;
+    men->labelTellFriends->mVisible = false;
+    men->buttonTellFriends->mVisible = false;
+
     engine::getInstance()->resume();
 #endif
 
@@ -1045,6 +1060,10 @@ void askForExit()
 	footballCraftApp* app = dynamic_cast<footballCraftApp*>(engine::getInstance()->mGame);
 	mainMenu* men = dynamic_cast<mainMenu*>(app->mGui->getMenu(gui::MainMenu));
 
+	men->exitInfo->mText = L(STR_EXIT_FROM_GAME);
+	men->buttonYes->mClick = exitfromgame_click;
+	men->buttonNo->mClick = dontexitfromgame_click;
+
 	men->buttonYes->mVisible = true;
 	men->buttonNo->mVisible = true;
 	men->panelPopUpBack->mVisible = true;
@@ -1229,12 +1248,20 @@ void mainMenu::createComponents()
 
 	buttonBack->mClick = mainmenuback_click;
 
+#ifdef IS_IOS
 	buttonPurchase = createButton(0.09f, 1.5f, 1.0 - wid ,  0.045, 0.07f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
+#else
+	buttonPurchase = createButton(0.09f, 1.5f, 1.0 - wid * 0.5f ,  0.045, 0.07f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
+#endif
 	buttonPurchase->setIconTextureName("assets/gui/images/plus.png", 0.7, 0.0);
 	buttonPurchase->mClick = purchase_click;
 	
 	float wid2 = (0.05f / renderer::getInstance()->mRatio ) * 1.0f ;
+#ifdef IS_IOS
 	imageGold = createImage(0.05, 1.0, 1.0 - wid * 1.5 - wid2 * 0.75,  0.045, 0.07f,  "assets/gui/images/gold.png");
+#else
+	imageGold = createImage(0.05, 1.0, 1.0 - wid - wid2 * 0.75,  0.045, 0.07f,  "assets/gui/images/gold.png");
+#endif
 
 	labelGold = createLabel(mFont, 0.8, 0.045, "12818");	
 	labelGold->setTextColor(1.0, 0.86, 0.54, 1.0);
@@ -1375,21 +1402,33 @@ void mainMenu::createComponents()
 	engine::getInstance()->mGuiManager->addComponent(panelGift);
 
 	buttonDailyBonus = createButton(0.125, 1.0, 0.1, 0.46, 0.08, "assets/gui/images/pbutton.png","assets/gui/images/pbuttond.png" );
+#ifdef IS_IOS
 	buttonDailyBonus->mLeft = bso + buttonDailyBonus->mWidth * 0.6;
+#else
+	buttonDailyBonus->mLeft = bso;
+#endif
 	buttonDailyBonus->resize(buttonDailyBonus->mLeft,buttonDailyBonus->mTop,buttonDailyBonus->mWidth,buttonDailyBonus->mHeight);
 	buttonDailyBonus->setIconTextureName("assets/gui/images/dailybonus.png", 0.9, 0.0);
 	buttonDailyBonus->mClick = dailybonus_click;
 
 
 	buttonGift = createButton(0.125, 1.0, 0.1, 0.61, 0.08, "assets/gui/images/pbutton.png","assets/gui/images/pbuttond.png" );
+#ifdef IS_IOS
 	buttonGift->mLeft = bso + buttonGift->mWidth * 0.6;
+#else
+	buttonGift->mLeft = bso;
+#endif
 	buttonGift->resize(buttonGift->mLeft,buttonGift->mTop,buttonGift->mWidth,buttonGift->mHeight);
 	buttonGift->setIconTextureName("assets/gui/images/gift.png", 0.6, 0.0);
 	buttonGift->mClick = gif_click;
 
 
 	buttonSaveLoad = createButton(0.125, 1.0, 0.1, 0.76, 0.08, "assets/gui/images/pbutton.png","assets/gui/images/pbuttond.png" );
+#ifdef IS_IOS
 	buttonSaveLoad->mLeft = bso + buttonSaveLoad->mWidth * 0.6;
+#else
+	buttonSaveLoad->mLeft = bso;
+#endif
 	buttonSaveLoad->resize(buttonSaveLoad->mLeft,buttonSaveLoad->mTop,buttonSaveLoad->mWidth,buttonSaveLoad->mHeight);
 	buttonSaveLoad->setIconTextureName("assets/gui/images/saveload.png", 0.6, 0.0);
 	buttonSaveLoad->mClick = saveload_click;
@@ -1695,7 +1734,11 @@ void mainMenu::enable()
 		buttonPlayerProfile->mVisible = true;	
 		imageBottomBack->mVisible = true;	
 		imageTopBack->mVisible = true;
+#ifdef IS_IOS
         buttonBack->mVisible = false;
+#else
+        buttonBack->mVisible = true;
+#endif
 		buttonPurchase->mVisible = true;
 		labelGold->mVisible = true;	
 		imageGold->mVisible = true;	

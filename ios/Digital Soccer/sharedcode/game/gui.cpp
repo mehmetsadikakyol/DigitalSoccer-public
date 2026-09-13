@@ -1,8 +1,8 @@
 
 #include "gui.h"
-#include "../msA/Graphics/modelloader.h"
+#include "../msA/Graphics/modelLoader.h"
 #include "../msA/Graphics/shaderDB.h"
-#include "../msA/util/profileRepository.h"
+#include "../msA/Util/profileRepository.h"
 
 #include <sstream>
 #include "footballCraftApp.h"

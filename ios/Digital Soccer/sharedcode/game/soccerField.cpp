@@ -4,8 +4,8 @@
 #include "../msA/Graphics/modelLoader.h"
 #include "footballCraftApp.h"
 #include "../msA/Graphics/shaderDB.h"
-#include "../msA/util/mathUtil.h"
-#include "../msA/util/profileRepository.h"
+#include "../msA/Util/mathUtil.h"
+#include "../msA/Util/profileRepository.h"
 
 
 

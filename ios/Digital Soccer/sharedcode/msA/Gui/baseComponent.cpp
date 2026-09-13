@@ -3,7 +3,7 @@
 #include "../Util/fileManager.h"
 
 
-#include "../graphics/renderer.h"
+#include "../Graphics/renderer.h"
 
 float getAbsoluteWidth(float height, float aspect)
 {

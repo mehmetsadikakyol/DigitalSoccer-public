@@ -1,7 +1,6 @@
 #pragma once
 
-#include "../Util/touchmanager.h"
-#include "../Util/touchmanager.h"
+#include "../Util/touchManager.h"
 
 #include <vector>
 #include <string>

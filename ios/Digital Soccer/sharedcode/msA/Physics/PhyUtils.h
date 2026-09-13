@@ -1,8 +1,8 @@
 #pragma once
 
 #include <vector>
-#include "../util/mathutil.h"
-#include "../Graphics/Model.h"
+#include "../Util/mathUtil.h"
+#include "../Graphics/model.h"
 #include <PxPhysicsAPI.h>
 
 using namespace physx;

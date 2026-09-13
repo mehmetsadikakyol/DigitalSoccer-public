@@ -3,7 +3,7 @@
 #include "../Util/glUtil.h"
 
 
-#include "../util/definitions.h"
+#include "../Util/definitions.h"
 
 #ifndef IS_ANROID
 #include <stddef.h>

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../msA/Engine/engine.h"
-#include "../msA/util/vec3.h"
+#include "../msA/Util/vec3.h"
 #include <string>
 
 

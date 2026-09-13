@@ -1,10 +1,10 @@
 
 #include "bestGoalsMenu.h"
 #include "../footballCraftApp.h"
+#include "../localization.h"
 #include "../../msA/Util/profileRepository.h"
 #include "../../msA/Util/flags.h"
 #include "../../msA/Util/stringUtil.h"
-#include "../localization.h"
 #include <sstream>
 
 
@@ -1838,7 +1838,11 @@ void bestGoalsMenu::createComponents()
 
 	float pHei = 0.09f;
 	float wid = (pHei / renderer::getInstance()->mRatio ) * 1.5f ;
+#ifdef IS_IOS
 	buttonBack = createButton(pHei, 1.5f, wid,  pHei * 0.5, 0.07f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
+#else
+	buttonBack = createButton(pHei, 1.5f, wid * 0.5f ,  pHei * 0.5, 0.07f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
+#endif
 	buttonBack->setIconTextureName("assets/gui/images/back.png", 0.8, 0.0);
 	buttonBack->mClick = bestgoalsmenuback_click;
 

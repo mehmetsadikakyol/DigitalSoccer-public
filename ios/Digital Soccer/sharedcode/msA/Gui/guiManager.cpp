@@ -1,8 +1,8 @@
 #include "guiManager.h"
-#include "../util/glutil.h"
+#include "../Util/glUtil.h"
 #include "button.h"
 #include "label.h"
-#include "tapbutton.h"
+#include "tapButton.h"
 #include "progressBar.h"
 #include "panel.h"
 

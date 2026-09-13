@@ -5,8 +5,8 @@
 #include <sstream>
 #include <sys/stat.h>
 
-#include "filemanager.h"
-#include "glutil.h"
+#include "fileManager.h"
+#include "glUtil.h"
 #include <string>
 
 

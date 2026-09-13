@@ -3,7 +3,7 @@
 
 #include <vector>
 #include <string>
-#include "../Graphics/Model.h"
+#include "../Graphics/model.h"
 
 #include <PxRigidDynamic.h>
 #include <PxPhysicsAPI.h>

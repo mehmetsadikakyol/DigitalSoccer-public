@@ -1,7 +1,7 @@
 #pragma once
 
 #include <string>
-#include "../msA/util/vec2.h"
+#include "../msA/Util/vec2.h"
 
 
 #define MAX_MAPS 21

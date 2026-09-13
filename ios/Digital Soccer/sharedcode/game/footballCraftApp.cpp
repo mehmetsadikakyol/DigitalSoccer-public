@@ -50,7 +50,9 @@ footballCraftApp::footballCraftApp()
 	mGoalsInARow = 0;
 	mUsePhoto = true;
 	mShowAds = true;
-	mAdShowFrequency = 1;
+
+    mAdShowFrequency = 1;
+
 	mAdShowCounter = 0;
 	mSnapShotReplay = 0;
 	mMenuAutoRotateTimer = 0.0f;

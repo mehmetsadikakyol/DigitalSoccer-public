@@ -2,10 +2,10 @@
 #include "playMenu.h"
 #include "../maps.h"
 #include "../footballCraftApp.h"
+#include "../localization.h"
 #include "../../msA/Util/profileRepository.h"
 #include "../../msA/Util/flags.h"
 #include "../../msA/Util/stringUtil.h"
-#include "../localization.h"
 #include <sstream>
 
 void tournament_tapped(float x, float y, float u, float v, bool playSound);
@@ -179,15 +179,8 @@ void automatch_click(float x, float y, float u, float v)
 	footballCraftApp* app = dynamic_cast<footballCraftApp*>(engine::getInstance()->mGame);
 	playMenu* men = dynamic_cast<playMenu*>(app->mGui->getMenu(gui::PlayMenu));
 
-#ifndef IS_PC
-#if defined(IS_ANDROID)
-	if (app->mSignedIn == 0)
-	{
-		app->reqSignOperation = 1;
-		return;
-	}
-#endif
-#endif
+	// Auto Match no longer needs Google Play Games sign-in - it uses its own relay (with a
+	// CPU-opponent fallback) now, not Play Games' real-time multiplayer.
 	app->prepareNewOnline();
 
 	app->reqAutoMatch = 1;
@@ -336,7 +329,6 @@ void wallkick_tapped(float x, float y, float u, float v, bool playSound)
     men->buttonCustomDistance->mTapped = false;
 
 
-
 	men->panelSBack->mVisible = true;
 	men->labelSdifficulty->mVisible = true;
 	men->buttonDifficultyNext->mVisible = true;
@@ -417,7 +409,6 @@ void customdistance_tapped(float x, float y, float u, float v)
     men->buttonSurvival->mTapped = false;
     men->buttonWallKick->mTapped = false;
     men->buttonCustomDistance->mTapped = true;
-
 
 	men->panelSBack->mVisible = true;
 	men->labelSdifficulty->mVisible = true;
@@ -596,13 +587,8 @@ void multi_tapped(float x, float y, float u, float v)
 	men->panelSBack->mVisible = true;
 	men->labelOnlineScore->mVisible = true;
 	men->imageOnlineScore->mVisible = true;
-#ifndef IS_IOS
     men->buttonAutoMatch->mVisible = true;
-    men->buttonInvite->mVisible = true;
-#else
-    men->buttonAutoMatch->mVisible = true;
-    men->buttonInvite->mVisible = false; // GameKit invite removed - Auto Match now uses the cross-platform relay
-#endif
+    men->buttonInvite->mVisible = false; // invite-a-friend not wired up to the new match server yet
 	
 
 
@@ -842,7 +828,11 @@ void playMenu::createComponents()
 
 	float pHei = 0.09f;
 	float wid = (pHei / renderer::getInstance()->mRatio ) * 1.5f ;
+#ifdef IS_IOS
 	buttonBack = createButton(pHei, 1.5f, wid ,  pHei * 0.5, 0.07f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
+#else
+	buttonBack = createButton(pHei, 1.5f, wid * 0.5f ,  pHei * 0.5, 0.07f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
+#endif
 	buttonBack->setIconTextureName("assets/gui/images/back.png", 0.8, 0.0);
 	buttonBack->mClick = playmenuback_click;
 
@@ -880,7 +870,7 @@ void playMenu::createComponents()
 	buttonMultiPlayer->mTouchDown = multi_tapped;
 	buttonMultiPlayer->mVerticalTextOffset = hofm * 0.265f;
 
-	buttonSurvival = createTapButton(hofm, aspect, 0.4 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
+	buttonSurvival = createTapButton(hofm, aspect, 0.40 , 1.0 - hofm * 0.5, 0.08f,  "assets/gui/images/mbutton.png", "assets/gui/images/pbuttondown.png");
 	buttonSurvival->mFont = mSmallFont;
 	buttonSurvival->setIconTextureName("assets/gui/images/survival.png", 0.9, -0.03);
 	buttonSurvival->mText = L(STR_SURVIVAL);

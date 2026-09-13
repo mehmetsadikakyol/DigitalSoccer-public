@@ -1,10 +1,10 @@
 #pragma once
 
 #include <vector>
-#include "../util/mathutil.h"
-#include "../Graphics/Model.h"
-#include "../util/vec2.h"
-#include "../util/interpolater.h"
+#include "../Util/mathUtil.h"
+#include "../Graphics/model.h"
+#include "../Util/vec2.h"
+#include "../Util/interpolater.h"
 
 
 #define FAKE_SPEED_SCALE 1.3

@@ -85,7 +85,8 @@ public:
 	texture *mDynamicRivalTexture;
 
 	GLint uHairColor1forExtraModel;
-	
+	GLint uHairEyePos;
+
 
 	GLint uEyePos;
 

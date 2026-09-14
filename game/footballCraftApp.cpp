@@ -1942,6 +1942,8 @@ void footballCraftApp::surfaceCreated()
 
 	mGui->muLVPMatrix2 = glGetUniformLocation(mGui->mMenuModelFloor->getMesh(0)->mProgram, "uLVPMatrix2");
 	mGui->muEyePos = glGetUniformLocation(mGui->mMenuModelFloor->getMesh(0)->mProgram, "uEyePos");
+	mGui->muPropEyePos = glGetUniformLocation(mGui->mMenuModelTavan->getMesh(0)->mProgram, "uEyePos");
+	mGui->muStaffsEyePos = glGetUniformLocation(mGui->mMenuModelStaffs->getMesh(0)->mProgram, "uEyePos");
 
 	mGui->refreshPictureTexture();
 

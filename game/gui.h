@@ -83,6 +83,8 @@ public:
 
 	GLuint muLVPMatrix2;
 	GLuint muEyePos;
+	GLuint muPropEyePos;
+	GLuint muStaffsEyePos;
 
 	MenuEnum mCurrentMenuEnum;
 	

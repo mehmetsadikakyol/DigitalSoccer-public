@@ -70,14 +70,14 @@ void gui::load()
 	mMenuModelTavan = modelLoader::load("assets/models/menumodeltavan.MSA");
 	for (int i = 0; i < mMenuModelTavan->getNumberOfMeshes() ;i ++)
 	{
-		mMenuModelTavan->getMesh(i)->setProgramSource(shaders::mVertexShader,shaderDB::getPostEffectedSource(shaders::mFragmentShader),3);	
+		mMenuModelTavan->getMesh(i)->setProgramSource(shaders::mVertexShaderMenuPropModern,shaderDB::getPostEffectedSource(shaders::mFragmentShaderMenuPropModern),3);
 	}
 	engine::getInstance()->mRenderer->mScene->addModel(mMenuModelTavan);
 
 	mMenuModelPicture = modelLoader::load("assets/models/menumodelpicture.MSA");
 	for (int i = 0; i < mMenuModelPicture->getNumberOfMeshes() ;i ++)
 	{
-		mMenuModelPicture->getMesh(i)->setProgramSource(shaders::mVertexShader,shaderDB::getPostEffectedSource(shaders::mFragmentShader),3);	
+		mMenuModelPicture->getMesh(i)->setProgramSource(shaders::mVertexShaderMenuPropModern,shaderDB::getPostEffectedSource(shaders::mFragmentShaderMenuPropModern),3);
 	}
 	engine::getInstance()->mRenderer->mScene->addModel(mMenuModelPicture);
 
@@ -121,7 +121,7 @@ void gui::load()
 	mMenuModelStaffs = modelLoader::load("assets/models/menumodelstaff.MSA");
 	for (int i = 0; i < mMenuModelStaffs->getNumberOfMeshes(); i++)
 	{
-		mMenuModelStaffs->getMesh(i)->setProgramSource(shaders::mVertexShaderDoubleLight, shaderDB::getPostEffectedSource(shaders::mFragmentShader),3);	
+		mMenuModelStaffs->getMesh(i)->setProgramSource(shaders::mVertexShaderMenuPropModern, shaderDB::getPostEffectedSource(shaders::mFragmentShaderMenuPropModernDoubleLight),3);
 	}
 	
 	engine::getInstance()->mRenderer->mScene->addModel(mMenuModelStaffs);
@@ -211,7 +211,7 @@ void gui::load()
 			mHourMat = mat;
 			//----------------------------------------------------			
 		}	
-		mMenuModelClock->getMesh(i)->setProgramSource(shaders::mVertexShader,shaderDB::getPostEffectedSource(shaders::mFragmentShader),3);	
+		mMenuModelClock->getMesh(i)->setProgramSource(shaders::mVertexShaderMenuPropModern,shaderDB::getPostEffectedSource(shaders::mFragmentShaderMenuPropModern),3);
 
 		/*if (mMenuModelClock->getMesh(i)->mName.compare("Circle.016-sub1") == 0)
 		{
@@ -228,6 +228,8 @@ void gui::render()
 {
 	camera* cam = engine::getInstance()->mRenderer->mScene->getCamera();
 
+	mMenuModelTavan->getMesh(0)->activateProgram();
+	glUniform3f(muPropEyePos, cam->mPosition.x, cam->mPosition.y, cam->mPosition.z);
 
     mMenuModelPicture->render(engine::getInstance()->mRenderer->mScene->getCamera(), engine::getInstance()->mRenderer->mScene->mLightDirection, engine::getInstance()->mRenderer->mScene->mAmbient,engine::getInstance()->mRenderer->mScene->mLightColor);
 
@@ -260,6 +262,8 @@ void gui::render()
 	mMenuModelWalls->render(engine::getInstance()->mRenderer->mScene->getCamera(), engine::getInstance()->mRenderer->mScene->mLightDirection, engine::getInstance()->mRenderer->mScene->mAmbient,engine::getInstance()->mRenderer->mScene->mLightColor);
 	renderer::getInstance()->mShadowMap->mLightProj = orjlightproj;
 
+	mMenuModelStaffs->getMesh(0)->activateProgram();
+	glUniform3f(muStaffsEyePos, cam->mPosition.x, cam->mPosition.y, cam->mPosition.z);
 	mMenuModelStaffs->render(engine::getInstance()->mRenderer->mScene->getCamera(), engine::getInstance()->mRenderer->mScene->mLightDirection, engine::getInstance()->mRenderer->mScene->mAmbient,engine::getInstance()->mRenderer->mScene->mLightColor);
 
 	int hour, min, sec;

@@ -361,7 +361,7 @@ void playerGraphics::render(playerData* pData)
 
 			mHairModels[pData->mHairType - 1]->getMesh(0)->activateProgram();
 
-			
+			glUniform3f(uHairEyePos, cam->mPosition.x, cam->mPosition.y, cam->mPosition.z);
 			glUniform3f(uHairColor1forExtraModel, (float)(pData->mHairColor1.x + addoffset) / 200.0f,(float)(pData->mHairColor1.y + addoffset) / 200.0f,(float)(pData->mHairColor1.z + addoffset) / 200.0f);
 
 			float ambient = engine::getInstance()->mRenderer->mScene->mAmbient;
@@ -787,6 +787,7 @@ void playerGraphics::restoreGPUDatas()
 	uEyePos = glGetUniformLocation(mDynamicProgram->mProgramId, "uEyePos");
 
 	uHairColor1forExtraModel = glGetUniformLocation(mHairModels[2]->getMesh(0)->mProgram, "uColor");
+	uHairEyePos = glGetUniformLocation(mHairModels[2]->getMesh(0)->mProgram, "uEyePos");
 
 	uShirtColorEx = glGetUniformLocation(mTextDynamicProgram->mProgramId, "uShirtColor3");
 	uEyePosEx = glGetUniformLocation(mTextDynamicProgram->mProgramId, "uEyePos");

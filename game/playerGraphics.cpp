@@ -3,13 +3,14 @@
 #include "../msA/Graphics/modelLoader.h"
 #include "../msA/Graphics/shaderDB.h"
 #include "../msA/Util/profileRepository.h"
+#include "../msA/Util/vec3.h"
 #include "footballCraftApp.h"
 
 
 
 bool testphymodel = false;
 
-std::string gAnimationFileNames[] = 
+std::string gAnimationFileNames[] =
 {
 	"assets/animations/pl_offensive_idle.anm", 
 	"assets/animations/pl_idle_1.anm",
@@ -56,7 +57,6 @@ playerGraphics::playerGraphics()
 	bitmapParts1 = new bitmapInterface;
 	bitmapParts2 = new bitmapInterface;
 	bitmapDetail = new bitmapInterface;
-	bitmapSkinNormal = new bitmapInterface;
 
 	if (profileRepository::getDeviceQuality() == 0)
 	{
@@ -72,9 +72,8 @@ playerGraphics::playerGraphics()
 		bitmapTypes->load("assets/textures/types_half.png");
 		bitmapDetail->load("assets/textures/soccerplayer.png");
 	}
-	bitmapSkinNormal->load("assets/textures/skin_normal.jpg");
 
-	defTexture = bitmapDetail->getCopy(); 
+	defTexture = bitmapDetail->getCopy();
 	
 }
 
@@ -183,9 +182,8 @@ void playerGraphics::render(playerData* pData)
 		mPlayerModel->getMesh(0)->setTexture(3, bitmapParts1->mTexture);
 		mPlayerModel->getMesh(0)->setTexture(4, bitmapParts2->mTexture);
 		mPlayerModel->getMesh(0)->setTexture(5, bitmapTypes->mTexture);
-		mPlayerModel->getMesh(0)->setTexture(6, bitmapSkinNormal->mTexture);
 
-		mPlayerModel->getMesh(0)->mTextureCount = 7;
+		mPlayerModel->getMesh(0)->mTextureCount = 6;
 
 		mPlayerModel->getMesh(0)->setProgramObject(mDynamicProgram);
 
@@ -435,9 +433,8 @@ void playerGraphics::load()
 	mPlayerModel->getMesh(0)->setTextureName(3, "assets/textures/template.png");
 	mPlayerModel->getMesh(0)->setTextureName(4, "assets/textures/template.png");
 	mPlayerModel->getMesh(0)->setTextureName(5, "assets/textures/template.png");
-	mPlayerModel->getMesh(0)->setTextureName(6, "assets/textures/template.png");
 
-	mPlayerModel->getMesh(0)->mTextureCount = 7;
+	mPlayerModel->getMesh(0)->mTextureCount = 6;
 	mPlayerModel->getMesh(0)->setProgramSource(shaders::mVertexShaderSoccerPlayer,shaders::mFragmentShaderSoccerPlayerDynamic,5);
 
 
@@ -804,7 +801,6 @@ void playerGraphics::restoreGPUDatas()
 	bitmapParts1->reloadGPUTexture();
 	bitmapParts2->reloadGPUTexture();
 	bitmapDetail->reloadGPUTexture();
-	bitmapSkinNormal->reloadGPUTexture();
 
 	if (defTexture != NULL)
 	{		

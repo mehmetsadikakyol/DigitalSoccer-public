@@ -126,6 +126,7 @@ public:
     bitmapInterface* bitmapParts2;
     bitmapInterface* bitmapParts1;
 	bitmapInterface* bitmapDetail;
+	bitmapInterface* bitmapSpecular;
 
 	bitmapInterface* defTexture;
 };

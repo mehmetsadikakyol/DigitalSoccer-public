@@ -57,6 +57,7 @@ playerGraphics::playerGraphics()
 	bitmapParts1 = new bitmapInterface;
 	bitmapParts2 = new bitmapInterface;
 	bitmapDetail = new bitmapInterface;
+	bitmapSpecular = new bitmapInterface;
 
 	if (profileRepository::getDeviceQuality() == 0)
 	{
@@ -72,6 +73,7 @@ playerGraphics::playerGraphics()
 		bitmapTypes->load("assets/textures/types_half.png");
 		bitmapDetail->load("assets/textures/soccerplayer.png");
 	}
+	bitmapSpecular->load("assets/textures/player_specular.jpg");
 
 	defTexture = bitmapDetail->getCopy();
 	
@@ -182,8 +184,9 @@ void playerGraphics::render(playerData* pData)
 		mPlayerModel->getMesh(0)->setTexture(3, bitmapParts1->mTexture);
 		mPlayerModel->getMesh(0)->setTexture(4, bitmapParts2->mTexture);
 		mPlayerModel->getMesh(0)->setTexture(5, bitmapTypes->mTexture);
+		mPlayerModel->getMesh(0)->setTexture(6, bitmapSpecular->mTexture);
 
-		mPlayerModel->getMesh(0)->mTextureCount = 6;
+		mPlayerModel->getMesh(0)->mTextureCount = 7;
 
 		mPlayerModel->getMesh(0)->setProgramObject(mDynamicProgram);
 
@@ -433,8 +436,9 @@ void playerGraphics::load()
 	mPlayerModel->getMesh(0)->setTextureName(3, "assets/textures/template.png");
 	mPlayerModel->getMesh(0)->setTextureName(4, "assets/textures/template.png");
 	mPlayerModel->getMesh(0)->setTextureName(5, "assets/textures/template.png");
+	mPlayerModel->getMesh(0)->setTextureName(6, "assets/textures/template.png");
 
-	mPlayerModel->getMesh(0)->mTextureCount = 6;
+	mPlayerModel->getMesh(0)->mTextureCount = 7;
 	mPlayerModel->getMesh(0)->setProgramSource(shaders::mVertexShaderSoccerPlayer,shaders::mFragmentShaderSoccerPlayerDynamic,5);
 
 
@@ -802,6 +806,7 @@ void playerGraphics::restoreGPUDatas()
 	bitmapParts1->reloadGPUTexture();
 	bitmapParts2->reloadGPUTexture();
 	bitmapDetail->reloadGPUTexture();
+	bitmapSpecular->reloadGPUTexture();
 
 	if (defTexture != NULL)
 	{		

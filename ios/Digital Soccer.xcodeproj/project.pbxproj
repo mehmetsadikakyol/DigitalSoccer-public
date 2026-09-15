@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		087345214C284F629B6ED1F6 /* localization.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4B2A8F3886DE5BF0A346009C /* localization.cpp */; };
+		550F97913058B29D00BA061F /* player_specular.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 550F97903058B29D00BA061F /* player_specular.jpg */; };
 		5591E7C030336FDA00E35E4B /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5591E7BF30336FDA00E35E4B /* StoreKit.framework */; };
 		98355320FB6512B67D28E0AD /* CloudflareMatchClient.m in Sources */ = {isa = PBXBuildFile; fileRef = A410606A0590D005327A7F44 /* CloudflareMatchClient.m */; };
 		AB01D6C31E48C37B0089BAE2 /* transparentspb.png in Resources */ = {isa = PBXBuildFile; fileRef = AB01D6C21E48C37B0089BAE2 /* transparentspb.png */; };
@@ -1020,6 +1021,7 @@
 /* Begin PBXFileReference section */
 		0DF2517C4A3E5CBAD4CF3AB9 /* localization.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = localization.h; sourceTree = "<group>"; };
 		4B2A8F3886DE5BF0A346009C /* localization.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = localization.cpp; sourceTree = "<group>"; };
+		550F97903058B29D00BA061F /* player_specular.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = player_specular.jpg; sourceTree = "<group>"; };
 		5591E7BF30336FDA00E35E4B /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		699B5C3FFF72099AA2486CBF /* CloudflareMatchClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CloudflareMatchClient.h; sourceTree = "<group>"; };
 		A410606A0590D005327A7F44 /* CloudflareMatchClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CloudflareMatchClient.m; sourceTree = "<group>"; };
@@ -3079,6 +3081,7 @@
 		ABF02EFD1E3627B40023D5EF /* textures */ = {
 			isa = PBXGroup;
 			children = (
+				550F97903058B29D00BA061F /* player_specular.jpg */,
 				AB8D55B91F01235A00BDE472 /* parts_half.png */,
 				AB8D55BA1F01235A00BDE472 /* parts2_half.png */,
 				AB8D55BB1F01235A00BDE472 /* shirtadress_half.png */,
@@ -4332,6 +4335,7 @@
 				ABF030691E3627B40023D5EF /* calendar.png in Resources */,
 				ABF02F8B1E3627B40023D5EF /* BS.bmp in Resources */,
 				ABF032571E3627B40023D5EF /* hittarget.png in Resources */,
+				550F97913058B29D00BA061F /* player_specular.jpg in Resources */,
 				ABF032411E3627B40023D5EF /* field2_c.jpg in Resources */,
 				ABF0326C1E3627B40023D5EF /* shirtadress.png in Resources */,
 				ABF0308E1E3627B40023D5EF /* leftfoot.png in Resources */,

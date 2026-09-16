@@ -358,12 +358,25 @@
     int playerBestGoal = [msAengineInterface getInt :11 + index];
     
     /////// 1.4.8 patch ////////////////////////
-    // dont send todays best goal if it s not players best goal
+    // dont send todays best goal unless it would make the player's own top 10 best goals list
     if (index == 1)
     {
-        int playerRealBestGoal = [msAengineInterface getInt :11 + 0];
-        
-        if (playerBestGoal < playerRealBestGoal)
+        int playerTop10Score = [msAengineInterface getInt :57]; // player's 10th (lowest) best goal score
+
+        if (playerBestGoal < playerTop10Score)
+            return;
+
+        // dont re-upload a goal we already successfully sent today - getTodaysBestScores' "is my
+        // score already in the server's list" check races the server's own write-then-read
+        // consistency (a relaunch can query the list again before the previous upload is visible
+        // in it), which was flooding the today's-best-goals list with duplicates of this player's
+        // own goal. This is a durable local record of the last goal we actually sent, so a relaunch
+        // never resends the same one regardless of what the server's list currently shows.
+        NSUserDefaults* defaults = [NSUserDefaults standardUserDefaults];
+        if ([defaults integerForKey:@"TodaysBestGoalSentScore"] == playerBestGoal &&
+            [defaults integerForKey:@"TodaysBestGoalSentYear"] == mYear &&
+            [defaults integerForKey:@"TodaysBestGoalSentMonth"] == mMonth &&
+            [defaults integerForKey:@"TodaysBestGoalSentDay"] == mDay)
             return;
     }
     //////////////////////////////////////////////////////////
@@ -426,6 +439,14 @@
     
     if (data != nil)
     {
+        if (index == 1)
+        {
+            NSUserDefaults* defaults = [NSUserDefaults standardUserDefaults];
+            [defaults setInteger:playerBestGoal forKey:@"TodaysBestGoalSentScore"];
+            [defaults setInteger:mYear forKey:@"TodaysBestGoalSentYear"];
+            [defaults setInteger:mMonth forKey:@"TodaysBestGoalSentMonth"];
+            [defaults setInteger:mDay forKey:@"TodaysBestGoalSentDay"];
+        }
         return;
     }
     }
@@ -433,7 +454,7 @@
     {
         NSLog(@"Exception: %@", e);
     }
-    
+
  }
 
 @end

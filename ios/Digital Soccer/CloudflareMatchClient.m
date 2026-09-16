@@ -87,20 +87,34 @@ static const int kMsgTypeInit = 2;
         if (error != nil)
         {
             NSLog(@"[CFDIAG] receive error: %@", error);
-            [strongSelf handleDisconnected];
+            dispatch_async(dispatch_get_main_queue(), ^{
+                [strongSelf handleDisconnected];
+            });
             return;
         }
 
         NSLog(@"[CFDIAG] received message type=%ld", (long)message.type);
 
-        if (message.type == NSURLSessionWebSocketMessageTypeString)
-        {
-            [strongSelf handleControlMessage:message.string];
-        }
-        else if (message.type == NSURLSessionWebSocketMessageTypeData)
-        {
-            [strongSelf handleGameMessage:message.data];
-        }
+        // handleControlMessage:/handleGameMessage: call straight into the shared C++
+        // engine (sendString/getNetwotkMsg/getInt/sendNetwotkMsg), which is only safe
+        // to touch from the main thread - the same thread footballCraftApp::step()
+        // runs on every frame. This completion handler fires on the WebSocket task's
+        // own background delivery queue, so hop to main before touching any of that.
+        // This is the real cause of the auto-match freeze the earlier `atomic` fix
+        // didn't reach: that only made this wrapper's own ivars thread-safe, not the
+        // C++ globals onMatchedWithPlayerId writes/reads, so the main thread's
+        // footballCraftApp::step() could race a torn/stale view of the match state
+        // and never observe it, leaving the countdown stuck forever.
+        dispatch_async(dispatch_get_main_queue(), ^{
+            if (message.type == NSURLSessionWebSocketMessageTypeString)
+            {
+                [strongSelf handleControlMessage:message.string];
+            }
+            else if (message.type == NSURLSessionWebSocketMessageTypeData)
+            {
+                [strongSelf handleGameMessage:message.data];
+            }
+        });
 
         [strongSelf listen];
     }];

@@ -195,23 +195,34 @@ void power_click(float x, float y, float u, float v)
 		if (app->mCurrentTutorialStatus != footballCraftApp::TutorialStatusPower)
 			return;
 
-	float vectory = 1.0f - v;
-	//float vectory = 1.0f - ((float)tm->mTouchPointY / (float)engine::getInstance()->mRenderer->mHeight);
-	//vectory -= 0.1f;
-	//vectory /= 0.8f;
-
-	app->mShotInputs->mShotPowerPercent = vectory * 100.0f;
-	if(app->mShotInputs->mShotPowerPercent < 15.0f)
-		app->mShotInputs->mShotPowerPercent = 15.0f;
-	if(app->mShotInputs->mShotPowerPercent > 100.0f)
-		app->mShotInputs->mShotPowerPercent = 100.0f;
-
-	float w = engine::getInstance()->mRenderer->mWidth;
-	float h = engine::getInstance()->mRenderer->mHeight;
-
-	float ww2 = (0.16f * h) / w;
-
-	app->mShotInputs->imagePowerFront->resize(0.02f  , 0.2f + ((100.0f - app->mShotInputs->mShotPowerPercent) / 100.0f) * 0.75f, ww2 , 0.75f  * (app->mShotInputs->mShotPowerPercent / 100.0f) );
+    if (v >= -0.2 && v <= 1.2)
+    {
+        
+        float vectory = 1.0f - v;
+        
+        if (vectory < 0.0)
+            vectory = 0.0;
+        
+        if (vectory > 1.0)
+            vectory = 1.0;
+        
+        //float vectory = 1.0f - ((float)tm->mTouchPointY / (float)engine::getInstance()->mRenderer->mHeight);
+        //vectory -= 0.1f;
+        //vectory /= 0.8f;
+        
+        app->mShotInputs->mShotPowerPercent = vectory * 100.0f;
+        if(app->mShotInputs->mShotPowerPercent < 15.0f)
+            app->mShotInputs->mShotPowerPercent = 15.0f;
+        if(app->mShotInputs->mShotPowerPercent > 100.0f)
+            app->mShotInputs->mShotPowerPercent = 100.0f;
+        
+        float w = engine::getInstance()->mRenderer->mWidth;
+        float h = engine::getInstance()->mRenderer->mHeight;
+        
+        float ww2 = (0.16f * h) / w;
+        
+        app->mShotInputs->imagePowerFront->resize(0.02f  , 0.2f + ((100.0f - app->mShotInputs->mShotPowerPercent) / 100.0f) * 0.75f, ww2 , 0.75f  * (app->mShotInputs->mShotPowerPercent / 100.0f) );
+    }
 
 }
 

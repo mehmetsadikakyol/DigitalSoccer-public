@@ -583,15 +583,15 @@ void playerGraphics::createColorTexture(playerData* pData)
 
 			if (profileRepository::getDeviceQuality() == 0)
 			{
-				bitmapParts1->getPixelColor(x, y, &detect1R, &detect1G, &detect1B, &detect1A);
-				bitmapParts2->getPixelColor(x, y, &detect2R, &detect2G, &detect2B, &detect2A);
-				bitmapTypes->getPixelColor(x, y, &typeR, &typeG, &typeB, &typeA);
+				bitmapParts1->getPixelColor(x / 2, y/ 2, &detect1R, &detect1G, &detect1B, &detect1A);
+				bitmapParts2->getPixelColor(x / 2, y/ 2, &detect2R, &detect2G, &detect2B, &detect2A);
+				bitmapTypes->getPixelColor(x/ 2, y/ 2, &typeR, &typeG, &typeB, &typeA);
 			}
 			else
 			{
-				bitmapParts1->getPixelColor(x / 2, y / 2, &detect1R, &detect1G, &detect1B, &detect1A);
-				bitmapParts2->getPixelColor(x / 2, y / 2, &detect2R, &detect2G, &detect2B, &detect2A);
-				bitmapTypes->getPixelColor(x / 2, y / 2, &typeR, &typeG, &typeB, &typeA);
+				bitmapParts1->getPixelColor(x / 4, y / 4, &detect1R, &detect1G, &detect1B, &detect1A);
+				bitmapParts2->getPixelColor(x / 4, y / 4, &detect2R, &detect2G, &detect2B, &detect2A);
+				bitmapTypes->getPixelColor(x / 4, y / 4, &typeR, &typeG, &typeB, &typeA);
 			}
 
 			bitmapDetail->getPixelColor(x, y, &detailR, &detailG, &detailB, &detailA);

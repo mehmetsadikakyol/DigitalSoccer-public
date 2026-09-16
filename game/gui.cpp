@@ -259,6 +259,8 @@ void gui::render()
 	
 	matrix orjlightproj = renderer::getInstance()->mShadowMap->mLightProj;
 	renderer::getInstance()->mShadowMap->mLightProj = lproj;
+	mMenuModelWalls->getMesh(0)->activateProgram();
+	glUniform3f(muWallsEyePos, cam->mPosition.x, cam->mPosition.y, cam->mPosition.z);
 	mMenuModelWalls->render(engine::getInstance()->mRenderer->mScene->getCamera(), engine::getInstance()->mRenderer->mScene->mLightDirection, engine::getInstance()->mRenderer->mScene->mAmbient,engine::getInstance()->mRenderer->mScene->mLightColor);
 	renderer::getInstance()->mShadowMap->mLightProj = orjlightproj;
 

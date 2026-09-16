@@ -85,6 +85,7 @@ public:
 	GLuint muEyePos;
 	GLuint muPropEyePos;
 	GLuint muStaffsEyePos;
+	GLuint muWallsEyePos;
 
 	MenuEnum mCurrentMenuEnum;
 	

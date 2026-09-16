@@ -99,6 +99,7 @@ msAgame* gApp = NULL;
 #define MSG_OUT_TIME                            54
 #define MSG_SAVE_LOAD                           55
 #define MSG_ADD_FREQ                            56
+#define MSG_SCORE_TYPE_18						57 // player's 10th (lowest) best goal score
 
 #define MSG_AUTOMATCH_REQ						60
 #define MSG_OWNER_NETWORK_ID					61
@@ -907,6 +908,10 @@ JNIEXPORT int JNICALL Java_msA_Engine_game_getIntData(JNIEnv * env, jobject obj,
 
 	case MSG_SCORE_TYPE_1:
 		return app->mProfile->mBestGoals[0].mScore;
+		break;
+
+	case MSG_SCORE_TYPE_18:
+		return app->mProfile->mBestGoals[9].mScore;
 		break;
 
 	case MSG_SCORE_TYPE_2:
@@ -2411,6 +2416,10 @@ int getIntData(int index)
 
 	case MSG_SCORE_TYPE_1:
 		return app->mProfile->mBestGoals[0].mScore;
+		break;
+
+	case MSG_SCORE_TYPE_18:
+		return app->mProfile->mBestGoals[9].mScore;
 		break;
 
 	case MSG_SCORE_TYPE_2:

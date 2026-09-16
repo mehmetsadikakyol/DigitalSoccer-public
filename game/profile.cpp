@@ -214,7 +214,7 @@ void profile::createProfile()
 	mPriSockColor.set(255,255,255);
 	mSecSockColor.set(27,0,216);
 
-	mHairColor.set(41,42,42);
+	mHairColor.set(10,10,10);
 
 
 	mPriShirtColorAdress.set(0,0);

@@ -51,7 +51,7 @@ footballCraftApp::footballCraftApp()
 	mUsePhoto = true;
 	mShowAds = true;
 
-    mAdShowFrequency = 1;
+    mAdShowFrequency = 2;
 
 	mAdShowCounter = 0;
 	mSnapShotReplay = 0;
@@ -1944,6 +1944,7 @@ void footballCraftApp::surfaceCreated()
 	mGui->muEyePos = glGetUniformLocation(mGui->mMenuModelFloor->getMesh(0)->mProgram, "uEyePos");
 	mGui->muPropEyePos = glGetUniformLocation(mGui->mMenuModelTavan->getMesh(0)->mProgram, "uEyePos");
 	mGui->muStaffsEyePos = glGetUniformLocation(mGui->mMenuModelStaffs->getMesh(0)->mProgram, "uEyePos");
+	mGui->muWallsEyePos = glGetUniformLocation(mGui->mMenuModelWalls->getMesh(0)->mProgram, "uEyePos");
 
 	mGui->refreshPictureTexture();
 

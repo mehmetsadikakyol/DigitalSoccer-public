@@ -45,6 +45,7 @@ public:
 	dynamicModelBasement* mBallWayEffect;
 	
 	GLint uAlphaFactor;
+	GLint uEyePos;
 	float mPreviousDifLen;
 	
 	int mBallWayIndex;

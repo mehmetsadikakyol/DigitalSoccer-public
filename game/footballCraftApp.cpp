@@ -1955,6 +1955,8 @@ void footballCraftApp::surfaceCreated()
 	mBall->mBalltextures[1] = fileManager::loadTexture("assets/textures/balltexture2.jpg");
 	mBall->mBalltextures[2] = fileManager::loadTexture("assets/textures/balltexture3.jpg");
 
+	mBall->uEyePos = glGetUniformLocation(mBall->mBallModel->getMesh(0)->mProgram, "uEyePos");
+
 	mBall->mBallWayEffect->createGPUdatas();
 
 
@@ -3962,7 +3964,7 @@ void footballCraftApp::disableMenu()
 
 	//mEngine->mRenderer->mScene->mLightDirection.set(0.45, -0.7, 0.35);
 
-	mEngine->mRenderer->mScene->mAmbient = 0.5f;
+	mEngine->mRenderer->mScene->mAmbient = 0.45f;
 
 	engine::getInstance()->mSoundManager->pauseSound(13);
 

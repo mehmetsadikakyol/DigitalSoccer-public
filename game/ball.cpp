@@ -1,6 +1,7 @@
 
 #include "ball.h"
 #include "../msA/Graphics/modelLoader.h"
+#include "../msA/Graphics/shaderDB.h"
 #include "footballCraftApp.h"
 #include "../msA/Physics/collisionTester.h"
 #include <sstream>
@@ -25,6 +26,7 @@ ball::ball()
 void ball::load()
 {
 	mBallModel = modelLoader::load("assets/models/ballINDEXED.MSA");
+	mBallModel->getMesh(0)->setProgramSource(shaders::mVertexShaderBallModern, shaderDB::getPostEffectedSource(shaders::mFragmentShaderBallModern), 3);
 	engine::getInstance()->mRenderer->mScene->addModel(mBallModel);
 
 	mBallWayEffect = new dynamicModelBasement;
@@ -39,8 +41,12 @@ void ball::render()
 	footballCraftApp* app = dynamic_cast<footballCraftApp*>(engine::getInstance()->mGame);
 
 	mBallModel->getMesh(0)->setTexture(0, mBalltextures[app->mPlayer->mBallType]);
-			
-	mBallModel->render(engine::getInstance()->mRenderer->mScene->getCamera(), engine::getInstance()->mRenderer->mScene->mLightDirection, engine::getInstance()->mRenderer->mScene->mAmbient, engine::getInstance()->mRenderer->mScene->mLightColor);
+
+	camera* cam = engine::getInstance()->mRenderer->mScene->getCamera();
+	mBallModel->getMesh(0)->activateProgram();
+	glUniform3f(uEyePos, cam->mPosition.x, cam->mPosition.y, cam->mPosition.z);
+
+	mBallModel->render(cam, engine::getInstance()->mRenderer->mScene->mLightDirection, engine::getInstance()->mRenderer->mScene->mAmbient, engine::getInstance()->mRenderer->mScene->mLightColor);
 
 } 
 

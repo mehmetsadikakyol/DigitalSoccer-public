@@ -160,7 +160,7 @@ void soccerField::load()
 	{
 		mSoccerFieldModel->getMesh(i)->mTextureCount = 2;
 		mSoccerFieldModel->getMesh(i)->setTextureName(1, "assets/textures/grassdisplace.jpg");
-		mSoccerFieldModel->getMesh(i)->setProgramSource(shaders::mVertexShaderDetailMap,shaderDB::getPostEffectedSource(shaders::mFragmentShaderDetailMap),3);	
+		mSoccerFieldModel->getMesh(i)->setProgramSource(shaders::mVertexShaderDetailMap,shaderDB::getPostEffectedSource(shaders::mFragmentShaderDetailMap),3);
 	}
 	engine::getInstance()->mRenderer->mScene->addModel(mSoccerFieldModel);
 

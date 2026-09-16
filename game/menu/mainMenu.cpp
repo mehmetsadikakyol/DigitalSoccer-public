@@ -152,11 +152,10 @@ void play_click(float x, float y, float u, float v)
 			{
 				lobbywaiting = true;
 				app->mGameMode = footballCraftApp::OnlineMode;
-#ifdef IS_ANDROID
+
 				automatch_click(0,0,0,0);
-#else
-                invite_click(0,0,0,0);
-#endif
+
+
 			}
 			else if (men->buttonTournament->mTapped)
 			{

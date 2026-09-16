@@ -195,6 +195,7 @@ void power_click(float x, float y, float u, float v)
 		if (app->mCurrentTutorialStatus != footballCraftApp::TutorialStatusPower)
 			return;
 
+   
     if (v >= -0.2 && v <= 1.2)
     {
         

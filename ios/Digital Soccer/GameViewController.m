@@ -104,6 +104,18 @@
     NSDictionary *languageComponents = [NSLocale componentsFromLocaleIdentifier:preferredLanguage];
     NSString *mLanguage = [languageComponents objectForKey: NSLocaleLanguageCode];
 
+    // Chinese needs its script (Simplified vs Traditional) to pick the right translation -
+    // append it (or the region as a fallback) since NSLocaleLanguageCode alone collapses both
+    // variants to the same bare "zh".
+    if ([mLanguage isEqualToString:@"zh"])
+    {
+        NSString *script = [languageComponents objectForKey:NSLocaleScriptCode];
+        NSString *regionCode = [languageComponents objectForKey:NSLocaleCountryCode];
+        if (script != nil)
+            mLanguage = [NSString stringWithFormat:@"zh-%@", script];
+        else if (regionCode != nil)
+            mLanguage = [NSString stringWithFormat:@"zh-%@", regionCode];
+    }
 
     [msAengineInterface createApp:path :udid:mCountry:savePath];
     [msAengineInterface sendString:101 :mLanguage];

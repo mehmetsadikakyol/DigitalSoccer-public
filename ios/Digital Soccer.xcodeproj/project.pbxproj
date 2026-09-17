@@ -295,6 +295,8 @@
 		ABF030531E3627B40023D5EF /* ZR.bmp in Resources */ = {isa = PBXBuildFile; fileRef = ABF02D1A1E3627B30023D5EF /* ZR.bmp */; };
 		ABF030541E3627B40023D5EF /* ZW.bmp in Resources */ = {isa = PBXBuildFile; fileRef = ABF02D1B1E3627B30023D5EF /* ZW.bmp */; };
 		ABF030551E3627B40023D5EF /* arialbd.ttf in Resources */ = {isa = PBXBuildFile; fileRef = ABF02D1D1E3627B30023D5EF /* arialbd.ttf */; };
+		D98930EAAE48A125BC6E1CAD /* notosanssc_bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F357CB30A37071E8D63D3E81 /* notosanssc_bold.ttf */; };
+		D83A2317966ABAAE62BE30E2 /* notosanstc_bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1688E3A96EA27C7D97152773 /* notosanstc_bold.ttf */; };
 		ABF030561E3627B40023D5EF /* 0.png in Resources */ = {isa = PBXBuildFile; fileRef = ABF02D201E3627B30023D5EF /* 0.png */; };
 		ABF030571E3627B40023D5EF /* 1.png in Resources */ = {isa = PBXBuildFile; fileRef = ABF02D211E3627B30023D5EF /* 1.png */; };
 		ABF030581E3627B40023D5EF /* 2.png in Resources */ = {isa = PBXBuildFile; fileRef = ABF02D221E3627B30023D5EF /* 2.png */; };
@@ -1315,6 +1317,8 @@
 		ABF02D1A1E3627B30023D5EF /* ZR.bmp */ = {isa = PBXFileReference; lastKnownFileType = image.bmp; path = ZR.bmp; sourceTree = "<group>"; };
 		ABF02D1B1E3627B30023D5EF /* ZW.bmp */ = {isa = PBXFileReference; lastKnownFileType = image.bmp; path = ZW.bmp; sourceTree = "<group>"; };
 		ABF02D1D1E3627B30023D5EF /* arialbd.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = arialbd.ttf; sourceTree = "<group>"; };
+		F357CB30A37071E8D63D3E81 /* notosanssc_bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = notosanssc_bold.ttf; sourceTree = "<group>"; };
+		1688E3A96EA27C7D97152773 /* notosanstc_bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = notosanstc_bold.ttf; sourceTree = "<group>"; };
 		ABF02D201E3627B30023D5EF /* 0.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = 0.png; sourceTree = "<group>"; };
 		ABF02D211E3627B30023D5EF /* 1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = 1.png; sourceTree = "<group>"; };
 		ABF02D221E3627B30023D5EF /* 2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = 2.png; sourceTree = "<group>"; };
@@ -2536,6 +2540,8 @@
 			isa = PBXGroup;
 			children = (
 				ABF02D1D1E3627B30023D5EF /* arialbd.ttf */,
+				F357CB30A37071E8D63D3E81 /* notosanssc_bold.ttf */,
+				1688E3A96EA27C7D97152773 /* notosanstc_bold.ttf */,
 			);
 			path = fonts;
 			sourceTree = "<group>";
@@ -3785,6 +3791,8 @@
 				"pt-BR",
 				ru,
 				tr,
+				"zh-Hans",
+				"zh-Hant",
 				Base,
 			);
 			mainGroup = ABF02BE71E3607720023D5EF;
@@ -3811,6 +3819,8 @@
 				ABF0310C1E3627B40023D5EF /* tournament26.lvl in Resources */,
 				ABF0312C1E3627B40023D5EF /* tournament58.lvl in Resources */,
 				ABF030551E3627B40023D5EF /* arialbd.ttf in Resources */,
+				D98930EAAE48A125BC6E1CAD /* notosanssc_bold.ttf in Resources */,
+				D83A2317966ABAAE62BE30E2 /* notosanstc_bold.ttf in Resources */,
 				ABF030E41E3627B40023D5EF /* skin5.png in Resources */,
 				ABF032531E3627B40023D5EF /* hair3normal.png in Resources */,
 				ABF02FD41E3627B40023D5EF /* JM.bmp in Resources */,

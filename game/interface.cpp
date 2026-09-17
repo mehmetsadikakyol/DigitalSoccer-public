@@ -1068,6 +1068,11 @@ JNIEXPORT void JNICALL Java_msA_Engine_game_sendStringData(JNIEnv * env, jobject
 	case MSG_LAST_PLAYED_DATE:
 		profileRepository::setDate(buffer);
 		break;
+
+	case MSG_LANGUAGE_CODE:
+		setLanguage(languageFromCode(buffer));
+		break;
+
 	case MSG_STORE_IN_APP_ITEM1_PRICE:
 		dynamic_cast<storeMenu*>(app->mGui->getMenu(gui::StoreMenu))->buttonPurchases[0]->mText = buffer;
 		break;

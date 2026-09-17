@@ -337,7 +337,7 @@ implements SensorEventListener
         if (mUsesAccelerometer)
         	initAccelerometer();
      
-        mReplayNetUpdater = new ReplayNetUpdater();
+        mReplayNetUpdater = new ReplayNetUpdater(this);
         mReplayNetUpdater.run();
 	}
     

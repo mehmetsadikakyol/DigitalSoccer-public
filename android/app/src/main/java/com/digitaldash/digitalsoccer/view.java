@@ -211,7 +211,12 @@ public class view extends GLSurfaceView {
 		
 		String countryCode = mContext.getResources().getConfiguration().locale.getCountry();
 		String languageCode = mContext.getResources().getConfiguration().locale.getLanguage();
-		
+
+		// Chinese needs its script (Simplified vs Traditional) to pick the right translation -
+		// append the region since getLanguage() alone collapses both variants to "zh".
+		if (languageCode.equals("zh") && countryCode != null && countryCode.length() > 0)
+			languageCode = "zh-" + countryCode;
+
     	Calendar c = Calendar.getInstance();
     	SimpleDateFormat df = new SimpleDateFormat("HH-mm-ss");
     	String formattedTime = df.format(c.getTime());

@@ -19,19 +19,22 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.util.Log;
 
 public class ReplayNetUpdater {
-	
+
 	public Timer mBackProcessTimer;
-	
+
 	public int mYear, mMonth, mDay;
-	
-	
-	
-	public ReplayNetUpdater()
+
+	private Context mContext;
+
+
+	public ReplayNetUpdater(Context context)
 	{
-		
+		mContext = context;
 	}
 	
     public class UpdateTaskReplayNet extends TimerTask {    	
@@ -412,12 +415,28 @@ public class ReplayNetUpdater {
 		int playerBestGoal = msA.Engine.game.getIntData(11 + index);
 
 		/////// 1.4.8 patch ////////////////////////
-		// dont send todays best goal if it s not players best goal
+		// dont send todays best goal unless it would make the player's own top 10 best goals list
 		if (index == 1)
 		{
-			int playerRealBestGoal = msA.Engine.game.getIntData(11 + 0);
+			int playerTop10Score = msA.Engine.game.getIntData(57); // player's 10th (lowest) best goal score
 
-			if (playerBestGoal < playerRealBestGoal)
+			if (playerBestGoal < playerTop10Score)
+				return;
+
+			// dont re-upload a goal we already successfully sent today - getTodaysBestScores' "is my
+			// score already in the server's list" check races the server's own write-then-read
+			// consistency (a relaunch can query the list again before the previous upload is visible
+			// in it), which was flooding the today's-best-goals list with duplicates of this player's
+			// own goal. This is a durable local record of the last goal we actually sent, so a relaunch
+			// never resends the same one regardless of what the server's list currently shows.
+			SharedPreferences prefs = mContext.getSharedPreferences("ReplayNetUpdaterPrefs", Context.MODE_PRIVATE);
+			int todayYear = msA.Engine.game.getIntData(23 + index * 3);
+			int todayMonth = msA.Engine.game.getIntData(24 + index * 3);
+			int todayDay = msA.Engine.game.getIntData(25 + index * 3);
+			if (prefs.getInt("TodaysBestGoalSentScore", 0) == playerBestGoal &&
+				prefs.getInt("TodaysBestGoalSentYear", 0) == todayYear &&
+				prefs.getInt("TodaysBestGoalSentMonth", 0) == todayMonth &&
+				prefs.getInt("TodaysBestGoalSentDay", 0) == todayDay)
 				return;
 		}
 
@@ -480,7 +499,18 @@ public class ReplayNetUpdater {
 			// do somehting with response
 			is = conn.getInputStream();
 			String result = inputStreamToString(is).toString();
-			
+
+			if (index == 1)
+			{
+				SharedPreferences prefs = mContext.getSharedPreferences("ReplayNetUpdaterPrefs", Context.MODE_PRIVATE);
+				prefs.edit()
+					.putInt("TodaysBestGoalSentScore", playerBestGoal)
+					.putInt("TodaysBestGoalSentYear", year)
+					.putInt("TodaysBestGoalSentMonth", month)
+					.putInt("TodaysBestGoalSentDay", day)
+					.apply();
+			}
+
 		} catch (Exception e) {
 			Log.e("msA", e.toString());			
 		} /*finally {

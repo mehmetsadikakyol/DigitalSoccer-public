@@ -213,9 +213,18 @@ public class view extends GLSurfaceView {
 		String languageCode = mContext.getResources().getConfiguration().locale.getLanguage();
 
 		// Chinese needs its script (Simplified vs Traditional) to pick the right translation -
-		// append the region since getLanguage() alone collapses both variants to "zh".
-		if (languageCode.equals("zh") && countryCode != null && countryCode.length() > 0)
-			languageCode = "zh-" + countryCode;
+		// getLanguage() alone collapses both variants to "zh". Prefer the script subtag
+		// (e.g. a per-app locale of "zh-Hans" has no region at all, only a script), falling
+		// back to the region (e.g. "zh-CN"/"zh-TW") for locales that only carry that.
+		if (languageCode.equals("zh"))
+		{
+			String scriptCode = mContext.getResources().getConfiguration().locale.getScript();
+			if (scriptCode != null && scriptCode.length() > 0)
+				languageCode = "zh-" + scriptCode;
+			else if (countryCode != null && countryCode.length() > 0)
+				languageCode = "zh-" + countryCode;
+		}
+		Log.d("msA", "detected languageCode=" + languageCode);
 
     	Calendar c = Calendar.getInstance();
     	SimpleDateFormat df = new SimpleDateFormat("HH-mm-ss");

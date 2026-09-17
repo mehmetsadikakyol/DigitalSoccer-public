@@ -3,6 +3,7 @@
 #include "../msA/Graphics/modelLoader.h"
 #include "../msA/Graphics/shaderDB.h"
 #include "../msA/Util/profileRepository.h"
+#include "localization.h"
 
 #include <sstream>
 #include "footballCraftApp.h"
@@ -46,11 +47,11 @@ void gui::onSurfaceCreated()
 	LOGE("Gui Surface Created");
 	if (mChoosenFontSize != 0)
 	{
-		mNormalFont->load("assets/fonts/arialbd.ttf", mChoosenFontSize);		
+		mNormalFont->load(fontPathForLanguage(), mChoosenFontSize);
 	}
 	if (mSmallFontSize != 0)
 	{
-		mSmallFont->load("assets/fonts/arialbd.ttf", mSmallFontSize);		
+		mSmallFont->load(fontPathForLanguage(), mSmallFontSize);
 	}
 /*	if (mBigFontSize != 0)
 	{
@@ -58,7 +59,7 @@ void gui::onSurfaceCreated()
 	}*/
 	if (mBiggerFontSize != 0)
 	{
-		mBiggerFont->load("assets/fonts/arialbd.ttf", mBiggerFontSize);		
+		mBiggerFont->load(fontPathForLanguage(), mBiggerFontSize);
 	}
 
 
@@ -439,11 +440,11 @@ void gui::createGui(int w, int h)
 
 	if (mChoosenFontSize != 0)
 	{
-		mNormalFont->load("assets/fonts/arialbd.ttf", mChoosenFontSize);		
+		mNormalFont->load(fontPathForLanguage(), mChoosenFontSize);
 	}
 	if (mSmallFontSize != 0)
 	{
-		mSmallFont->load("assets/fonts/arialbd.ttf", mSmallFontSize);		
+		mSmallFont->load(fontPathForLanguage(), mSmallFontSize);
 	}
 	/*if (mBigFontSize != 0)
 	{
@@ -451,7 +452,7 @@ void gui::createGui(int w, int h)
 	}*/
 	if (mBiggerFontSize != 0)
 	{
-		mBiggerFont->load("assets/fonts/arialbd.ttf", mBiggerFontSize);		
+		mBiggerFont->load(fontPathForLanguage(), mBiggerFontSize);
 	}
 
 

@@ -13,6 +13,8 @@ enum Language
 	LANG_PT_BR,
 	LANG_RU,
 	LANG_TR,
+	LANG_ZH_CN, // Simplified Chinese
+	LANG_ZH_TW, // Traditional Chinese
 	LANG_COUNT
 };
 
@@ -167,3 +169,7 @@ std::vector<std::string> L_lines(StringId id);
 // "PlayerName's Turn" needs different grammar per language (word order, possessive
 // suffixes) rather than simple string concatenation.
 std::string formatPlayerTurn(const std::string& playerName);
+
+// The bundled arialbd.ttf has no CJK glyphs, so Chinese needs its own font asset -
+// returns the asset path the UI's font objects should load for the current language.
+const char* fontPathForLanguage();

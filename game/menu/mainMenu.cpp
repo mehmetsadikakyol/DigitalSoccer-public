@@ -406,7 +406,7 @@ void collect1_click(float x, float y, float u, float v)
 	mainMenu* men = dynamic_cast<mainMenu*>(app->mGui->getMenu(gui::MainMenu));
 
 	app->mProfile->mRewardedDays[0] = 1;
-	app->mProfile->mGold += 5000;
+	app->mProfile->mGold += 10000;
 	men->updateGoldLabel();
 
 	app->mProfile->saveProfile();
@@ -434,7 +434,7 @@ void collect2_click(float x, float y, float u, float v)
 	mainMenu* men = dynamic_cast<mainMenu*>(app->mGui->getMenu(gui::MainMenu));
 
 	app->mProfile->mRewardedDays[1] = 1;
-	app->mProfile->mGold += 10000;
+	app->mProfile->mGold += 20000;
 	men->updateGoldLabel();
 
 	app->mProfile->saveProfile();
@@ -461,7 +461,7 @@ void collect3_click(float x, float y, float u, float v)
 	mainMenu* men = dynamic_cast<mainMenu*>(app->mGui->getMenu(gui::MainMenu));
 
 	app->mProfile->mRewardedDays[2] = 1;
-	app->mProfile->mGold += 15000;
+	app->mProfile->mGold += 30000;
 	men->updateGoldLabel();
 
 	app->mProfile->saveProfile();
@@ -488,7 +488,7 @@ void collect4_click(float x, float y, float u, float v)
 	mainMenu* men = dynamic_cast<mainMenu*>(app->mGui->getMenu(gui::MainMenu));
 
 	app->mProfile->mRewardedDays[3] = 1;
-	app->mProfile->mGold += 20000;
+	app->mProfile->mGold += 40000;
 	men->updateGoldLabel();
 
 	app->mProfile->saveProfile();
@@ -515,7 +515,7 @@ void collect5_click(float x, float y, float u, float v)
 	mainMenu* men = dynamic_cast<mainMenu*>(app->mGui->getMenu(gui::MainMenu));
 
 	app->mProfile->mRewardedDays[4] = 1;
-	app->mProfile->mGold += 25000;
+	app->mProfile->mGold += 50000;
 	men->updateGoldLabel();
 
 	app->mProfile->saveProfile();
@@ -1551,7 +1551,7 @@ void mainMenu::createComponents()
 		labelDays[i]->mEnabledOnPause = true;
 
 		std::stringstream sbonus;		
-		sbonus << ((i + 1) * 5000);
+		sbonus << ((i + 1) * 10000);
 		labelBonuses[i]  = createLabel(mFont, wstart + partw * 0.5f, 0.57, sbonus.str());
 		labelBonuses[i]->mEnabledOnPause = true;
 		labelBonuses[i]->setTextColor(1.0, 0.86, 0.54, 1.0);

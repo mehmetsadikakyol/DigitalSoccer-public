@@ -760,7 +760,7 @@ void playMenu::createComponents()
 
 	float bmw = (0.1 * 2.1) / renderer::getInstance()->mRatio;
 
-	buttonAutoMatch = createButton(0.1f, 2.1f, panelSBack->mLeft + bmw, 0.57f, 0.05f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
+	buttonAutoMatch = createButton(0.1f, 4.0f, 0.5f, 0.57f, 0.05f,  "assets/gui/images/gbutton.png", "assets/gui/images/gbuttondown.png");
 	buttonAutoMatch->mText = L(STR_AUTO_MATCH);
 	buttonAutoMatch->mVerticalTextOffset = -0.0025f;
 	buttonAutoMatch->mClick = automatch_click;

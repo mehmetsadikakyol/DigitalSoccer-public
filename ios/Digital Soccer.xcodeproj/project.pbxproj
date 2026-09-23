@@ -295,8 +295,6 @@
 		ABF030531E3627B40023D5EF /* ZR.bmp in Resources */ = {isa = PBXBuildFile; fileRef = ABF02D1A1E3627B30023D5EF /* ZR.bmp */; };
 		ABF030541E3627B40023D5EF /* ZW.bmp in Resources */ = {isa = PBXBuildFile; fileRef = ABF02D1B1E3627B30023D5EF /* ZW.bmp */; };
 		ABF030551E3627B40023D5EF /* arialbd.ttf in Resources */ = {isa = PBXBuildFile; fileRef = ABF02D1D1E3627B30023D5EF /* arialbd.ttf */; };
-		D98930EAAE48A125BC6E1CAD /* notosanssc_bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F357CB30A37071E8D63D3E81 /* notosanssc_bold.ttf */; };
-		D83A2317966ABAAE62BE30E2 /* notosanstc_bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1688E3A96EA27C7D97152773 /* notosanstc_bold.ttf */; };
 		ABF030561E3627B40023D5EF /* 0.png in Resources */ = {isa = PBXBuildFile; fileRef = ABF02D201E3627B30023D5EF /* 0.png */; };
 		ABF030571E3627B40023D5EF /* 1.png in Resources */ = {isa = PBXBuildFile; fileRef = ABF02D211E3627B30023D5EF /* 1.png */; };
 		ABF030581E3627B40023D5EF /* 2.png in Resources */ = {isa = PBXBuildFile; fileRef = ABF02D221E3627B30023D5EF /* 2.png */; };
@@ -1018,10 +1016,13 @@
 		ABF037AC1E365D340023D5EF /* SafariServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ABF037AB1E365D340023D5EF /* SafariServices.framework */; };
 		ABF037B11E3669880023D5EF /* InAppPurchaseController.m in Sources */ = {isa = PBXBuildFile; fileRef = ABF037AE1E3669880023D5EF /* InAppPurchaseController.m */; };
 		ABF037B21E3669880023D5EF /* msAengineInterface.mm in Sources */ = {isa = PBXBuildFile; fileRef = ABF037B01E3669880023D5EF /* msAengineInterface.mm */; };
+		D83A2317966ABAAE62BE30E2 /* notosanstc_bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1688E3A96EA27C7D97152773 /* notosanstc_bold.ttf */; };
+		D98930EAAE48A125BC6E1CAD /* notosanssc_bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F357CB30A37071E8D63D3E81 /* notosanssc_bold.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		0DF2517C4A3E5CBAD4CF3AB9 /* localization.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = localization.h; sourceTree = "<group>"; };
+		1688E3A96EA27C7D97152773 /* notosanstc_bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = notosanstc_bold.ttf; sourceTree = "<group>"; };
 		4B2A8F3886DE5BF0A346009C /* localization.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = localization.cpp; sourceTree = "<group>"; };
 		550F97903058B29D00BA061F /* player_specular.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = player_specular.jpg; sourceTree = "<group>"; };
 		5591E7BF30336FDA00E35E4B /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
@@ -1317,8 +1318,6 @@
 		ABF02D1A1E3627B30023D5EF /* ZR.bmp */ = {isa = PBXFileReference; lastKnownFileType = image.bmp; path = ZR.bmp; sourceTree = "<group>"; };
 		ABF02D1B1E3627B30023D5EF /* ZW.bmp */ = {isa = PBXFileReference; lastKnownFileType = image.bmp; path = ZW.bmp; sourceTree = "<group>"; };
 		ABF02D1D1E3627B30023D5EF /* arialbd.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = arialbd.ttf; sourceTree = "<group>"; };
-		F357CB30A37071E8D63D3E81 /* notosanssc_bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = notosanssc_bold.ttf; sourceTree = "<group>"; };
-		1688E3A96EA27C7D97152773 /* notosanstc_bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = notosanstc_bold.ttf; sourceTree = "<group>"; };
 		ABF02D201E3627B30023D5EF /* 0.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = 0.png; sourceTree = "<group>"; };
 		ABF02D211E3627B30023D5EF /* 1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = 1.png; sourceTree = "<group>"; };
 		ABF02D221E3627B30023D5EF /* 2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = 2.png; sourceTree = "<group>"; };
@@ -2142,6 +2141,7 @@
 		ABF037AF1E3669880023D5EF /* msAengineInterface.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = msAengineInterface.h; sourceTree = "<group>"; };
 		ABF037B01E3669880023D5EF /* msAengineInterface.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = msAengineInterface.mm; sourceTree = "<group>"; };
 		ABF9C7BB1E38378B00FCC1A6 /* Digital Soccer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Digital Soccer.entitlements"; sourceTree = "<group>"; };
+		F357CB30A37071E8D63D3E81 /* notosanssc_bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = notosanssc_bold.ttf; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -4929,7 +4929,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COMPRESS_PNG_FILES = NO;
-				CURRENT_PROJECT_VERSION = 107;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 29YJB36X5B;
 				ENABLE_BITCODE = YES;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -4950,7 +4950,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.sports-games";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 2.5.0;
+				MARKETING_VERSION = 2.5.2;
 				OTHER_LDFLAGS = (
 					"-ObjC",
 					"-Wl,-ld_classic",
@@ -4972,7 +4972,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COMPRESS_PNG_FILES = NO;
-				CURRENT_PROJECT_VERSION = 107;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 29YJB36X5B;
 				ENABLE_BITCODE = YES;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -4989,7 +4989,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.sports-games";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 2.5.0;
+				MARKETING_VERSION = 2.5.2;
 				OTHER_LDFLAGS = (
 					"-ObjC",
 					"-Wl,-ld_classic",

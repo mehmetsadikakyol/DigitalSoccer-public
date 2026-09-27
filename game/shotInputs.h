@@ -72,6 +72,7 @@ public:
 	
 	bool mLoaded;
 	float mShotPowerPercent;
+	float mPowerBarIgnoreTimer;
 
 	label* labelTeam;
 	label* labelRivalTeam;

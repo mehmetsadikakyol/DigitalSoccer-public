@@ -195,7 +195,10 @@ void power_click(float x, float y, float u, float v)
 		if (app->mCurrentTutorialStatus != footballCraftApp::TutorialStatusPower)
 			return;
 
-   
+	if (app->mShotInputs->mPowerBarIgnoreTimer > 0.0f)
+		return;
+
+
     if (v >= -0.2 && v <= 1.2)
     {
         
@@ -225,6 +228,17 @@ void power_click(float x, float y, float u, float v)
         app->mShotInputs->imagePowerFront->resize(0.02f  , 0.2f + ((100.0f - app->mShotInputs->mShotPowerPercent) / 100.0f) * 0.75f, ww2 , 0.75f  * (app->mShotInputs->mShotPowerPercent / 100.0f) );
     }
 
+}
+
+// the power bar spans most of the screen height, so the instant the thumb lifts off it, a part
+// of the palm often grazes/slides the screen within the same region - a real touch, not a ghost
+// one, but one that shouldn't be read as a new drag. power_click() itself checks this timer, so
+// both a new touch-down and any touch-move are ignored for a short window after release.
+void power_touchUp(float x, float y, float u, float v)
+{
+	footballCraftApp* app = dynamic_cast<footballCraftApp*>(engine::getInstance()->mGame);
+
+	app->mShotInputs->mPowerBarIgnoreTimer = 0.12f;
 }
 
 void rightfoot_click(float x, float y, float u, float v)
@@ -258,6 +272,7 @@ shotInputs::shotInputs()
 {
 	mLoaded = false;
 	mShotPowerPercent = 50.0f;
+	mPowerBarIgnoreTimer = 0.0f;
 
 	mGoalKeeperUpgradedTimer = -1.0;
 }
@@ -269,6 +284,12 @@ void shotInputs::update()
 
 	footballCraftApp* app = dynamic_cast<footballCraftApp*>(engine::getInstance()->mGame);
 
+	if (mPowerBarIgnoreTimer > 0.0f)
+	{
+		mPowerBarIgnoreTimer -= renderer::getInstance()->mDeltaTime;
+		if (mPowerBarIgnoreTimer < 0.0f)
+			mPowerBarIgnoreTimer = 0.0f;
+	}
 
 	if (app->mGameStatus == footballCraftApp::ShotConfirmedStatus||
 		app->mGameStatus == footballCraftApp::ReplayStatus||
@@ -625,6 +646,7 @@ void shotInputs::load()
 	imagePowerBack->setTextureName(0, "assets/gui/images/transparentspb.png");
     imagePowerBack->mTouchMove = power_click;
 	imagePowerBack->mTouchDown = power_click;
+	imagePowerBack->mTouchUp = power_touchUp;
 	engine::getInstance()->mGuiManager->addComponent(imagePowerBack);
 
 

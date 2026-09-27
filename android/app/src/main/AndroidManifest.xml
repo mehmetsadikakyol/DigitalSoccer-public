@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.digitaldash.digitalsoccer"
-    android:versionCode="47"
-    android:versionName="2.5.2"
+    android:versionCode="48"
+    android:versionName="2.5.4"
     android:installLocation="preferExternal">
 
     <uses-feature android:glEsVersion="0x00020000"></uses-feature>   

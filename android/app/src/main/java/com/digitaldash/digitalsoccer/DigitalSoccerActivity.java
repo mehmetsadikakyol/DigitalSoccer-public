@@ -14,6 +14,8 @@ import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
+import com.google.android.gms.ads.rewarded.RewardedAd;
+import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.Continuation;
 
@@ -163,6 +165,8 @@ implements SensorEventListener
 	public AdView mAdView;
 	
 	public InterstitialAd mInterstitialAd;
+
+	public RewardedAd mRewardedAd;
 
 	private ConsentInformation mConsentInformation;
 	
@@ -1252,7 +1256,26 @@ implements SensorEventListener
 
 
 	    		}
-	    		mLayout.invalidate();	
+	    		// Rewarded
+	    		{
+					AdRequest rewardedRequest = new AdRequest.Builder().build();
+
+					RewardedAd.load(this, "ca-app-pub-2521663686789318/5508066792", rewardedRequest, new RewardedAdLoadCallback() {
+						@Override
+						public void onAdLoaded(RewardedAd rewardedAd) {
+							mRewardedAd = rewardedAd;
+
+							// add 3 ready
+							msA.Engine.game.sendIntData(50, 1);
+						}
+
+						@Override
+						public void onAdFailedToLoad(LoadAdError adError) {
+							mRewardedAd = null;
+						}
+					});
+	    		}
+	    		mLayout.invalidate();
 	    		{
 	         		AdRequest.Builder adRequest = new AdRequest.Builder();
 	         		mAdView.loadAd(adRequest.build());
@@ -1262,9 +1285,10 @@ implements SensorEventListener
 	    	{
 	    		mAdView = null;
 	    		mInterstitialAd = null;
+	    		mRewardedAd = null;
 	    	}
 
-		}	
+		}
 		
 		
 		public void initEditText()

@@ -23,9 +23,13 @@ import com.android.billingclient.api.BillingFlowParams;
 
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
+import com.google.android.gms.ads.FullScreenContentCallback;
 import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.OnUserEarnedRewardListener;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
+import com.google.android.gms.ads.rewarded.RewardedAd;
+import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback;
 import com.google.android.gms.games.PlayGames;
 
 
@@ -708,7 +712,39 @@ public class view extends GLSurfaceView {
             	}
             	public void run()
             	{
-            		// no rewarded video ad network wired up (Chartboost removed)
+            		final DigitalSoccerActivity act = (DigitalSoccerActivity)mView.mContext;
+            		if (act.mRewardedAd != null)
+            		{
+            			act.mRewardedAd.setFullScreenContentCallback(new FullScreenContentCallback() {
+            				@Override
+            				public void onAdDismissedFullScreenContent() {
+            					act.mRewardedAd = null;
+
+            					AdRequest rewardedRequest = new AdRequest.Builder().build();
+            					RewardedAd.load(act, "ca-app-pub-2521663686789318/5508066792", rewardedRequest, new RewardedAdLoadCallback() {
+            						@Override
+            						public void onAdLoaded(RewardedAd rewardedAd) {
+            							act.mRewardedAd = rewardedAd;
+
+            							// add 3 ready
+            							msA.Engine.game.sendIntData(50, 1);
+            						}
+
+            						@Override
+            						public void onAdFailedToLoad(LoadAdError adError) {
+            							act.mRewardedAd = null;
+            						}
+            					});
+            				}
+            			});
+
+            			act.mRewardedAd.show(act, new OnUserEarnedRewardListener() {
+            				@Override
+            				public void onUserEarnedReward(com.google.android.gms.ads.rewarded.RewardItem rewardItem) {
+            					msA.Engine.game.sendIntData(41, 5000);
+            				}
+            			});
+            		}
             	}
             }
 			

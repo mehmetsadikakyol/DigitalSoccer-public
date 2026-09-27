@@ -3,13 +3,14 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		087345214C284F629B6ED1F6 /* localization.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4B2A8F3886DE5BF0A346009C /* localization.cpp */; };
 		550F97913058B29D00BA061F /* player_specular.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 550F97903058B29D00BA061F /* player_specular.jpg */; };
 		5591E7C030336FDA00E35E4B /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5591E7BF30336FDA00E35E4B /* StoreKit.framework */; };
+		55B619933069A2AB0063E342 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 55B619923069A2AB0063E342 /* GoogleMobileAds */; };
 		98355320FB6512B67D28E0AD /* CloudflareMatchClient.m in Sources */ = {isa = PBXBuildFile; fileRef = A410606A0590D005327A7F44 /* CloudflareMatchClient.m */; };
 		AB01D6C31E48C37B0089BAE2 /* transparentspb.png in Resources */ = {isa = PBXBuildFile; fileRef = AB01D6C21E48C37B0089BAE2 /* transparentspb.png */; };
 		AB8644471E39659300044EBC /* menumusic.wav in Resources */ = {isa = PBXBuildFile; fileRef = AB8644461E39659300044EBC /* menumusic.wav */; };
@@ -29,7 +30,6 @@
 		ABE7BD001E39FD35005D9FA8 /* ScoreRefresher.m in Sources */ = {isa = PBXBuildFile; fileRef = ABE7BCFF1E39FD35005D9FA8 /* ScoreRefresher.m */; };
 		ABE7BD021E3ABCEF005D9FA8 /* ddsupport.png in Resources */ = {isa = PBXBuildFile; fileRef = ABE7BD011E3ABCEF005D9FA8 /* ddsupport.png */; };
 		ABE7BD041E3AC55B005D9FA8 /* CloudKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ABE7BD031E3AC55B005D9FA8 /* CloudKit.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
-		ABE7BD0E1E3ACB00005D9FA8 /* GoogleMobileAds.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ABE7BD0D1E3ACB00005D9FA8 /* GoogleMobileAds.framework */; };
 		ABF02BF51E3607720023D5EF /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = ABF02BF41E3607720023D5EF /* main.m */; };
 		ABF02BF81E3607720023D5EF /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = ABF02BF71E3607720023D5EF /* AppDelegate.m */; };
 		ABF02BFF1E3607720023D5EF /* GameViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = ABF02BFE1E3607720023D5EF /* GameViewController.m */; };
@@ -1047,8 +1047,6 @@
 		ABE7BCFF1E39FD35005D9FA8 /* ScoreRefresher.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ScoreRefresher.m; sourceTree = "<group>"; };
 		ABE7BD011E3ABCEF005D9FA8 /* ddsupport.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ddsupport.png; sourceTree = "<group>"; };
 		ABE7BD031E3AC55B005D9FA8 /* CloudKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CloudKit.framework; path = System/Library/Frameworks/CloudKit.framework; sourceTree = SDKROOT; };
-		ABE7BD051E3AC8F1005D9FA8 /* GoogleMobileAds.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GoogleMobileAds.framework; path = "Digital Soccer/ext/GoogleMobileAds.framework"; sourceTree = "<group>"; };
-		ABE7BD0D1E3ACB00005D9FA8 /* GoogleMobileAds.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GoogleMobileAds.framework; path = "Digital Soccer/ext/GoogleMobileAds.framework"; sourceTree = "<group>"; };
 		ABF02BF01E3607720023D5EF /* Digital Soccer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Digital Soccer.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		ABF02BF41E3607720023D5EF /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
 		ABF02BF61E3607720023D5EF /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
@@ -2161,7 +2159,7 @@
 				ABF037981E36590B0023D5EF /* CoreTelephony.framework in Frameworks */,
 				ABF037961E3659010023D5EF /* CoreMedia.framework in Frameworks */,
 				ABF037941E3658EE0023D5EF /* CoreGraphics.framework in Frameworks */,
-				ABE7BD0E1E3ACB00005D9FA8 /* GoogleMobileAds.framework in Frameworks */,
+				55B619933069A2AB0063E342 /* GoogleMobileAds in Frameworks */,
 				ABF037921E3658E50023D5EF /* AVFoundation.framework in Frameworks */,
 				ABF037901E3658DB0023D5EF /* AudioToolbox.framework in Frameworks */,
 				ABF0378E1E3658CA0023D5EF /* AdSupport.framework in Frameworks */,
@@ -2177,7 +2175,6 @@
 		ABF02BE71E3607720023D5EF = {
 			isa = PBXGroup;
 			children = (
-				ABE7BD0D1E3ACB00005D9FA8 /* GoogleMobileAds.framework */,
 				ABF037AB1E365D340023D5EF /* SafariServices.framework */,
 				ABF037A91E365CC30023D5EF /* CoreBluetooth.framework */,
 				ABF037A31E365A6F0023D5EF /* GLKit.framework */,
@@ -3727,7 +3724,6 @@
 			isa = PBXGroup;
 			children = (
 				5591E7BF30336FDA00E35E4B /* StoreKit.framework */,
-				ABE7BD051E3AC8F1005D9FA8 /* GoogleMobileAds.framework */,
 				ABE7BD031E3AC55B005D9FA8 /* CloudKit.framework */,
 			);
 			name = Frameworks;
@@ -3796,6 +3792,9 @@
 				Base,
 			);
 			mainGroup = ABF02BE71E3607720023D5EF;
+			packageReferences = (
+				55B619913069A2AB0063E342 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+			);
 			productRefGroup = ABF02BF11E3607720023D5EF /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -4942,14 +4941,16 @@
 					"FT2_BUILD_LIBRARY=1",
 				);
 				HEADER_SEARCH_PATHS = (
-					"$(PROJECT_DIR)/Digital\\ Soccer/ext/GoogleMobileAds.framework/Headers",
 					"$(PROJECT_DIR)/Digital\\ Soccer/sharedcode/libfreetype/include",
 				);
 				INFOPLIST_FILE = "Digital Soccer/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Digital Soccer";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.sports-games";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = 2.5.4;
 				OTHER_LDFLAGS = (
 					"-ObjC",
@@ -4981,14 +4982,16 @@
 				);
 				GCC_PREPROCESSOR_DEFINITIONS = "FT2_BUILD_LIBRARY=1";
 				HEADER_SEARCH_PATHS = (
-					"$(PROJECT_DIR)/Digital\\ Soccer/ext/GoogleMobileAds.framework/Headers",
 					"$(PROJECT_DIR)/Digital\\ Soccer/sharedcode/libfreetype/include",
 				);
 				INFOPLIST_FILE = "Digital Soccer/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Digital Soccer";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.sports-games";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = 2.5.4;
 				OTHER_LDFLAGS = (
 					"-ObjC",
@@ -5025,6 +5028,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		55B619913069A2AB0063E342 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.10.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		55B619923069A2AB0063E342 /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 55B619913069A2AB0063E342 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = ABF02BE81E3607720023D5EF /* Project object */;
 }

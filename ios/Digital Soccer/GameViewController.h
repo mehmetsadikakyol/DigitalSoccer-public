@@ -11,13 +11,9 @@
 #import <GLKit/GLKit.h>
 #import <CoreMotion/CoreMotion.h>
 #import "InAppPurchaseController.h"
-#import "GADBannerViewDelegate.h"
-#import "GADBannerView.h"
-#import "GADRequest.h"
+#import <GoogleMobileAds/GoogleMobileAds.h>
 #import "ScoreRefresher.h"
 #import <GameKit/GameKit.h>
-
-@class GADBannerView, GADRequest;
 
 
 @interface GameViewController : GLKViewController <GADBannerViewDelegate, GKGameCenterControllerDelegate, GKLocalPlayerListener>

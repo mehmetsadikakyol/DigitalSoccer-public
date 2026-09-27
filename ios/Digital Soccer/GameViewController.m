@@ -8,15 +8,16 @@
 
 #import "GameViewController.h"
 #import "msAengineInterface.h"
-#import "GADBannerView.h"
-#import "GADInterstitial.h"
+#import <GoogleMobileAds/GoogleMobileAds.h>
+#import <AppTrackingTransparency/AppTrackingTransparency.h>
 #import "CloudflareMatchClient.h"
 
-@interface GameViewController () {
+@interface GameViewController () <GADFullScreenContentDelegate> {
 }
 @property (strong, nonatomic) EAGLContext *context;
 @property (strong, nonatomic) GLKBaseEffect *effect;
-@property(nonatomic, strong) GADInterstitial *interstitial;
+@property(nonatomic, strong) GADInterstitialAd *interstitial;
+@property(nonatomic, strong) GADRewardedAd *rewardedAd;
 
 - (void)setupGL;
 - (void)tearDownGL;
@@ -219,32 +220,39 @@
     [mInAppController[5] loadProductsInfo];
     
     
+    [GADMobileAds.sharedInstance startWithCompletionHandler:nil];
+    if (@available(iOS 14, *)) {
+        [ATTrackingManager requestTrackingAuthorizationWithCompletionHandler:nil];
+    }
+
     // if ! pro version
     if ([msAengineInterface getInt:45] == 0)
     {
         // ads
         {
             self.adBanner = [[GADBannerView alloc]
-                             initWithAdSize:kGADAdSizeSmartBannerLandscape];
+                             initWithAdSize:GADAdSizeFromCGSize(CGSizeMake(320, 50))];
             self.adBanner.adUnitID = @"ca-app-pub-2521663686789318/2587716788";
             self.adBanner.delegate = self;
-            [self.adBanner setRootViewController:self];
+            self.adBanner.rootViewController = self;
             [self.view addSubview:self.adBanner];
-            //self.adBanner.center = CGPointMake(self.view.center.x, self.adBanner.center.y);
-            GADRequest *r = [[GADRequest alloc] init];
-            
-            [self.adBanner loadRequest:r];
-            
+            self.adBanner.center = CGPointMake(self.view.center.x, self.adBanner.center.y);
+            [self.adBanner loadRequest:[GADRequest request]];
+
             self.adBanner.hidden = YES;
         }
         {
-            self.interstitial = [self createAndLoadInterstitial];
+            [self loadInterstitial];
+        }
+        {
+            [self loadRewardedAd];
         }
     }
     else
     {
         self.adBanner = nil;
         self.interstitial = nil;
+        self.rewardedAd = nil;
     }
     
     
@@ -299,30 +307,55 @@
 }
 
 
-- (GADInterstitial *)createAndLoadInterstitial {
-    
-    GADInterstitial *interstitial =
-    [[GADInterstitial alloc] initWithAdUnitID:@"ca-app-pub-2521663686789318/7017916382"];
-    interstitial.delegate = self;
-    [interstitial loadRequest:[GADRequest request]];
-    [msAengineInterface sendInt:43 : 1];
-    return interstitial;
-
+- (void)loadInterstitial {
+    __weak GameViewController *weakSelf = self;
+    [GADInterstitialAd loadWithAdUnitID:@"ca-app-pub-2521663686789318/7017916382"
+                                request:[GADRequest request]
+                      completionHandler:^(GADInterstitialAd *ad, NSError *error) {
+        if (error) {
+            NSLog(@"Interstitial failed to load with error: %@", error.localizedDescription);
+            return;
+        }
+        weakSelf.interstitial = ad;
+        weakSelf.interstitial.fullScreenContentDelegate = weakSelf;
+        [msAengineInterface sendInt:43 : 1];
+    }];
 }
 
-- (void)interstitialDidDismissScreen:(GADInterstitial *)interstitial {
-    self.interstitial = [self createAndLoadInterstitial];
+- (void)loadRewardedAd {
+    __weak GameViewController *weakSelf = self;
+    [GADRewardedAd loadWithAdUnitID:@"ca-app-pub-2521663686789318/8549163102"
+                             request:[GADRequest request]
+                   completionHandler:^(GADRewardedAd *ad, NSError *error) {
+        if (error) {
+            NSLog(@"Rewarded ad failed to load with error: %@", error.localizedDescription);
+            return;
+        }
+        weakSelf.rewardedAd = ad;
+        weakSelf.rewardedAd.fullScreenContentDelegate = weakSelf;
+        [msAengineInterface sendInt:50 : 1];
+    }];
+}
+
+- (void)adDidDismissFullScreenContent:(id<GADFullScreenPresentingAd>)ad {
+    if (ad == self.interstitial) {
+        self.interstitial = nil;
+        [self loadInterstitial];
+    } else if (ad == self.rewardedAd) {
+        self.rewardedAd = nil;
+        [self loadRewardedAd];
+    }
 }
 
 // We've received an ad successfully.
-- (void)adViewDidReceiveAd:(GADBannerView *)adView
+- (void)bannerViewDidReceiveAd:(GADBannerView *)bannerView
 {
     NSLog(@"Received ad successfully");
 }
 
-- (void)adView:(GADBannerView *)view didFailToReceiveAdWithError:(GADRequestError *)error
+- (void)bannerView:(GADBannerView *)bannerView didFailToReceiveAdWithError:(NSError *)error
 {
-    NSLog(@"Failed to receive ad with error: %@", [error localizedFailureReason]);
+    NSLog(@"Failed to receive ad with error: %@", [error localizedDescription]);
 }
 
 
@@ -687,10 +720,7 @@
             {
                 if (interstitialvis == 1)
                 {
-                    if ([self.interstitial isReady])
-                    {
-                        [self.interstitial presentFromRootViewController:self];
-                    }
+                    [self.interstitial presentFromRootViewController:self];
                 }
                 else if (interstitialvis == 3)
                 {
@@ -714,6 +744,13 @@
         if (watchvideo != 0)
         {
             [msAengineInterface sendInt:40 : 0];
+            if (self.rewardedAd != nil)
+            {
+                [self.rewardedAd presentFromRootViewController:self
+                                       userDidEarnRewardHandler:^{
+                    [msAengineInterface sendInt:41 : 5000];
+                }];
+            }
         }
         
         

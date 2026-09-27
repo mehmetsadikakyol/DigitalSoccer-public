@@ -4928,7 +4928,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COMPRESS_PNG_FILES = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 29YJB36X5B;
 				ENABLE_BITCODE = YES;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -4940,9 +4940,7 @@
 					"$(inherited)",
 					"FT2_BUILD_LIBRARY=1",
 				);
-				HEADER_SEARCH_PATHS = (
-					"$(PROJECT_DIR)/Digital\\ Soccer/sharedcode/libfreetype/include",
-				);
+				HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/Digital\\ Soccer/sharedcode/libfreetype/include";
 				INFOPLIST_FILE = "Digital Soccer/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Digital Soccer";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.sports-games";
@@ -4973,7 +4971,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COMPRESS_PNG_FILES = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 29YJB36X5B;
 				ENABLE_BITCODE = YES;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -4981,9 +4979,7 @@
 					"$(PROJECT_DIR)/Digital\\ Soccer/ext",
 				);
 				GCC_PREPROCESSOR_DEFINITIONS = "FT2_BUILD_LIBRARY=1";
-				HEADER_SEARCH_PATHS = (
-					"$(PROJECT_DIR)/Digital\\ Soccer/sharedcode/libfreetype/include",
-				);
+				HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/Digital\\ Soccer/sharedcode/libfreetype/include";
 				INFOPLIST_FILE = "Digital Soccer/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Digital Soccer";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.sports-games";

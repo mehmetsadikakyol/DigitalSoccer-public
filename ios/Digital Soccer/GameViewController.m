@@ -9,7 +9,6 @@
 #import "GameViewController.h"
 #import "msAengineInterface.h"
 #import <GoogleMobileAds/GoogleMobileAds.h>
-#import <AppTrackingTransparency/AppTrackingTransparency.h>
 #import "CloudflareMatchClient.h"
 
 @interface GameViewController () <GADFullScreenContentDelegate> {
@@ -221,9 +220,6 @@
     
     
     [GADMobileAds.sharedInstance startWithCompletionHandler:nil];
-    if (@available(iOS 14, *)) {
-        [ATTrackingManager requestTrackingAuthorizationWithCompletionHandler:nil];
-    }
 
     // if ! pro version
     if ([msAengineInterface getInt:45] == 0)

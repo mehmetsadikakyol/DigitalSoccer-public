@@ -683,15 +683,10 @@ void watchvideo_click(float x, float y, float u, float v)
 	footballCraftApp* app = dynamic_cast<footballCraftApp*>(engine::getInstance()->mGame);
 	mainMenu* men = dynamic_cast<mainMenu*>(app->mGui->getMenu(gui::MainMenu));
 	
-	profileRepository::setAdvertisementReady(2, 0);	
+	profileRepository::setAdvertisementReady(2, 0);
 
-	// todo where gold plus
 	engine::getInstance()->mSoundManager->pauseLoopedSounds();
 	app->reqWatchVideo = 1;
-
-
-
-
 }
 
 void saveload_click(float x, float y, float u, float v)

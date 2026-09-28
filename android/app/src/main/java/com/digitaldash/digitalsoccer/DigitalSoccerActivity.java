@@ -1223,14 +1223,27 @@ implements SensorEventListener
 	    	if (msA.Engine.game.getIntData(45) == 0)
 	    	{	
 	           	
-	    		// smart banner
+	    		// banner - AdSize.SMART_BANNER is a legacy size no longer documented/served by
+	    		// current AdMob; that's why it never showed up even when reqBanner made the
+	    		// view visible. AdSize.BANNER is the plain, still-supported fixed size.
 	    		{
 			    	mAdView  = new AdView(this);
-			    	
+
 					mAdView.setAdUnitId("ca-app-pub-2521663686789318/4343651588"); //yenisi
-					mAdView.setAdSize(AdSize.SMART_BANNER);	
-	         		mAdView.setVisibility(View.GONE);  	
-					mLayout.addView(mAdView);     		
+					mAdView.setAdSize(AdSize.BANNER);
+	         		mAdView.setVisibility(View.GONE);
+					// mLayout itself is added with WRAP_CONTENT (see addContentView below), so
+					// RelativeLayout.CENTER_HORIZONTAL centers within mLayout's own wrapped
+					// bounds - not the screen - which is why this still hugged the top-left.
+					// Centering with an explicit pixel margin against the real screen width
+					// sidesteps that instead of resizing mLayout (used elsewhere for other,
+					// precisely-margined views).
+					RelativeLayout.LayoutParams adParams = new RelativeLayout.LayoutParams(
+						RelativeLayout.LayoutParams.WRAP_CONTENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
+					int screenWidthPx = getResources().getDisplayMetrics().widthPixels;
+					int bannerWidthPx = AdSize.BANNER.getWidthInPixels(this);
+					adParams.leftMargin = Math.max(0, (screenWidthPx - bannerWidthPx) / 2);
+					mLayout.addView(mAdView, adParams);
 	    		}
 	    		// Interstitial
 	    		{

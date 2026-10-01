@@ -81,11 +81,14 @@ void sendNickNameTexture(int index, unsigned char* jbIn, int size);
 
 void sendSavedGame(int index, std::string saveddate, std::string filename);
 
+#endif
+
+// Needed on every platform: iOS calls these two directly, Android calls them through its own
+// JNI export wrapper (Java_msA_Engine_game_injectCpuMatch/injectCpuShot). Unlike everything
+// else above, these can't live inside the #ifndef IS_ANDROID block above.
 void injectCpuMatch();
 
 void injectCpuShot();
-
-#endif
 
 
 

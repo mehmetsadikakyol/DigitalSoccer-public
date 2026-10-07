@@ -14,3 +14,12 @@
 # proguard-android-optimize.txt strips it without this.
 -keep class * extends androidx.room.RoomDatabase { *; }
 -keep class androidx.work.impl.WorkDatabase_Impl { *; }
+
+# Play Games snapshot results (SnapshotMetadataEntity etc.) are only referenced
+# through their interfaces in our code (e.g. SnapshotMetadata), so R8 sees no
+# static use and strips the concrete classes. The Parcelable CREATOR is then
+# looked up by class name at unmarshal time, which throws
+# ClassNotFoundException/BadParcelableException and crashes onActivityResult
+# for the saved-games picker (request code 9009).
+-keep class com.google.android.gms.games.** { *; }
+-keep interface com.google.android.gms.games.** { *; }

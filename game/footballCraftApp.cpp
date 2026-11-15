@@ -51,7 +51,7 @@ footballCraftApp::footballCraftApp()
 	mUsePhoto = true;
 	mShowAds = true;
 
-    mAdShowFrequency = 1;
+    mAdShowFrequency = 2;
 
 	mAdShowCounter = 0;
 	mSnapShotReplay = 0;
